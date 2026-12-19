@@ -254,10 +254,19 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 .scene-clickable{cursor:pointer;transition:filter .15s}
 .scene-clickable:hover{filter:brightness(1.09)}
 .scene-bubble{
-  position:absolute;left:14px;bottom:14px;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);color:var(--ink);
-  border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:600;
-  box-shadow:var(--shadow-sm);max-width:calc(100% - 28px)
+  position:absolute;left:14px;bottom:14px;z-index:4;
+  display:inline-flex;align-items:flex-start;gap:10px;
+  background:rgba(255,253,248,.96);backdrop-filter:blur(8px);color:#2b2420;
+  border:1px solid rgba(43,36,32,.18);border-radius:14px;padding:9px 10px 9px 14px;
+  font-size:13px;font-weight:600;line-height:1.4;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:calc(100% - 28px)
 }
+.scene-bubble-close{
+  border:0;background:rgba(43,36,32,.10);color:#2b2420;
+  width:22px;height:22px;padding:0;border-radius:99px;flex:0 0 auto;
+  font-size:14px;line-height:1;font-weight:700
+}
+.scene-bubble-close:hover:not(:disabled){background:rgba(43,36,32,.20);color:#2b2420}
 .day-seg{display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:99px}
 .scene-card.mode-evening .day-seg{background:rgba(255,253,248,.10);border-color:rgba(255,253,248,.18)}
 .day-seg button{border:0;background:transparent;padding:5px 11px;border-radius:99px;font-size:12px;color:var(--muted)}
@@ -320,12 +329,28 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 .ring-time{position:absolute;display:flex;flex-direction:column;align-items:center}
 .ring-time b{font:800 40px var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
 .preset-group{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.sound-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.sound-btn{
-  flex-direction:column;gap:3px;padding:10px 8px;border-radius:14px;background:var(--surface);
-  border:1px solid var(--line);font-size:12.5px;text-align:center
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.sound-card{
+  display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--surface);
+  border:1px solid var(--line);transition:border-color .16s,background-color .16s,box-shadow .16s
 }
-.sound-btn.on{background:var(--sea-soft);border-color:var(--sea);color:var(--sea-deep);box-shadow:0 4px 12px -6px rgba(62,131,151,.45)}
+.sound-card.on{background:var(--sea-soft);border-color:var(--sea);box-shadow:0 4px 12px -6px rgba(62,131,151,.45)}
+.sound-btn{
+  width:100%;flex-direction:column;gap:3px;padding:4px 2px;border:0;background:transparent;
+  font-size:12.5px;text-align:center;box-shadow:none
+}
+.sound-btn:hover:not(:disabled){background:transparent}
+.sound-card.on .sound-btn{color:var(--sea-deep)}
+.sound-vol-row{display:flex;align-items:center;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+.sound-vol-row input[type=range]{flex:1;min-width:0;height:4px}
+.sound-vol-row span{font-size:11px;font-variant-numeric:tabular-nums;min-width:28px;text-align:right;color:var(--muted)}
+.focus-mode-bar{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px;
+  display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm)
+}
+.mode-pill-seg{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:13px}
+.mode-pill-seg button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:9px;font-size:13.5px}
+.mode-pill-seg button[aria-selected=true]{background:var(--sage);color:var(--sage-ink);box-shadow:var(--shadow-sm)}
 .quest-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .quest-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .quest-card.done{background:var(--sage-soft);border-color:rgba(84,128,104,.35)}
@@ -508,8 +533,11 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
           <option value="kapali">Kapalı alan</option>
           <option value="acik">Açık alan</option>
         </select>
-        <label class="toggle-chip"><input type="checkbox" id="fSocket"> ⚡ Prizli</label>
-        <label class="toggle-chip"><input type="checkbox" id="fFiber"> 📶 Fiber</label>
+        <select id="fSort" aria-label="Sıralama">
+          <option value="">Sıralama: Varsayılan</option>
+          <option value="socket">⚡ Priz sayısı (En çok → En az)</option>
+          <option value="internet">📶 İnternet hızı (En iyi → En düşük)</option>
+        </select>
       </div>
       <div class="cafe-grid" id="cafeList"></div>
     </div>
@@ -552,6 +580,7 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
 <nav role="tablist" id="bottomNav" class="bottom-nav" aria-label="Alt menü"></nav>
 
 <dialog id="qr"></dialog>
+<div id="audioPool" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>/* qrcode-generator 1.4.4, MIT, Kazuhiko Arase */
 /*QR*/</script>
@@ -628,13 +657,16 @@ const DAY_MODES = [
 const AUTO_WARN = 'Çıkış QR okutmayı unutursanız oturumunuz tam 4 saat sonunda otomatik kapatılır. Oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonuna basabilirsiniz.';
 const QR_LOC_TIP = 'Masadan çıkarken Çıkış QR veya süreni yenilemek için Süreyi Uzat (QR) butonuna üstteki Odak Odası sekmesinden (veya Kroki üst bandından) ulaşabilirsin.';
 
-/* 5 Karıştırılabilir Odak Sesi (Web Audio API ile %100 çevrimdışı) */
+/* 8 Gerçek Karıştırılabilir Odak Sesi (<audio loop> · portal/sounds_cozydesk/) */
 const SOUNDS = [
-  { id: 'waves', emo: '🌊', name: 'Konyaaltı Dalga', desc: 'Ritmik Akdeniz dalgaları' },
-  { id: 'rain',  emo: '🌧️', name: 'Yumuşak Yağmur',  desc: 'Pencerede dingin yağmur' },
-  { id: 'cafe',  emo: '☕', name: 'Kafe Uğultusu',   desc: 'Sıcak arka plan mırıltısı' },
-  { id: 'fire',  emo: '🔥', name: 'Sıcak Şömine',    desc: 'Derin cozy çıtırtı' },
-  { id: 'wind',  emo: '🌲', name: 'Çam Esintisi',    desc: 'Hafif Toros esintisi' }
+  { id: 'classical', emo: '🎻', name: 'Klasik Müzik',     desc: 'Dingin piyano & yaylılar', src: 'sounds_cozydesk/classical.m4a' },
+  { id: 'fire',      emo: '🔥', name: 'Şömine / Ateş',    desc: 'Sıcak odun çıtırtısı',     src: 'sounds_cozydesk/fire.m4a' },
+  { id: 'jazz',      emo: '🎷', name: 'Caz (Jazz)',       desc: 'Yumuşak kafe caz tınısı',  src: 'sounds_cozydesk/jazz.mov' },
+  { id: 'lofi',      emo: '🎧', name: 'Lo-fi',            desc: 'Ritmik çalışma beatleri',  src: 'sounds_cozydesk/Lofi.m4a' },
+  { id: 'ocean',     emo: '🌊', name: 'Dalga / Okyanus',  desc: 'Sakin Akdeniz dalgaları',  src: 'sounds_cozydesk/ocean.m4a' },
+  { id: 'pixie',     emo: '✨', name: 'Pixie / Peri Sesi',desc: 'Büyülü yumuşak ambiyans',  src: 'sounds_cozydesk/pixie.m4a' },
+  { id: 'rain',      emo: '🌧️', name: 'Yağmur',           desc: 'Pencerede dingin yağmur',  src: 'sounds_cozydesk/rain.m4a' },
+  { id: 'wind',      emo: '🍃', name: 'Rüzgar',           desc: 'Hafif serin esinti',       src: 'sounds_cozydesk/wind.m4a' }
 ];
 
 /* 4 Kategoride 16 Etkileşimli Eşya (Başlangıç / Orta / Zorlu) */
@@ -736,7 +768,7 @@ const fresh = () => ({
     res: null, ses: null, beans: 15, streak: 1, streakBumped: false,
     focusMin: 0, breakMin: 0, focusSessions: 0, combo: 0, checkouts: 0, notesPosted: 0,
     usedSound: false, visits: {}, owned: [], equipped: [],
-    roomTheme: 'cafe', dayTime: 'noon', myReacts: {}, claimedQuests: []
+    roomTheme: 'cafe', dayTime: 'noon', focusLocationMode: 'cafe', myReacts: {}, claimedQuests: []
   },
   log: []
 });
@@ -852,7 +884,7 @@ const SYSTEM_RULES = [
 let sceneCtrlTab = 'ambiance', timerTab = 'focus';
 let focusPreset = FOCUS_PRESETS[0], focusSec = 25 * 60, focusRunning = false, focusInt = null, focusTask = '';
 let blockTickSec = 0, blockAdvancedMin = 0;
-let focusExpanded = false, autoExpand = true, lampWarm = true, sceneBubble = '';
+let focusExpanded = false, autoExpand = true, lampWarm = true, sceneBubble = '', sceneBubbleItemId = null;
 const visitedCafeIds = () => [...new Set([...Object.keys(A.me.visits || {}).filter(k => A.me.visits[k] > 0), ...(A.me.ses ? [A.me.ses.cid] : [])])];
 
 try {
@@ -869,88 +901,68 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; c
 const NOISE = { Sessiz: 'Ultra Sessiz', Orta: 'Hafif Lo-Fi' };
 const CNAME = { yesil: 'Boş, walk-in', mavi: 'Boş, randevuya açık', kirmizi: 'Dolu', sari: 'Yaklaşan randevu' };
 
-/* === WEB AUDIO API: ÇEVRİMDIŞI KARIŞTIRILABİLİR ODAK SESLERİ === */
+/* === GERÇEK SES DOSYALARI: KARIŞTIRILABİLİR <audio loop> ODAK SES MOTORU === */
 const SoundEngine = (() => {
-  let ctx = null, master = null, vol = 0.45;
-  const active = {};
-  function init() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = vol;
-      master.connect(ctx.destination);
-    }
-    if (ctx.state === 'suspended') ctx.resume();
-    return true;
+  let masterVol = 0.85;
+  const players = {}, vols = {}, active = {};
+
+  function ensureAudio(id) {
+    if (players[id]) return players[id];
+    const spec = SOUNDS.find(s => s.id === id);
+    if (!spec) return null;
+    const el = document.createElement('audio');
+    el.src = spec.src;
+    el.loop = true;
+    el.preload = 'none';
+    el.dataset.soundId = id;
+    vols[id] = vols[id] ?? 0.65;
+    el.volume = Math.max(0, Math.min(1, vols[id] * masterVol));
+    const pool = $('audioPool');
+    if (pool) pool.appendChild(el);
+    players[id] = el;
+    return el;
   }
-  function makeNoiseBuffer(type) {
-    const len = ctx.sampleRate * 3, buf = ctx.createBuffer(1, len, ctx.sampleRate), out = buf.getChannelData(0);
-    let b0 = 0, b1 = 0, b2 = 0, last = 0;
-    for (let i = 0; i < len; i++) {
-      const w = Math.random() * 2 - 1;
-      if (type === 'brown') { last = (last + 0.02 * w) / 1.02; out[i] = last * 3.2; }
-      else if (type === 'pink') {
-        b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
-        out[i] = (b0 + b1 + b2 + w * 0.05) * 0.65;
-      } else { out[i] = w * 0.35; }
-    }
-    return buf;
+  function applyVol(id) {
+    const el = players[id];
+    if (el) el.volume = Math.max(0, Math.min(1, (vols[id] ?? 0.65) * masterVol));
   }
   function start(id) {
-    if (!init()) { toast('Tarayıcı ses motoru desteklemiyor.'); return; }
-    if (active[id]) return;
-    const g = ctx.createGain(); g.connect(master);
-    const nodes = [g];
-    const src = ctx.createBufferSource();
-    src.buffer = makeNoiseBuffer(id === 'rain' ? 'pink' : 'brown');
-    src.loop = true;
-    const flt = ctx.createBiquadFilter();
-    if (id === 'waves') {
-      flt.type = 'lowpass'; flt.frequency.value = 380;
-      g.gain.value = 0.35;
-      const lfo = ctx.createOscillator(), lg = ctx.createGain();
-      lfo.frequency.value = 0.14; lg.gain.value = 0.22;
-      lfo.connect(lg); lg.connect(g.gain); lfo.start(); nodes.push(lfo, lg);
-    } else if (id === 'rain') {
-      flt.type = 'bandpass'; flt.frequency.value = 1100; flt.Q.value = 0.5;
-      g.gain.value = 0.32;
-    } else if (id === 'cafe') {
-      flt.type = 'bandpass'; flt.frequency.value = 460; flt.Q.value = 0.9;
-      g.gain.value = 0.42;
-      // Yumuşak lo-fi sıcak akor mırıltısı
-      [220, 277.18, 329.63].forEach(freq => {
-        const o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = freq; og.gain.value = 0.018;
-        o.connect(og); og.connect(g); o.start(); nodes.push(o, og);
+    const el = ensureAudio(id);
+    if (!el || active[id]) return;
+    applyVol(id);
+    active[id] = true;
+    const p = el.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        delete active[id];
+        const spec = SOUNDS.find(s => s.id === id);
+        toast(`${spec ? spec.name : id} ses dosyası tarayıcıda oynatılamadı (${spec ? spec.src : ''}).`);
+        if (view === 'focus') renderFocus();
       });
-    } else if (id === 'fire') {
-      flt.type = 'lowpass'; flt.frequency.value = 260;
-      g.gain.value = 0.55;
-      const lfo = ctx.createOscillator(), lg = ctx.createGain();
-      lfo.type = 'triangle'; lfo.frequency.value = 3.6; lg.gain.value = 0.12;
-      lfo.connect(lg); lg.connect(g.gain); lfo.start(); nodes.push(lfo, lg);
-    } else {
-      flt.type = 'bandpass'; flt.frequency.value = 520; flt.Q.value = 1.8;
-      g.gain.value = 0.32;
-      const lfo = ctx.createOscillator(), lg = ctx.createGain();
-      lfo.frequency.value = 0.09; lg.gain.value = 190;
-      lfo.connect(lg); lg.connect(flt.frequency); lfo.start(); nodes.push(lfo, lg);
     }
-    src.connect(flt); flt.connect(g); src.start();
-    nodes.push(src, flt);
-    active[id] = nodes;
   }
   function stop(id) {
-    const ns = active[id]; if (!ns) return;
-    ns.forEach(n => { try { n.stop?.(); } catch (e) {} try { n.disconnect?.(); } catch (e) {} });
+    const el = players[id];
+    if (el) { try { el.pause(); el.currentTime = 0; } catch (e) {} }
     delete active[id];
   }
   function toggle(id) { if (active[id]) stop(id); else start(id); }
   function stopAll() { Object.keys(active).forEach(stop); }
-  function setVolume(v) { vol = v; if (master) master.gain.value = vol; }
-  return { toggle, stopAll, setVolume, isOn: id => !!active[id], activeIds: () => Object.keys(active), getVolume: () => vol };
+  function setVolume(v) {
+    masterVol = Math.max(0, Math.min(1, v));
+    Object.keys(players).forEach(applyVol);
+  }
+  function setItemVolume(id, v) {
+    vols[id] = Math.max(0, Math.min(1, v));
+    applyVol(id);
+  }
+  return {
+    toggle, stopAll, setVolume, setItemVolume,
+    isOn: id => !!active[id],
+    activeIds: () => Object.keys(active),
+    getVolume: () => masterVol,
+    getItemVolume: id => vols[id] ?? 0.65
+  };
 })();
 
 /* Günlük Odak Görevleri */
@@ -1022,7 +1034,7 @@ function doLogin(targetRole) {
 
 /* Filtreler & Keşfet */
 function filters() {
-  return { district: $('fDistrict').value, neighborhood: $('fHood').value, noise: $('fNoise').value, area: $('fArea').value, socket: $('fSocket').checked, fiber: $('fFiber').checked };
+  return { district: $('fDistrict').value, neighborhood: $('fHood').value, noise: $('fNoise').value, area: $('fArea').value, sort: $('fSort').value };
 }
 function fillSelects() {
   const opt = (all, list, v) => `<option value="">${all}</option>` + list.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
@@ -1030,12 +1042,18 @@ function fillSelects() {
   $('fDistrict').innerHTML = opt('Tüm ilçeler (4)', [...new Set(D.state.cafes.map(c => c.district))], d);
   $('fHood').innerHTML = opt('Tüm semtler', [...new Set(D.state.cafes.filter(c => !d || c.district === d).map(c => c.neighborhood))], h);
 }
-const tableFits = t => { const f = filters(); return (!f.socket || t.has_socket) && (!f.area || t.is_indoor === (f.area === 'kapali')); };
+const tableFits = t => { const f = filters(); return !f.area || t.is_indoor === (f.area === 'kapali'); };
 
 function renderList() {
   const f = filters();
-  const list = A.s.cafes.filter(c => (!f.district || c.district === f.district) && (!f.neighborhood || c.neighborhood === f.neighborhood) && (!f.noise || c.noise === f.noise) && (!f.fiber || c.internet === 'Fiber') && E.tablesOf(A.s, c.cafe_id).some(tableFits));
-  $('cafeCount').textContent = `${list.length} / ${A.s.cafes.length} study kafe`;
+  const list = A.s.cafes.filter(c => (!f.district || c.district === f.district) && (!f.neighborhood || c.neighborhood === f.neighborhood) && (!f.noise || c.noise === f.noise) && E.tablesOf(A.s, c.cafe_id).some(tableFits));
+  if (f.sort === 'socket') {
+    list.sort((a, b) => (b.socket_tables - a.socket_tables) || ((b.socket_tables / b.total_tables) - (a.socket_tables / a.total_tables)) || (b.internet_mbps_synthetic - a.internet_mbps_synthetic));
+  } else if (f.sort === 'internet') {
+    list.sort((a, b) => (b.internet_mbps_synthetic - a.internet_mbps_synthetic) || ((b.internet === 'Fiber' ? 1 : 0) - (a.internet === 'Fiber' ? 1 : 0)) || (b.socket_tables - a.socket_tables));
+  }
+  const sortTag = f.sort === 'socket' ? ' · ⚡ Priz çoktan aza' : f.sort === 'internet' ? ' · 📶 İnternet en iyiden kötüye' : '';
+  $('cafeCount').textContent = `${list.length} / ${A.s.cafes.length} study kafe${sortTag}`;
   $('cafeList').innerHTML = list.map(c => {
     const st = E.stats(A.s, c.cafe_id), pct = Math.round(st.occupancy * 100);
     const d = c.menu_deal, disc = calcDiscount(d);
@@ -1603,29 +1621,55 @@ function toggleTimer() {
   render();
 }
 
+function sceneBubbleHtml() {
+  if (sceneBubbleItemId && !A.me.equipped.includes(sceneBubbleItemId)) {
+    sceneBubble = ''; sceneBubbleItemId = null;
+  }
+  return sceneBubble
+    ? `<div class="scene-bubble" role="status"><span>${esc(sceneBubble)}</span><button type="button" class="scene-bubble-close" data-act="close-bubble" aria-label="Notu kapat" title="Kapat">×</button></div>`
+    : '';
+}
+
+function focusModeBadgeText() {
+  const mode = A.me.focusLocationMode || 'cafe';
+  if (mode === 'home') return '🏡 Ev Modu (Kafesiz)';
+  if (A.me.ses) return `☕ Kafe Modu · ${E.cafe(A.s, A.me.ses.cid).name} (Masa ${A.me.ses.tid})`;
+  return `☕ Kafe Modu · ${E.cafe(A.s, cur).name}`;
+}
+
 function soundMixerHtml(compact) {
   const volPct = Math.round(SoundEngine.getVolume() * 100);
   if (compact) {
     return `<div class="row" style="gap:6px">
       ${SOUNDS.map(s => `<button type="button" class="chip ${SoundEngine.isOn(s.id) ? 'sea-active' : ''}" data-act="sound" data-v="${s.id}" title="${esc(s.desc)}">${s.emo} ${esc(s.name.split(' ')[0])}</button>`).join('')}
-      <input type="range" id="volRangeHud" min="0" max="100" value="${volPct}" aria-label="Ses düzeyi" style="width:76px">
+      <input type="range" id="volRangeHud" min="0" max="100" value="${volPct}" aria-label="Genel ses düzeyi" style="width:76px">
+      ${SoundEngine.activeIds().length ? '<button type="button" class="ghost xs" style="padding:4px 8px" data-act="sound-off">Sustur</button>' : ''}
     </div>`;
   }
   return `<div class="panel stack" style="gap:10px">
     <div class="between">
-      <div><h3>🎧 Odak Sesleri (Karıştırılabilir)</h3><p class="xs muted">Birden fazla sesi aynı anda açıp kendi Antalya çalışma ortamını yarat</p></div>
+      <div><h3>🎧 Odak Sesleri (Karıştırılabilir)</h3><p class="xs muted">Birden fazla gerçek ortam sesini aynı anda açıp her birinin ses seviyesini ayrı ayarla</p></div>
       <div class="row" style="gap:8px">
-        <span class="xs muted">🔊 %${volPct}</span>
-        <input type="range" id="volRange" min="0" max="100" value="${volPct}" aria-label="Ses düzeyi" style="width:90px">
-        ${SoundEngine.activeIds().length ? '<button type="button" class="ghost xs" style="padding:4px 8px" data-act="sound-off">Sustur</button>' : ''}
+        <span class="xs muted" id="masterVolLbl">🔊 Ana %${volPct}</span>
+        <input type="range" id="volRange" min="0" max="100" value="${volPct}" aria-label="Ana ses düzeyi" style="width:90px">
+        ${SoundEngine.activeIds().length ? '<button type="button" class="ghost xs" style="padding:4px 8px" data-act="sound-off">Tümünü Sustur</button>' : ''}
       </div>
     </div>
     <div class="sound-grid">
       ${SOUNDS.map(s => {
         const on = SoundEngine.isOn(s.id);
-        return `<button type="button" class="sound-btn ${on ? 'on' : ''}" data-act="sound" data-v="${s.id}">
-          <span style="font-size:20px">${s.emo}</span><b>${esc(s.name)}</b><span class="xs muted">${on ? 'Çalıyor' : esc(s.desc)}</span>
-        </button>`;
+        const sv = Math.round(SoundEngine.getItemVolume(s.id) * 100);
+        return `<div class="sound-card ${on ? 'on' : ''}">
+          <button type="button" class="sound-btn" data-act="sound" data-v="${s.id}" aria-pressed="${on}">
+            <span style="font-size:21px">${s.emo}</span>
+            <b>${esc(s.name)}</b>
+            <span class="xs muted">${on ? '▶ Çalıyor' : esc(s.desc)}</span>
+          </button>
+          <div class="sound-vol-row">
+            <input type="range" min="0" max="100" value="${sv}" data-sound-vol="${s.id}" aria-label="${esc(s.name)} ses düzeyi">
+            <span data-sound-vol-lbl="${s.id}">%${sv}</span>
+          </div>
+        </div>`;
       }).join('')}
     </div>
   </div>`;
@@ -1637,12 +1681,13 @@ function renderFocusOverlay() {
     ov.hidden = true; ov.className = 'focus-expanded-overlay'; ov.innerHTML = ''; return;
   }
   const m = A.me, dm = m.dayTime || 'noon', rt = m.roomTheme === 'office' ? 'home' : m.roomTheme;
-  const theme = ROOM_THEMES.find(t => t.id === rt) || ROOM_THEMES[3];
+  const locMode = m.focusLocationMode || 'cafe';
   ov.hidden = false;
   ov.className = `focus-expanded-overlay mode-${dm}`;
   ov.innerHTML = `<div class="focus-expanded-inner">
     <div class="focus-expanded-top">
       <div class="row" style="gap:8px">
+        <span class="tag ${locMode === 'home' ? 'sea' : 'ok'}">${esc(focusModeBadgeText())}</span>
         <div class="day-seg" role="tablist" aria-label="Sahne ayarları">
           <button type="button" role="tab" data-act="scene-tab" data-v="ambiance" aria-selected="${sceneCtrlTab === 'ambiance'}">🎨 Ambiyans</button>
           <button type="button" role="tab" data-act="scene-tab" data-v="daymode" aria-selected="${sceneCtrlTab === 'daymode'}">🌤️ Gün Modu</button>
@@ -1659,16 +1704,16 @@ function renderFocusOverlay() {
     </div>
     <div class="focus-expanded-stage">
       ${cozySceneSvg(m.equipped, rt, dm)}
-      ${sceneBubble ? `<div class="scene-bubble">${esc(sceneBubble)}</div>` : ''}
+      ${sceneBubbleHtml()}
     </div>
     <div class="focus-hud">
       <div class="row" style="gap:14px">
         <div>
-          <div class="xs muted">${focusPreset.kind === 'focus' ? 'Odak' : 'Mola'} · ${focusPreset.label}</div>
+          <div class="xs muted">${focusPreset.kind === 'focus' ? 'Odak' : 'Mola'} · ${focusPreset.label} · ${esc(focusModeBadgeText())}</div>
           <div class="hud-clock" id="hudDigits">${fmtTimer(focusSec)}</div>
         </div>
         <div class="row" style="gap:6px">
-          <button type="button" class="pri" data-act="timer-toggle">${focusRunning ? '⏸ Duraklat' : '▶ Devam Et'}</button>
+          <button type="button" class="pri" data-act="timer-toggle">${focusRunning ? '⏸ Duraklat' : (focusPreset.kind === 'break' ? '☕ Molaya Başla' : '▶ Devam Et')}</button>
           <button type="button" data-act="timer-reset">↺ Sıfırla</button>
           <button type="button" class="latte xs" data-act="timer-demo">⚡ Demo Tamamla</button>
         </div>
@@ -1680,6 +1725,7 @@ function renderFocusOverlay() {
 
 function renderFocus() {
   const m = A.me, dm = m.dayTime || 'noon', rt = m.roomTheme === 'office' ? 'home' : m.roomTheme;
+  const locMode = m.focusLocationMode || 'cafe';
   const total = focusPreset.min * 60, C = 2 * Math.PI * 82;
   const dashOffset = C * (1 - (total - focusSec) / total);
   const isBreak = focusPreset.kind === 'break';
@@ -1688,7 +1734,32 @@ function renderFocus() {
   const ownedItems = SHOP_ITEMS.filter(it => m.owned.includes(it.id));
   const visiblePresets = FOCUS_PRESETS.map((p, idx) => ({ ...p, idx })).filter(p => p.kind === timerTab);
 
-  $('v-focus').innerHTML = `<div id="focusActiveWrap">${qrStrip}</div>
+  const modeContextHtml = locMode === 'home'
+    ? `<div class="row" style="gap:8px">
+        <span class="tag sea">🏡 Ev Modu (Kafesiz)</span>
+        <span class="xs muted">Kafe seçimi veya QR check-in olmadan doğrudan evde/uzaktan odaklanıyorsun</span>
+      </div>`
+    : (m.ses
+      ? `<div class="row" style="gap:8px">
+          <span class="tag ok">✓ QR Aktif · ${esc(E.cafe(A.s, m.ses.cid).name)} (Masa ${m.ses.tid})</span>
+        </div>`
+      : `<div class="row" style="gap:8px">
+          <select id="focusCafePick" aria-label="Odaklanılacak kafe" style="padding:7px 11px;font-size:13px;font-weight:600">
+            ${A.s.cafes.map(x => `<option value="${x.cafe_id}" ${x.cafe_id === cur ? 'selected' : ''}>☕ ${esc(x.name)} (${esc(x.district)})</option>`).join('')}
+          </select>
+          <button type="button" class="soft xs" style="padding:7px 11px" data-act="view" data-v="floor">Kroki / QR →</button>
+        </div>`);
+
+  $('v-focus').innerHTML = `<div class="focus-mode-bar">
+      <div class="row" style="gap:10px">
+        <div class="mode-pill-seg" role="tablist" aria-label="Çalışma modu">
+          <button type="button" role="tab" data-act="focus-mode" data-v="cafe" aria-selected="${locMode === 'cafe'}">☕ Kafe Modu</button>
+          <button type="button" role="tab" data-act="focus-mode" data-v="home" aria-selected="${locMode === 'home'}">🏡 Ev Modu (Kafesiz)</button>
+        </div>
+      </div>
+      ${modeContextHtml}
+    </div>
+    <div id="focusActiveWrap">${qrStrip}</div>
     <div class="focus-layout">
       <div class="stack">
         <div class="panel scene-card mode-${dm} stack" style="gap:12px">
@@ -1715,7 +1786,7 @@ function renderFocus() {
           </div>
           <div class="scene-frame">
             ${cozySceneSvg(m.equipped, rt, dm)}
-            ${sceneBubble ? `<div class="scene-bubble">${esc(sceneBubble)}</div>` : ''}
+            ${sceneBubbleHtml()}
           </div>
           <div class="row" style="gap:6px">
             ${ownedItems.length
@@ -1732,11 +1803,14 @@ function renderFocus() {
       <div class="stack">
         <div class="panel timer-card">
           <div class="between" style="width:100%">
+            <span class="tag ${locMode === 'home' ? 'sea' : 'ok'}">${esc(focusModeBadgeText())}</span>
+            <span class="xs muted">${m.combo >= 2 ? `🔥 x${m.combo >= 3 ? '1.5' : '1.2'} · ` : ''}Odak: <b>${m.focusMin} dk</b> · Mola: <b>${m.breakMin || 0} dk</b></span>
+          </div>
+          <div class="between" style="width:100%;justify-content:center">
             <div class="day-seg" role="tablist" aria-label="Sayaç modu">
               <button type="button" role="tab" data-act="timer-tab" data-v="focus" aria-selected="${timerTab === 'focus'}">⏱️ Odak</button>
               <button type="button" role="tab" data-act="timer-tab" data-v="break" aria-selected="${timerTab === 'break'}">☕ Mola</button>
             </div>
-            <span class="xs muted">${m.combo >= 2 ? `🔥 x${m.combo >= 3 ? '1.5' : '1.2'} · ` : ''}Odak: <b>${m.focusMin} dk</b> · Mola: <b>${m.breakMin || 0} dk</b></span>
           </div>
           <div class="preset-group">
             ${visiblePresets.map(p =>
@@ -2350,6 +2424,7 @@ function doIn(cArg, tArg) {
     const rid = A.me.res && A.me.res.cid === cid && A.me.res.tid === tid ? A.me.res.id : null;
     const id = E.checkIn(A.s, cid, tid, 1, rid);
     A.me.ses = { id, cid, tid, startedAt: A.s.demo_now, focusMin: 0, breakMin: 0 }; if (rid) A.me.res = null;
+    A.me.focusLocationMode = 'cafe';
     A.me.beans += 10; A.me.visits[cid] = (A.me.visits[cid] || 0) + 1;
     bumpStreak();
     log(cid, `Giriş QR: masa ${tid}`);
@@ -2434,20 +2509,39 @@ async function ask(text) {
     </div>`;
   });
   box.innerHTML = `<div class="answer">${html}</div>`;
-  if (res.length) { cur = res[0].cafe.cafe_id; sel = res[0].table.table_id; for (const id of ['fDistrict','fHood','fNoise','fArea']) $(id).value = ''; $('fSocket').checked = $('fFiber').checked = false; fillSelects(); renderList(); }
+  if (res.length) { cur = res[0].cafe.cafe_id; sel = res[0].table.table_id; for (const id of ['fDistrict','fHood','fNoise','fArea','fSort']) $(id).value = ''; fillSelects(); renderList(); }
 }
 
 document.addEventListener('click', e => {
-  // SVG içindeki etkileşimli eşyalara tıklama
+  // SVG içindeki etkileşimli eşyalara tıklama (aynı eşyaya tekrar tıkla → kapat)
   const si = e.target.closest('[data-scene-item]');
   if (si) {
     const id = si.dataset.sceneItem, it = SHOP_ITEMS.find(x => x.id === id);
-    if (id === 'lamp') lampWarm = !lampWarm;
-    if (it) { sceneBubble = it.clickMsg; renderFocus(); }
+    if (sceneBubble && sceneBubbleItemId === id) {
+      sceneBubble = ''; sceneBubbleItemId = null;
+    } else {
+      if (id === 'lamp') lampWarm = !lampWarm;
+      if (it) { sceneBubble = it.clickMsg; sceneBubbleItemId = id; }
+    }
+    renderFocus();
     return;
   }
-  const b = e.target.closest('[data-act]'); if (!b) return;
+  const b = e.target.closest('[data-act]');
+  if (!b) {
+    // Sahnede boş bir alana tıklandığında konuşma balonunu kapat
+    if (sceneBubble && e.target.closest('.scene-frame, .focus-expanded-stage') && !e.target.closest('.scene-bubble')) {
+      sceneBubble = ''; sceneBubbleItemId = null; renderFocus();
+    }
+    return;
+  }
   const { act, v } = b.dataset;
+  if (act === 'close-bubble') { sceneBubble = ''; sceneBubbleItemId = null; renderFocus(); return; }
+  if (act === 'focus-mode') {
+    A.me.focusLocationMode = v === 'home' ? 'home' : 'cafe';
+    save(); renderFocus();
+    toast(A.me.focusLocationMode === 'home' ? '🏡 Ev Modu (Kafesiz) aktif. Kafe seçimi olmadan odaklanabilirsin.' : '☕ Kafe Modu aktif.');
+    return;
+  }
   if (act === 'ui-theme') { applyUiTheme(v); toast(v === 'dark' ? 'Antalya (Dark) teması aktif.' : 'Antalya (Cozy) teması aktif.'); return; }
   if (act === 'login-tab') { loginTab = v; syncLoginForm(true); return; }
   if (act === 'quick-login') { syncLoginForm(true); doLogin(loginTab); return; }
@@ -2491,7 +2585,7 @@ document.addEventListener('click', e => {
     if (first) { focusPreset = first; focusSec = first.min * 60; }
     renderFocus(); return;
   }
-  else if (act === 'room-theme') { A.me.roomTheme = v; sceneBubble = ''; save(); renderFocus(); return; }
+  else if (act === 'room-theme') { A.me.roomTheme = v; sceneBubble = ''; sceneBubbleItemId = null; save(); renderFocus(); return; }
   else if (act === 'day-mode') { A.me.dayTime = v; save(); renderFocus(); return; }
   else if (act === 'toggle-expand') { focusExpanded = !focusExpanded; renderFocus(); return; }
   else if (act === 'sound') {
@@ -2511,7 +2605,7 @@ document.addEventListener('click', e => {
     $('tablePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   } else if (act === 'adv') { advance(+v); save(); }
-  else if (act === 'reset') { stopTimer(); blockTickSec = 0; blockAdvancedMin = 0; SoundEngine.stopAll(); focusExpanded = false; timerTab = 'focus'; focusPreset = FOCUS_PRESETS[0]; focusSec = 1500; A = fresh(); sel = null; bizWeekIdx = Math.max(0, BIZ_CAL.weeks.length - 1); bizSelDay = null; bizMonthKey = null; bizSelMonthWeek = null; bizSelHour = null; cur = role === 'owner' && ownerCafeId ? ownerCafeId : 'KSL'; $('answer').innerHTML = ''; save(); toast('Demo başlangıç durumuna döndü.'); }
+  else if (act === 'reset') { stopTimer(); blockTickSec = 0; blockAdvancedMin = 0; SoundEngine.stopAll(); focusExpanded = false; sceneBubble = ''; sceneBubbleItemId = null; timerTab = 'focus'; focusPreset = FOCUS_PRESETS[0]; focusSec = 1500; A = fresh(); sel = null; bizWeekIdx = Math.max(0, BIZ_CAL.weeks.length - 1); bizSelDay = null; bizMonthKey = null; bizSelMonthWeek = null; bizSelHour = null; cur = role === 'owner' && ownerCafeId ? ownerCafeId : 'KSL'; $('answer').innerHTML = ''; save(); toast('Demo başlangıç durumuna döndü.'); }
   else if (act === 'qrin') return doIn(b.dataset.c, b.dataset.t);
   else if (act === 'qrextend') return doExtend(b.dataset.c, b.dataset.t);
   else if (act === 'qrout') return doOut(b.dataset.c, b.dataset.t);
@@ -2548,7 +2642,10 @@ document.addEventListener('click', e => {
   } else if (act === 'equip') {
     if (!A.me.owned.includes(v)) return;
     const i = A.me.equipped.indexOf(v);
-    if (i >= 0) A.me.equipped.splice(i, 1); else A.me.equipped.push(v);
+    if (i >= 0) {
+      A.me.equipped.splice(i, 1);
+      if (sceneBubbleItemId === v) { sceneBubble = ''; sceneBubbleItemId = null; }
+    } else A.me.equipped.push(v);
     save();
     const it = SHOP_ITEMS.find(x => x.id === v);
     toast(i >= 0 ? `${it.name} odadan kaldırıldı.` : `${it.emo} ${it.name} Odak Odası'na yerleştirildi!`);
@@ -2561,10 +2658,18 @@ document.addEventListener('click', e => {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'focusTaskInput') focusTask = e.target.value;
+  if (e.target.dataset && e.target.dataset.soundVol) {
+    const sid = e.target.dataset.soundVol, pct = +e.target.value;
+    SoundEngine.setItemVolume(sid, pct / 100);
+    const lbl = document.querySelector(`[data-sound-vol-lbl="${sid}"]`);
+    if (lbl) lbl.textContent = `%${pct}`;
+  }
   if (e.target.id === 'volRange' || e.target.id === 'volRangeHud') {
-    SoundEngine.setVolume((+e.target.value) / 100);
-    if ($('volRange')) $('volRange').value = e.target.value;
-    if ($('volRangeHud')) $('volRangeHud').value = e.target.value;
+    const pct = +e.target.value;
+    SoundEngine.setVolume(pct / 100);
+    if ($('volRange')) $('volRange').value = pct;
+    if ($('volRangeHud')) $('volRangeHud').value = pct;
+    if ($('masterVolLbl')) $('masterVolLbl').textContent = `🔊 Ana %${pct}`;
   }
   if (['mTitle', 'mNormal', 'mSale', 'mCond', 'mDesc'].includes(e.target.id)) {
     const draft = {
@@ -2655,6 +2760,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'autoExpandChk') { autoExpand = e.target.checked; }
   else if (e.target.id === 'bizWeekSelect') { bizWeekIdx = +e.target.value; bizSelDay = null; renderBiz(); }
+  else if (e.target.id === 'focusCafePick') { cur = e.target.value; sel = null; renderFocus(); }
   else if (e.target.id === 'floorCafe') { cur = e.target.value; sel = null; render(); }
   else if (e.target.id === 'vibeCafeFilter') { vibeCafeFilter = e.target.value; renderVibe(); }
   else if (/^f[A-Z]/.test(e.target.id)) { if (e.target.id === 'fDistrict') $('fHood').value = ''; fillSelects(); renderList(); }
