@@ -81,7 +81,10 @@ kafe-asistani/
 │   ├── cards/                  # 18 kafe + KURALLAR.md bilgi kartları
 │   └── chunks.json             # 79 arama parçası (chunk)
 ├── docs/
-│   └── sistem_istemi.md        # MCP sunucusu sistem yönergesi
+│   ├── sistem_istemi.md        # MCP sunucusu sistem yönergesi
+│   ├── cozydesk_proje_raporu.md # Kapsamlı mimari, UX, 12 akış ve teknik sözlük raporu
+│   ├── cozydesk_sunum.html     # 16 slaytlık interaktif offline sunum (PDF destekli)
+│   └── cozydesk_sunum_notlari.md # Slayt konuşmacı metni, demo akışı ve soru-cevap rehberi
 ├── portal/
 │   ├── build.py                # Tek dosya portal/index.html derleyici
 │   ├── template.html           # cozydesk arayüz ve uygulama mantığı

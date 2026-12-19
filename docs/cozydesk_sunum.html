@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cozydesk · Proje Sunumu (Antalya Study Cafe & Odak Ekosistemi)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#faf4ea;--panel:#fffdf8;--surface:#f3e9db;--ink:#2b211a;--muted:#766355;
+  --line:rgba(88,62,42,.13);--sage:#548068;--sage-soft:#e4f0e8;--sage-deep:#294937;
+  --terra:#d16d4f;--terra-soft:#fcebe4;--terra-deep:#8b3921;
+  --latte:#b97f4e;--latte-soft:#f7e8d6;--latte-deep:#6b411c;
+  --sea:#3e8397;--sea-soft:#e2f2f6;--sea-deep:#1f5261;
+  --honey:#eab444;--honey-soft:#fef4d7;--honey-deep:#5b3d00;
+  --shadow:0 10px 34px -14px rgba(68,44,24,.18);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#11151d;--panel:#1a202c;--surface:#222a3a;--ink:#f4eee5;--muted:#a8a299;
+  --line:rgba(244,238,229,.10);--sage:#6aa887;--sage-soft:#1a3327;--sage-deep:#a9e2c3;
+  --terra:#e28162;--terra-soft:#38221b;--terra-deep:#f8baa5;
+  --latte:#d79c68;--latte-soft:#34271b;--latte-deep:#f4cca5;
+  --sea:#5da8be;--sea-soft:#182e36;--sea-deep:#a4dce9;
+  --honey:#f0be4d;--honey-soft:#372c14;--honey-deep:#fae09a;
+  --shadow:0 18px 46px rgba(0,0,0,.48);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow:hidden;transition:background .3s,color .3s}
+body{display:flex;flex-direction:column}
+h1,h2,h3,h4{font-family:var(--disp);margin:0;letter-spacing:-.02em;line-height:1.14;color:var(--ink)}
+p{margin:0}
+code{background:var(--surface);padding:2px 6px;border-radius:6px;font-size:.88em;border:1px solid var(--line)}
+
+/* Üst çubuk */
+.topbar{
+  height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--line);background:var(--panel);flex:0 0 auto;z-index:20
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:9px;object-fit:contain;background:#fdf7ee;border:1px solid var(--line)}
+.tb-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button,.btn-link{
+  font:600 12.5px var(--body);cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:6px 11px;border-radius:9px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:all .15s
+}
+button:hover,.btn-link:hover{border-color:var(--sage);background:var(--sage-soft);color:var(--sage-deep)}
+button.pri,.btn-link.pri{background:var(--sage);border-color:var(--sage);color:#fff}
+button.pri:hover,.btn-link.pri:hover{filter:brightness(1.06);color:#fff}
+button.active{background:var(--terra-soft);border-color:var(--terra);color:var(--terra-deep)}
+
+/* Sahne */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 24px;position:relative;overflow:hidden}
+.deck{width:100%;max-width:1200px;height:100%;max-height:700px;position:relative}
+.slide{
+  position:absolute;inset:0;background:var(--panel);border:1px solid var(--line);border-radius:26px;
+  padding:34px 42px;box-shadow:var(--shadow);display:none;flex-direction:column;gap:18px;overflow:auto
+}
+.slide.active{display:flex;animation:fadeIn .26s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sage-deep);background:var(--sage-soft);padding:4px 12px;border-radius:99px;width:fit-content}
+.kicker.terra{background:var(--terra-soft);color:var(--terra-deep)}
+.kicker.latte{background:var(--latte-soft);color:var(--latte-deep)}
+.kicker.sea{background:var(--sea-soft);color:var(--sea-deep)}
+.slide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.slide-head h2{font-size:30px;font-weight:800}
+.slide-head p{font-size:15px;color:var(--muted);margin-top:5px}
+.slide-num{font:700 13px var(--disp);color:var(--muted);background:var(--surface);padding:5px 11px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.hi{background:linear-gradient(135deg,var(--panel),var(--sage-soft));border-color:rgba(84,128,104,.35)}
+.card.warm{background:linear-gradient(135deg,var(--panel),var(--terra-soft));border-color:rgba(209,109,79,.32)}
+.card.sea{background:linear-gradient(135deg,var(--panel),var(--sea-soft));border-color:rgba(62,131,151,.32)}
+.card h3{font-size:17px;font-weight:700}
+.card p,.card li{font-size:13.8px;color:var(--muted)}
+.card b{color:var(--ink)}
+.card ul{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.kpi-big{font:800 32px var(--disp);color:var(--ink);line-height:1}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.pill.ok{background:var(--sage-soft);color:var(--sage-deep);border-color:transparent}
+.pill.terra{background:var(--terra-soft);color:var(--terra-deep);border-color:transparent}
+.pill.latte{background:var(--latte-soft);color:var(--latte-deep);border-color:transparent}
+.pill.sea{background:var(--sea-soft);color:var(--sea-deep);border-color:transparent}
+
+.svg-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:center;flex:1;min-height:0}
+.svg-box svg{width:100%;height:100%;max-height:430px;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl tr.win{background:var(--sage-soft);font-weight:700}
+
+/* Kapak slaytı */
+.cover{justify-content:center;align-items:center;text-align:center;gap:22px;background:radial-gradient(circle at 14% 12%,var(--latte-soft) 0%,transparent 45%),radial-gradient(circle at 88% 84%,var(--sea-soft) 0%,transparent 45%),var(--panel)}
+.cover-logo{width:146px;height:146px;border-radius:30px;object-fit:contain;background:#fdf7ee;padding:6px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.cover h1{font-size:48px;font-weight:800;letter-spacing:-.03em}
+.cover .sub{font-size:19px;color:var(--muted);max-width:740px}
+
+/* Alt kontrol & Konuşmacı Notları */
+.notes-drawer{
+  background:var(--surface);border-top:1px solid var(--line);padding:12px 24px;font-size:13.5px;color:var(--ink);
+  display:none;gap:8px;flex-direction:column;max-height:132px;overflow:auto;flex:0 0 auto
+}
+.notes-drawer.open{display:flex}
+.notes-drawer b{color:var(--sage-deep);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.bottombar{
+  height:48px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  border-top:1px solid var(--line);background:var(--panel);flex:0 0 auto
+}
+.prog{flex:1;height:6px;background:var(--surface);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--terra));transition:width .25s}
+
+/* Genel Bakış (Grid) */
+.overview{position:fixed;inset:52px 0 48px 0;background:rgba(17,21,29,.82);backdrop-filter:blur(8px);z-index:30;display:none;padding:24px;overflow:auto}
+.overview.open{display:block}
+.ov-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ov-item{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px}
+.ov-item.cur{border-color:var(--terra);background:var(--terra-soft)}
+.ov-item span{font-size:11px;font-weight:700;color:var(--muted)}
+.ov-item b{font-family:var(--disp);font-size:15px;color:var(--ink)}
+
+@media (max-width:900px){
+  .slide{padding:20px 22px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .cover h1{font-size:32px}
+  .slide-head h2{font-size:23px}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.bottombar,.notes-drawer,.overview{display:none!important}
+  .stage{padding:0;display:block;overflow:visible}
+  .deck{max-width:none;max-height:none;height:auto}
+  .slide{position:static;display:flex!important;page-break-after:always;break-after:page;border-radius:0;box-shadow:none;min-height:96vh;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="../portal/logo.png" alt="cozydesk">
+    <span>cozydesk · Proje Sunumu</span>
+  </div>
+  <div class="tb-actions">
+    <button type="button" id="btnNotes" title="Konuşmacı & Pazarlama Notları (N)">🎙️ Notlar (N)</button>
+    <button type="button" id="btnGrid" title="Tüm Slaytlar (G)">▦ Slaytlar (G)</button>
+    <button type="button" id="btnTheme" title="Tema Değiştir (T)">🌓 Cozy / Dark (T)</button>
+    <button type="button" id="btnPrint" title="PDF Olarak Kaydet">🖨️ PDF / Yazdır</button>
+    <a class="btn-link pri" href="../portal/index.html" target="_blank">🚀 Canlı Uygulama</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="deck" id="deck">
+
+    <!-- SLAYT 1: KAPAK -->
+    <section class="slide cover active" data-title="Kapak · cozydesk" data-note="Açılışta 10 saniyede vizyonu verin: 'cozydesk sadece bir masa rezervasyon aracı değil; Antalya'daki öğrenciler, uzaktan çalışanlar ve study kafeler için yapay zeka destekli odak ve operasyon ekosistemidir.'">
+      <img class="cover-logo" src="../portal/logo.png" alt="cozydesk logosu">
+      <span class="kicker">Antalya Study Cafe &amp; Odak Ekosistemi</span>
+      <h1>cozydesk</h1>
+      <p class="sub">Doğru çalışma masasını saniyeler içinde bul, gerçek ortam sesleriyle ister kafede ister evde derin odaklan, işletmeler için masa verimliliğini ve kupon gelirini büyüt.</p>
+      <div class="grid-4" style="width:100%;max-width:840px;margin-top:6px">
+        <div class="card"><div class="kpi-big">4 İlçe</div><p>Konyaaltı · Muratpaşa · Kepez · Döşemealtı</p></div>
+        <div class="card"><div class="kpi-big">18 Kafe</div><p>317 tekil (1 kişi = 1 QR) çalışma masası</p></div>
+        <div class="card"><div class="kpi-big">151K+</div><p>120 günlük oturum verisi &amp; ML modeli</p></div>
+        <div class="card"><div class="kpi-big">1 Dosya</div><p>Sunucusuz, çevrimdışı çalışan SPA portal</p></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: PROBLEM & FIRSAT -->
+    <section class="slide" data-title="Problem & Pazar Fırsatı" data-note="Önce herkesin yaşadığı gerçek acıyı anlatın: Antalya'da sınav haftasında prizli masa aramak kabus, işletmeciler içinse çıkış yapmayı unutanlar ve randevu karmaşası ciddi gelir kaybı.">
+      <div class="slide-head">
+        <div><span class="kicker terra">01 · Problem &amp; Fırsat</span><h2>Study Kafe Ekosisteminde İki Taraflı Verimsizlik</h2><p>Antalya'nın hızla büyüyen öğrenci ve uzaktan çalışan nüfusu ile çalışma kafeleri arasında canlı veri köprüsü yok.</p></div>
+        <span class="slide-num">2 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card warm">
+          <h3>🎓 Öğrenci &amp; Uzaktan Çalışan Tarafı</h3>
+          <ul>
+            <li><b>Priz &amp; Sessizlik Belirsizliği:</b> Kafelere gidip boş, prizli ve hızlı internetli masa bulamadan geri dönmek.</li>
+            <li><b>Bekleme Körlüğü:</b> Dolu masaların tahminen kaç dakika içinde boşalacağını bilememek.</li>
+            <li><b>Odaklanma Kopukluğu:</b> Masa bulmak ayrı, Pomodoro sayacı ayrı, ortam sesi ayrı uygulamalarda dağınık.</li>
+            <li><b>Güvensiz Yorumlar:</b> Kafeye hiç gitmemiş kişilerin bıraktığı yanıltıcı değerlendirmeler.</li>
+          </ul>
+        </div>
+        <div class="card sea">
+          <h3>🏪 Study Kafe İşletmecisi Tarafı</h3>
+          <ul>
+            <li><b>Hayalet Dolu Masalar:</b> Müşteri çıkarken haber vermediğinde sistemde boş masaların saatlerce dolu görünmesi.</li>
+            <li><b>Walk-in vs Randevu Çatışması:</b> Tüm masalar randevuya açılırsa kapıdan gelen sadık müşteri kaybedilir.</li>
+            <li><b>Verisiz Yönetim:</b> Hangi hafta, hangi gün veya saatte ortalama kaç dakika oturulduğunun ölçülememesi.</li>
+            <li><b>Düşük Kampanya Dönüşümü:</b> Haftanın indirimli çalışma menüsünün doğru hedef kitleye anlık ulaşamaması.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: ÇÖZÜM & BÜYÜME DÖNGÜSÜ -->
+    <section class="slide" data-title="Çözüm · cozydesk Döngüsü" data-note="Pazarlama vurgusu: Ev Modu sayesinde kullanıcı kafeye gitmediği gün de uygulamayı kullanır; böylece uygulama silinmez ve kafeye gideceği gün ilk açtığı platform cozydesk olur.">
+      <div class="slide-head">
+        <div><span class="kicker">02 · Çözüm &amp; Değer Önerisi</span><h2>Tek Uygulamada Kendi Kendini Besleyen Ekosistem</h2><p>Masa keşfi, QR check-in, odaklanma oyunu, topluluk ve işletme büyümesini tek akışta birleştirir.</p></div>
+        <span class="slide-num">3 / 16</span>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 980 340" role="img" aria-label="cozydesk ekosistem döngüsü">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#548068"/></marker></defs>
+          <rect x="20" y="34" width="170" height="106" rx="18" fill="#e4f0e8" stroke="#548068" stroke-width="2"/>
+          <text x="105" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#294937">1. Keşfet &amp; Sırala</text>
+          <text x="105" y="92" text-anchor="middle" font-size="12.5" fill="#2b211a">Doğal dil önerici</text>
+          <text x="105" y="112" text-anchor="middle" font-size="12.5" fill="#2b211a">Priz &amp; Mbps sıralama</text>
+
+          <line x1="192" y1="87" x2="232" y2="87" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+
+          <rect x="236" y="34" width="174" height="106" rx="18" fill="#e2f2f6" stroke="#3e8397" stroke-width="2"/>
+          <text x="323" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#1f5261">2. Kroki &amp; QR</text>
+          <text x="323" y="92" text-anchor="middle" font-size="12.5" fill="#2b211a">30 dk / 1 sa randevu</text>
+          <text x="323" y="112" text-anchor="middle" font-size="12.5" fill="#2b211a">1 kişi = 1 QR giriş</text>
+
+          <line x1="412" y1="87" x2="452" y2="87" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+
+          <rect x="456" y="34" width="194" height="106" rx="18" fill="#f7e8d6" stroke="#b97f4e" stroke-width="2"/>
+          <text x="553" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#6b411c">3. Odak Odası</text>
+          <text x="553" y="92" text-anchor="middle" font-size="12.5" fill="#2b211a">Kafe Modu / Ev Modu</text>
+          <text x="553" y="112" text-anchor="middle" font-size="12.5" fill="#2b211a">8 gerçek ses · 4 ambiyans</text>
+
+          <line x1="652" y1="87" x2="692" y2="87" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+
+          <rect x="696" y="34" width="260" height="106" rx="18" fill="#fcebe4" stroke="#d16d4f" stroke-width="2"/>
+          <text x="826" y="68" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#8b3921">4. Çekirdek &amp; Köşem</text>
+          <text x="826" y="92" text-anchor="middle" font-size="12.5" fill="#2b211a">16 etkileşimli sahne eşyası</text>
+          <text x="826" y="112" text-anchor="middle" font-size="12.5" fill="#2b211a">İşletmeyi zorlamayan oyunlaştırma</text>
+
+          <path d="M826 142 L826 196" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+
+          <rect x="520" y="200" width="436" height="110" rx="18" fill="#fffdf8" stroke="#548068" stroke-width="2"/>
+          <text x="738" y="234" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#294937">5. Ziyaret Doğrulamalı Vibe Akışı</text>
+          <text x="738" y="258" text-anchor="middle" font-size="12.5" fill="#2b211a">Yalnızca QR okutulan kafeye not + Herkese açık 6 ifade tepkisi &amp; alt yorum</text>
+          <text x="738" y="280" text-anchor="middle" font-size="12.5" fill="#766355">Organik sosyal kanıt → Yeni öğrencileri kafelere çeker</text>
+
+          <line x1="518" y1="255" x2="474" y2="255" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+
+          <rect x="20" y="200" width="450" height="110" rx="18" fill="#fffdf8" stroke="#b97f4e" stroke-width="2"/>
+          <text x="245" y="234" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#6b411c">6. İşletme Sahibi Paneli &amp; Kupon Büyümesi</text>
+          <text x="245" y="258" text-anchor="middle" font-size="12.5" fill="#2b211a">18 Hafta / 5 Ay dinamik analitik · Fiyatlı kupon oluşturucu · Silinebilir duyuru</text>
+          <text x="245" y="280" text-anchor="middle" font-size="12.5" fill="#766355">Yayınlanan kuponlar anında 1. adımda (Keşfet) görünür</text>
+
+          <path d="M105 198 L105 144" stroke="#548068" stroke-width="2.6" marker-end="url(#arr)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: SİSTEM MİMARİSİ -->
+    <section class="slide" data-title="Bütünsel Sistem Mimarisi" data-note="Teknik jüriye şunu vurgulayın: Aynı iş kuralları hem Python MCP sunucusunda hem tarayıcıdaki JS motorunda birebir yaşar; build.py tüm ekosistemi 583 KB'lık tek çevrimdışı HTML'e derler.">
+      <div class="slide-head">
+        <div><span class="kicker sea">03 · Teknik Mimari</span><h2>5 Katmanlı Bütünsel Sistem Mimarisi</h2><p>Veri üretimi, ML/RAG katmanı, çift taraflı kural motoru, tek dosya derleme ve gerçek zamanlı istemci.</p></div>
+        <span class="slide-num">4 / 16</span>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 980 390" role="img" aria-label="5 katmanlı mimari şeması">
+          <!-- Katman 1 -->
+          <rect x="16" y="10" width="948" height="62" rx="12" fill="#f7e8d6" stroke="#b97f4e" stroke-width="1.6"/>
+          <text x="34" y="34" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#6b411c">KATMAN 1 · VERİ ÜRETİMİ</text>
+          <text x="34" y="55" font-size="12.5" fill="#2b211a">data_gen.py → antalya_kafeler_durum.json (18 kafe, 317 tekil masa) + qr_oturum_gecmisi.csv (120 gün, 151.296 oturum)</text>
+          <!-- Katman 2 -->
+          <rect x="16" y="86" width="464" height="72" rx="12" fill="#e4f0e8" stroke="#548068" stroke-width="1.6"/>
+          <text x="34" y="110" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#294937">KATMAN 2A · ML SÜRE TAHMİNİ</text>
+          <text x="34" y="131" font-size="12" fill="#2b211a">model/train.py (5 model zaman bazlı kıyaslama)</text>
+          <text x="34" y="148" font-size="12" fill="#2b211a">→ sure_tablosu.json (HistGradientBoosting · 432 bağlam)</text>
+
+          <rect x="500" y="86" width="464" height="72" rx="12" fill="#e2f2f6" stroke="#3e8397" stroke-width="1.6"/>
+          <text x="518" y="110" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#1f5261">KATMAN 2B · RAG BİLGİ ARAMA</text>
+          <text x="518" y="131" font-size="12" fill="#2b211a">rag/build_cards.py → 18 Kafe + KURALLAR.md (79 chunk)</text>
+          <text x="518" y="148" font-size="12" fill="#2b211a">rag/search.py (Karakter 3-5 n-gram TF-IDF arama)</text>
+          <!-- Katman 3 -->
+          <rect x="16" y="172" width="464" height="66" rx="12" fill="#fffdf8" stroke="#548068" stroke-width="1.8"/>
+          <text x="34" y="196" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#294937">KATMAN 3A · PYTHON MCP SUNUCUSU</text>
+          <text x="34" y="217" font-size="12" fill="#2b211a">mcp_server/engine.py + server.py (FastMCP stdio · 10 araç)</text>
+
+          <rect x="500" y="172" width="464" height="66" rx="12" fill="#fffdf8" stroke="#d16d4f" stroke-width="1.8"/>
+          <text x="518" y="196" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#8b3921">KATMAN 3B · TARAYICI KURAL MOTORU</text>
+          <text x="518" y="217" font-size="12" fill="#2b211a">portal/engine.js (Python kurallarının birebir JS eşleniği)</text>
+          <!-- Katman 4 -->
+          <rect x="16" y="252" width="948" height="58" rx="12" fill="#fcebe4" stroke="#d16d4f" stroke-width="1.6"/>
+          <text x="34" y="275" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#8b3921">KATMAN 4 · TEK DOSYA DERLEME (portal/build.py)</text>
+          <text x="34" y="296" font-size="12.5" fill="#2b211a">template.html + engine.js + qrcode.js + base64 logo.png + 120 günlük analitik matris → portal/index.html (583 KB)</text>
+          <!-- Katman 5 -->
+          <rect x="16" y="324" width="948" height="56" rx="12" fill="#2b211a"/>
+          <text x="34" y="347" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#faf4ea">KATMAN 5 · ÇALIŞMA ANI (SPA + MEDYA + SENKRONİZASYON)</text>
+          <text x="34" y="367" font-size="12.5" fill="#e6d9c8">index.html → portal/index.html · 8 gerçek ses (sounds_cozydesk/) · localStorage &amp; storage event çift sekme senkronu</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: KLASÖR & DOSYA HARİTASI -->
+    <section class="slide" data-title="Proje Klasör & Dosya Haritası" data-note="Projenin ne kadar temiz ve modüler olduğunu gösterin: Eski/gereksiz tüm dosyalar temizlendi; her klasörün tek ve net bir sorumluluğu var.">
+      <div class="slide-head">
+        <div><span class="kicker">04 · Kod Tabanı Haritası</span><h2>Modüler Klasör ve Dosya Mimarisi</h2><p>Gereksiz dosyalardan arındırılmış, her katmanı ayrık ve test edilebilir yapı.</p></div>
+        <span class="slide-num">5 / 16</span>
+      </div>
+      <div class="grid-3" style="flex:1">
+        <div class="card">
+          <h3>📊 Veri &amp; Kök</h3>
+          <ul>
+            <li><code>index.html</code> — GitHub Pages giriş yönlendirme</li>
+            <li><code>data_gen.py</code> — 120 gün tekil sentetik veri üretici</li>
+            <li><code>data/antalya_kafeler_durum.json</code> — Canlı demo tohumu</li>
+            <li><code>data/qr_oturum_gecmisi.csv</code> — 151.296 oturum</li>
+            <li><code>data/*.csv</code> — Kafe, masa, rezervasyon, kullanıcı, vibe, ödül</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🤖 ML, RAG &amp; MCP</h3>
+          <ul>
+            <li><code>model/train.py</code> — 5 model kıyaslama &amp; eğitim</li>
+            <li><code>model/sure_tablosu.json</code> — 432 bağlamlı ML tablosu</li>
+            <li><code>model/metrikler.json</code> — MAE/RMSE &amp; özellik önemi</li>
+            <li><code>mcp_server/engine.py</code> &amp; <code>server.py</code> — FastMCP (10 araç)</li>
+            <li><code>rag/build_cards.py</code>, <code>search.py</code>, <code>chunks.json</code> (79 parça)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🎨 Portal, Belgeler &amp; Test</h3>
+          <ul>
+            <li><code>portal/build.py</code> &amp; <code>template.html</code> &amp; <code>engine.js</code></li>
+            <li><code>portal/index.html</code> — Tek dosya çevrimdışı uygulama</li>
+            <li><code>portal/logo.png</code> &amp; <code>sounds_cozydesk/</code> (8 ses)</li>
+            <li><code>docs/</code> — Sistem istemi, Proje Raporu, Sunum, Notlar</li>
+            <li><code>tests/</code> — 10 pytest kural testi + MCP + JS/UI testleri</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: ÇEKİRDEK İŞ KURALLARI -->
+    <section class="slide" data-title="Çekirdek İş Kuralları" data-note="Her kuralın arkasındaki gerçek işletme ve kullanıcı deneyimi gerekçesini anlatın. Özellikle 4 saat sabit kapatma ile ML tahmininin yetki ayrımı çok güçlü bir mühendislik noktasıdır.">
+      <div class="slide-head">
+        <div><span class="kicker latte">05 · Operasyonel Güvenceler</span><h2>Çekirdek Sistem İş Kuralları</h2><p>Hem işletmeci kârlılığını hem öğrenci konforunu koruyan 4 ana kural sütunu.</p></div>
+        <span class="slide-num">6 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card hi">
+          <h3>1️⃣ Tekil Kullanım (1 Kişi = 1 QR)</h3>
+          <p>Tüm masalar ve girişler tekildir; grup/kişi sayısı karmaşası yoktur. Giriş QR <b>+10 Çekirdek</b>, Çıkış QR <b>+15 Çekirdek</b> kazandırır.</p>
+        </div>
+        <div class="card warm">
+          <h3>2️⃣ Sabit 4 Saat Otomatik Kapatma + Uzat</h3>
+          <p>Çıkış unutulursa oturum tam <b>240 dk</b> sonunda kapanır. Kullanıcı süre dolmadan <b>Süreyi Uzat (QR)</b> ile +4 saat ekleyebilir. ML ise yalnızca tahmini kalan süreyi (~XX dk) gösterir.</p>
+        </div>
+        <div class="card sea">
+          <h3>3️⃣ %40 Kontenjan &amp; %85 Yoğunluk Koruması</h3>
+          <p>Masaların en fazla <b>%40'ı Mavi</b> (randevuya açık), <b>%60'ı Yeşil</b> (walk-in) kalır. Doluluk <b>%85'i</b> geçince yeni randevu durdurulur.</p>
+        </div>
+        <div class="card">
+          <h3>4️⃣ 30 dk / 1 Saat Randevu + Sarı Koruma</h3>
+          <p>Randevu yalnızca <b>30 dk</b> veya <b>1 saat</b> sonrası için alınır. Onaylandığında masa anında <b>Sarı</b> olur (kalan dakika + alternatif masa önerisi). <b>15 dk</b> gelinmezse otomatik Mavi'ye döner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 7: ML MODEL KIYASLAMASI -->
+    <section class="slide" data-title="ML Süre Tahmini & Özellik Önemi" data-note="Rakamlarla güven verin: Zaman bazlı doğrulamayla 5 farklı model yarıştırdık. HistGradientBoosting Baseline'a göre ortalama hatayı %17,1 düşürdü. En belirleyici sinyal %33,1 ile prizli masa.">
+      <div class="slide-head">
+        <div><span class="kicker">06 · Yapay Zeka &amp; ML</span><h2>5 Model Kıyaslaması ve Özellik Önemi</h2><p>96 gün eğitim / 24 gün test · 151.296 tekil oturum · Kazanan: <b>HistGradientBoosting (34,90 dk MAE)</b></p></div>
+        <span class="slide-num">7 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📉 Model Test MAE Kıyaslaması (Düşük = Daha İyi)</h3>
+          <svg viewBox="0 0 460 250" style="width:100%;height:auto">
+            <g font-family="Figtree,sans-serif" font-size="12.5" fill="currentColor">
+              <text x="4" y="34" font-weight="700">HistGradientBoosting ★</text><rect x="175" y="18" width="215" height="22" rx="6" fill="#548068"/><text x="398" y="34" font-weight="800">34,90 dk</text>
+              <text x="4" y="78">LightGBM</text><rect x="175" y="62" width="216" height="22" rx="6" fill="#3e8397" opacity=".82"/><text x="398" y="78">34,95 dk</text>
+              <text x="4" y="122">Random Forest</text><rect x="175" y="106" width="220" height="22" rx="6" fill="#b97f4e" opacity=".78"/><text x="402" y="122">35,34 dk</text>
+              <text x="4" y="166">Ridge Regresyon</text><rect x="175" y="150" width="250" height="22" rx="6" fill="#d16d4f" opacity=".68"/><text x="431" y="166" font-size="11.5">40,5</text>
+              <text x="4" y="210">Baseline (Kantil)</text><rect x="175" y="194" width="260" height="22" rx="6" fill="#9a8b7f" opacity=".65"/><text x="438" y="210" font-size="11.5">42,1</text>
+            </g>
+          </svg>
+          <p>Baseline'a göre <b>%17,1 daha düşük MAE</b> ve <b>%17,3 daha düşük RMSE</b> (47,01 dk).</p>
+        </div>
+        <div class="card">
+          <h3>🔍 Oturma Süresini Belirleyen En Güçlü Sinyaller</h3>
+          <svg viewBox="0 0 460 250" style="width:100%;height:auto">
+            <g font-family="Figtree,sans-serif" font-size="12.5" fill="currentColor">
+              <text x="4" y="34" font-weight="700">⚡ Prizli Masa</text><rect x="165" y="18" width="245" height="22" rx="6" fill="#548068"/><text x="418" y="34" font-weight="800">%33,1</text>
+              <text x="4" y="78">🕒 Saat Dilimi</text><rect x="165" y="62" width="128" height="22" rx="6" fill="#3e8397"/><text x="302" y="78">%17,3</text>
+              <text x="4" y="122">⏰ Giriş Saati</text><rect x="165" y="106" width="127" height="22" rx="6" fill="#b97f4e"/><text x="301" y="122">%17,2</text>
+              <text x="4" y="166">🔇 Gürültü Seviyesi</text><rect x="165" y="150" width="123" height="22" rx="6" fill="#d16d4f"/><text x="297" y="166">%16,6</text>
+              <text x="4" y="210">📚 Sınav / Yoğun Hafta</text><rect x="165" y="194" width="74" height="22" rx="6" fill="#eab444"/><text x="248" y="210">%10,0</text>
+            </g>
+          </svg>
+          <p>Grup/kişi özellikleri kaldırılarak tamamen <b>tekil çalışma davranışına</b> odaklanıldı.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 8: UI/UX TASARIM SİSTEMİ -->
+    <section class="slide" data-title="UI & UX Tasarım Sistemi" data-note="Tasarım dilini satarken şu cümleyi kullanın: 'Müşteri ekranında tek bir teknik terim yok. Sıcak, yormayan, Z kuşağına hitap eden gerçek bir mobil uygulama hissi.'">
+      <div class="slide-head">
+        <div><span class="kicker terra">07 · UI / UX Tasarımı</span><h2>Z Kuşağına Yönelik Sıcak &amp; Duyarlı Tasarım Dili</h2><p>İki genel tema modu, net 5 sekmeli bilgi mimarisi ve müşteri tarafında sıfır teknik jargon.</p></div>
+        <span class="slide-num">8 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>☀️ Antalya (Cozy) &amp; 🌙 Antalya (Dark)</h3>
+          <div class="pill-row" style="margin:6px 0">
+            <span class="pill" style="background:#faf4ea;color:#2b211a">#FAF4EA Krem</span>
+            <span class="pill" style="background:#548068;color:#fff">#548068 Adaçayı</span>
+            <span class="pill" style="background:#d16d4f;color:#fff">#D16D4F Terakota</span>
+            <span class="pill" style="background:#12151c;color:#f4eee5">#12151C Gece Dark</span>
+          </div>
+          <ul>
+            <li><b>Tipografi:</b> Başlıklarda <code>Bricolage Grotesque</code>, metinlerde <code>Figtree</code>.</li>
+            <li><b>Özel Marka Kimliği:</b> Antalya Saat Kulesi ve marina esintili <code>cozydesk</code> logosu (base64 gömülü).</li>
+            <li><b>Erişilebilirlik:</b> Yüksek kontrastlı konuşma balonları (<code>#2b2420</code>), ARIA rolleri, klavye desteği.</li>
+          </ul>
+        </div>
+        <div class="card hi">
+          <h3>📱 Uygulama (App) Yerleşimi &amp; UX İlkeleri</h3>
+          <ul>
+            <li><b>Sıfır Yığılma:</b> Keşfet, Kroki, Odak Odası, Vibe Akışı ve Köşem ayrı sekmelerde nefes alır.</li>
+            <li><b>Responsive:</b> Masaüstünde üst sekme barı; 920px altında 5 sekmeli sabit mobil alt navigasyon.</li>
+            <li><b>Sıfır Teknik Jargon:</b> Müşteri ekranlarında MCP, RAG, MAE, RMSE, kantil kelimeleri hiç geçmez.</li>
+            <li><b>Akıllı Rehberlik:</b> QR okutulunca çıkış/uzatma butonlarının nerede olduğu anında hatırlatılır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 9: KULLANICI AKIŞI K1-K4 -->
+    <section class="slide" data-title="Kullanıcı Akışı · Keşfet, Randevu & QR" data-note="Kullanıcının uygulamaya girip masaya oturana kadarki tüm durum geçişlerini (Mavi → Sarı → Kırmızı → Boş) bu şema üzerinden 30 saniyede anlatabilirsiniz.">
+      <div class="slide-head">
+        <div><span class="kicker sea">08 · Kullanıcı Akışları (K1–K4)</span><h2>Keşfet → Randevu / Walk-in → QR → 4 Saat Kuralı</h2><p>Her masa durumunun net renk, geri sayım ve alternatif öneri akışı.</p></div>
+        <span class="slide-num">9 / 16</span>
+      </div>
+      <div class="svg-box">
+        <svg viewBox="0 0 980 310" role="img" aria-label="Kullanıcı masa ve QR akışı">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#3e8397"/></marker></defs>
+          <rect x="18" y="96" width="160" height="96" rx="16" fill="#e4f0e8" stroke="#548068" stroke-width="2"/>
+          <text x="98" y="132" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#294937">Keşfet</text>
+          <text x="98" y="155" text-anchor="middle" font-size="12" fill="#2b211a">Priz / Mbps sırala</text>
+          <text x="98" y="173" text-anchor="middle" font-size="12" fill="#2b211a">veya Doğal Dil Sor</text>
+
+          <line x1="180" y1="120" x2="236" y2="76" stroke="#3e8397" stroke-width="2.2" marker-end="url(#a2)"/>
+          <line x1="180" y1="168" x2="236" y2="218" stroke="#3e8397" stroke-width="2.2" marker-end="url(#a2)"/>
+
+          <rect x="242" y="24" width="205" height="94" rx="16" fill="#e7effb" stroke="#4a76bd" stroke-width="2"/>
+          <text x="344" y="56" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#27477a">Mavi Masa (%40)</text>
+          <text x="344" y="78" text-anchor="middle" font-size="12" fill="#2b211a">30 dk veya 1 saat randevu</text>
+          <text x="344" y="98" text-anchor="middle" font-size="12" fill="#2b211a">→ Hemen SARI koruma</text>
+
+          <rect x="242" y="178" width="205" height="94" rx="16" fill="#e4f3ea" stroke="#408b63" stroke-width="2"/>
+          <text x="344" y="210" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#294937">Yeşil Masa (%60)</text>
+          <text x="344" y="232" text-anchor="middle" font-size="12" fill="#2b211a">Walk-in anlık oturum</text>
+          <text x="344" y="252" text-anchor="middle" font-size="12" fill="#2b211a">%85+ yoğunlukta da açık</text>
+
+          <line x1="450" y1="72" x2="508" y2="122" stroke="#3e8397" stroke-width="2.2" marker-end="url(#a2)"/>
+          <line x1="450" y1="224" x2="508" y2="168" stroke="#3e8397" stroke-width="2.2" marker-end="url(#a2)"/>
+
+          <rect x="514" y="88" width="208" height="114" rx="16" fill="#fceae7" stroke="#c8594a" stroke-width="2"/>
+          <text x="618" y="120" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#8b3921">Kırmızı · Aktif QR</text>
+          <text x="618" y="143" text-anchor="middle" font-size="12" fill="#2b211a">+10 Çekirdek · ML ~XX dk</text>
+          <text x="618" y="163" text-anchor="middle" font-size="12" fill="#2b211a">Süreyi Uzat (+4 saat)</text>
+          <text x="618" y="183" text-anchor="middle" font-size="12" fill="#2b211a">Odak &amp; Mola senkron</text>
+
+          <line x1="724" y1="145" x2="770" y2="145" stroke="#3e8397" stroke-width="2.2" marker-end="url(#a2)"/>
+
+          <rect x="776" y="76" width="186" height="138" rx="16" fill="#fef4d7" stroke="#eab444" stroke-width="2"/>
+          <text x="869" y="110" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#5b3d00">Çıkış / Güvenlik</text>
+          <text x="869" y="135" text-anchor="middle" font-size="12" fill="#2b211a">✓ Çıkış QR: +15 Çekirdek</text>
+          <text x="869" y="158" text-anchor="middle" font-size="12" fill="#2b211a">⏳ 240 dk: Oto. Kapatma</text>
+          <text x="869" y="181" text-anchor="middle" font-size="12" fill="#2b211a">⌛ 15 dk: No-Show Serbest</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLAYT 10: ODAK ODASI -->
+    <section class="slide" data-title="Odak Odası & 8 Gerçek Ses" data-note="Canlı demoda burada mutlaka 2 sesi (ör. Yağmur + Lo-fi) aynı anda açıp, Gün Modu'nu Akşam'a alın ve sahnedeki kediye veya lambaya tıklayarak izleyiciyi etkileyin!">
+      <div class="slide-head">
+        <div><span class="kicker latte">09 · Kullanıcı Akışı (K5)</span><h2>İnteraktif Odak Odası ve 8 Gerçek Ortam Sesi</h2><p>Kullanıcıyı uygulamaya her gün geri getiren atmosferik çalışma stüdyosu.</p></div>
+        <span class="slide-num">10 / 16</span>
+      </div>
+      <div class="grid-3">
+        <div class="card hi">
+          <h3>☕ Kafe &amp; 🏡 Ev Modu</h3>
+          <ul>
+            <li><b>Kafe Modu:</b> Aktif QR oturumu veya seçili kafeyle senkronize çalışma.</li>
+            <li><b>Ev Modu (Kafesiz):</b> Check-in olmadan evde/uzaktan doğrudan odaklanma.</li>
+            <li><b>Tam Ekran Stüdyo:</b> Başlatınca otomatik büyüyen dikkat dağıtmayan HUD.</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <h3>🎨 4 Ambiyans × 3 Gün Modu</h3>
+          <ul>
+            <li><b>Ambiyans:</b> Ev, Sahil (Akdeniz), Kütüphane, Kafe.</li>
+            <li><b>Gün Modu:</b> Sabah, Öğle, Akşam (parlayan laptop, sıcak lamba ve peri ışıkları).</li>
+            <li><b>Esnek Sayaç:</b> Odak <b>25/50/75 dk</b>, Mola <b>10/20/30 dk</b> (`Molaya Başla`).</li>
+          </ul>
+        </div>
+        <div class="card sea">
+          <h3>🎧 8 Gerçek Ses Mikseri</h3>
+          <div class="pill-row">
+            <span class="pill">🎻 Klasik</span><span class="pill">🔥 Şömine</span>
+            <span class="pill">🎷 Caz</span><span class="pill">🎧 Lo-fi</span>
+            <span class="pill">🌊 Okyanus</span><span class="pill">✨ Pixie</span>
+            <span class="pill">🌧️ Yağmur</span><span class="pill">🍃 Rüzgar</span>
+          </div>
+          <p style="margin-top:6px">HTML5 <code>&lt;audio loop&gt;</code> ile çoklu karıştırma ve her kartta bağımsız ses sürgüsü.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 11: KÖŞEM & VİBE AKIŞI -->
+    <section class="slide" data-title="Köşem & Antalya Vibe Akışı" data-note="İşletmeciler için en ikna edici kısım: Oyunlaştırma bedava kahve maliyeti çıkarmaz, buna karşın ziyaret doğrulamalı Vibe notları sahte yorumları engeller.">
+      <div class="slide-head">
+        <div><span class="kicker">10 · Kullanıcı Akışları (K6–K7)</span><h2>Çekirdek Ekonomisi ve Ziyaret Doğrulamalı Topluluk</h2><p>Sürdürülebilir oyunlaştırma + güvenilir sosyal etkileşim.</p></div>
+        <span class="slide-num">11 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🪴 Köşem · 4 Kategoride 16 Eşya</h3>
+          <ul>
+            <li><b>Kademeli Ekonomi:</b> Başlangıç (25 dk), Orta (180–420 dk) ve Zorlu (600–900 dk) hedefler.</li>
+            <li><b>4 Kategori:</b> İçecek &amp; Atıştırmalık, Masa &amp; Dekor, Işık &amp; Atmosfer, Çalışma Arkadaşları (Kaktüs, Kedi, Caretta, Baykuş).</li>
+            <li><b>Canlı Yerleştirme:</b> Açılan her eşya Odak Odası SVG sahnesine eklenip çıkarılır ve tıklandığında kontrastlı not verir.</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <h3>💬 Antalya Study Vibe Akışı</h3>
+          <ul>
+            <li><b>Ziyaret Şartı:</b> Yeni kafe notu yalnızca o kafede QR girişi yapmış kullanıcılarca yazılabilir (+10 ☕).</li>
+            <li><b>Herkese Açık Etkileşim:</b> Paylaşılmış tüm notlara şartsız <b>6 ifade</b> (❤️ 👍 👎 ☕ 🥐 🌅) ve <b>alt yorum</b> (+5 ☕).</li>
+            <li><b>Daima Güncel:</b> Tüm akış ve işletme yorumları her zaman <b>en yeniden en eskiye</b> sıralanır.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 12: İŞLETME PANELİ ANALİTİK -->
+    <section class="slide" data-title="İşletme Paneli · Dinamik Analitik" data-note="İşletmeciye satış yaparken bu ekranı gösterin: Sadece kendi kafesini görür, 5 ay ve 18 hafta boyunca gün gün ortalama oturma süresini ve saatlik doluluğunu birbirine bağlı grafiklerle izler.">
+      <div class="slide-head">
+        <div><span class="kicker sea">11 · İşletme Akışları (İ1–İ2)</span><h2>Kafe Kilitli Dashboard &amp; 18 Hafta / 5 Ay Analitiği</h2><p>Tarihli, birbirleriyle çift yönlü etkileşimli grafikler ve canlı saat senkronizasyonu.</p></div>
+        <span class="slide-num">12 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card hi">
+          <h3>🔒 Kafe Kilidi &amp; 4 Canlı KPI</h3>
+          <ul>
+            <li>İşletme girişinde seçilen kafe kilitlenir; başka kafe verisi gösterilmez.</li>
+            <li><b>Canlı KPI'lar:</b> Anlık Doluluk (%), %40 Kontenjan, Boş Walk-in, 4 Saat Otomatik Kapatma.</li>
+            <li><b>Masa Profili:</b> Prizli masa tercihi, Kapalı sessiz alan, <b>Uzun Oturum (2+ saat) Oranı</b> ve sınav haftası etkisi.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📈 Çift Yönlü Etkileşimli Grafikler</h3>
+          <ul>
+            <li><b>Haftalık Mod (18 Hafta):</b> <code>◀ / ▶</code> ve liste ile tüm haftalar; güne tıklayınca sol saatlik doluluk o tam tarihe güncellenir.</li>
+            <li><b>Aylık Mod (5 Ay):</b> <b>Ağustos, Eylül, Ekim, Kasım, Aralık</b> seçimi → o ayın haftaları → tek tıkla <b>Gün Gün İncele</b>.</li>
+            <li><b>Demo Senkronu:</b> <code>+15dk / +1sa / +2sa / +3sa</code> ile canlı doluluk veri setindeki saatlik profile uyumlu akar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 13: İŞLETME BÜYÜME & SENKRONİZASYON -->
+    <section class="slide" data-title="Kupon, İşletme Güncellemeleri & Senkron" data-note="B2B gelir kanalı: İşletmeci 10 saniyede indirimli kupon oluşturur, anında öğrenci ekranına düşer. Duyurusunu da istediği an silebilir.">
+      <div class="slide-head">
+        <div><span class="kicker latte">12 · İşletme Akışları (İ3–İ5)</span><h2>Kupon Oluşturucu, İşletme Güncellemeleri &amp; Canlı Senkron</h2><p>İşletme panelinde yapılan her değişiklik öğrenci ekranına anında yansır.</p></div>
+        <span class="slide-num">13 / 16</span>
+      </div>
+      <div class="grid-3">
+        <div class="card warm">
+          <h3>🎟️ Fiyatlı Kupon Oluşturucu</h3>
+          <p>Normal ve indirimli TL fiyatı girilince <b>% indirim</b> otomatik hesaplanır. Sağda canlı öğrenci önizlemesi görünür; yayınlanınca Keşfet ve Kroki'de anında açılır.</p>
+        </div>
+        <div class="card">
+          <h3>📢 İşletme Güncellemeleri</h3>
+          <p><b>İşletme Duyurusu</b> ve <b>Yeni Kupon</b> alt seçenekleriyle Vibe Akışı'na paylaşım yapılır; her karttaki <b>🗑️ Sil</b> butonuyla istenildiği an geri çekilebilir.</p>
+        </div>
+        <div class="card hi">
+          <h3>🔄 Çift Sekme Senkronu</h3>
+          <p><code>localStorage</code> + <code>storage</code> olayı sayesinde iki ayrı sekmede Kullanıcı ve İşletme açıkken tüm işlemler <b>Sıfırla</b> basılana kadar eş zamanlı güncellenir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 14: TEST & KALİTE GÜVENCESİ -->
+    <section class="slide" data-title="Test & Kalite Güvencesi" data-note="Proje sadece güzel bir prototip değil; otomatik birim testleri, canlı MCP entegrasyon testi ve veri tutarlılığı kontrolleriyle doğrulanmış bir mühendislik ürünüdür.">
+      <div class="slide-head">
+        <div><span class="kicker">13 · Mühendislik Güvencesi</span><h2>Otomatik Testler ve Bütünlük Doğrulamaları</h2><p>Her kural, model ve arayüz değişikliği otomatik testlerle güvence altında.</p></div>
+        <span class="slide-num">14 / 16</span>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Doğrulama Katmanı</th><th>Kapsam</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr class="win"><td><code>tests/test_rules.py</code></td><td>Veri bütünlüğü, akıllı öneri, QR akışı, %40/%85, sabit 4 saat + uzatma, 15 dk no-show, ML vs Baseline, 30/60 dk randevu, Sarı masa uyarısı, tekil giriş</td><td><b>10 / 10 GEÇTİ</b></td></tr>
+          <tr><td><code>tests/test_mcp_client.py</code></td><td>Gerçek FastMCP <code>stdio</code> sunucusu ile 7 ardışık canlı araç çağrısı doğrulaması</td><td><b>GEÇTİ</b></td></tr>
+          <tr><td>Veri &amp; Tekil Tutarlılık</td><td>151.296 oturumda <code>(seats=1, party=1, is_group=0)</code>, 5 ayın CSV-doğrulanmış ortalamaları</td><td><b>%100 DOĞRULANDI</b></td></tr>
+          <tr><td>Arayüz &amp; Medya Bütünlüğü</td><td>8 gerçek ses dosyası yolu, 59 DOM kimliği, sıfır müşteri teknik jargonu</td><td><b>%100 DOĞRULANDI</b></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLAYT 15: TEKNİK TERİMLER SÖZLÜĞÜ -->
+    <section class="slide" data-title="Teknik Terimler Mini Sözlüğü" data-note="Jüri veya işletmeci teknik bir kavram sorduğunda 1 cümlede net ve akılda kalıcı cevap vermek için bu slaytı kullanabilirsiniz.">
+      <div class="slide-head">
+        <div><span class="kicker sea">14 · Öğretici Sözlük</span><h2>Temel Teknik Terimler (Yalın Özet)</h2><p>Teknik olmayan dinleyiciler için sistemdeki kavramların 1 cümlelik karşılığı.</p></div>
+        <span class="slide-num">15 / 16</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><b>SPA (Tek Sayfa Uygulama):</b> Sayfa yenilenmeden sekmeler arası akıcı geçen mobil hisli web uygulaması.</li>
+            <li><b>MCP (Model Context Protocol):</b> Yapay zeka ajanlarının dış kural araçlarına standart yoldan bağlanma protokolü.</li>
+            <li><b>RAG &amp; TF-IDF:</b> Asistanın ezber yerine doğru bilgi kartını bulup kaynaklı cevap vermesi.</li>
+            <li><b>HistGradientBoosting:</b> Hatalarını adım adım azaltan yüzlerce karar ağacından oluşan modern ML algoritması.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul>
+            <li><b>MAE / RMSE:</b> Tahminin gerçek oturma süresinden ortalama kaç dakika saptığını ölçen doğruluk metrikleri.</li>
+            <li><b>Walk-in &amp; No-Show:</b> Randevusuz kapıdan gelen müşteri (%60) ve randevusuna 15 dk içinde gelmeyen kullanıcı.</li>
+            <li><b>Base64 Data URI:</b> Logoyu ayrı dosya bağımlılığı olmadan doğrudan HTML içine gömme tekniği.</li>
+            <li><b>localStorage &amp; storage Event:</b> Veriyi tarayıcıda saklayıp sekmeler arasında anlık eşitleyen mekanizma.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAYT 16: PAZARLAMA, İŞ MODELİ & DEMO -->
+    <section class="slide" data-title="İş Modeli, Yol Haritası & Canlı Demo" data-note="Kapanışta iş modelini netleştirin ve hemen sağ alttaki 'Canlı Uygulamayı Aç' butonuna tıklayarak 3 dakikalık demoya geçin!">
+      <div class="slide-head">
+        <div><span class="kicker terra">15 · Pazarlama &amp; Büyüme</span><h2>İş Modeli, Ölçekleme ve Canlı Demo</h2><p>Antalya pilotundan Türkiye'nin tüm üniversite şehirlerine ölçeklenebilir B2B2C modeli.</p></div>
+        <span class="slide-num">16 / 16</span>
+      </div>
+      <div class="grid-3">
+        <div class="card hi">
+          <h3>💼 Gelir Modeli (B2B SaaS)</h3>
+          <ul>
+            <li><b>Öğrenciye %100 Ücretsiz:</b> Hızlı viral büyüme ve yüksek tutundurma.</li>
+            <li><b>Kafe Aboneliği:</b> Aylık sabit SaaS paketi (canlı kroki + analitik + kupon).</li>
+            <li><b>Öne Çıkan Kuponlar:</b> Sınav haftalarında hedefli sponsorlu kampanya kartları.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🚀 3 Aşamalı Büyüme</h3>
+          <ul>
+            <li><b>Faz 1 (Pilot):</b> Antalya 4 ilçe, 18 study kafe &amp; üniversite kulüp iş birlikleri.</li>
+            <li><b>Faz 2 (Ulusal):</b> Eskişehir, İzmir, Ankara, İstanbul öğrenci yoğunluklu semtler.</li>
+            <li><b>Faz 3 (Entegrasyon):</b> POS / Wi-Fi captive portal entegrasyonu &amp; mobil app.</li>
+          </ul>
+        </div>
+        <div class="card warm">
+          <h3>🎬 3 Dk Canlı Demo Akışı</h3>
+          <ul>
+            <li>1. <b>Keşfet:</b> Priz/Mbps sırala → Kroki'de 30 dk randevu → Giriş QR.</li>
+            <li>2. <b>Odak Odası:</b> Ev/Kafe Modu, Akşam modu, 2 gerçek ses, eşya tıkla.</li>
+            <li>3. <b>İşletme Paneli:</b> +2 sa ×2 canlı doluluk, Ekim/Hafta grafiği, Kupon + Sil.</li>
+          </ul>
+          <a class="btn-link pri" href="../portal/index.html" target="_blank" style="justify-content:center;margin-top:6px">🚀 Canlı cozydesk Uygulamasını Aç →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<aside class="notes-drawer" id="notesDrawer">
+  <b>🎙️ Konuşmacı &amp; Pazarlama Notu</b>
+  <span id="notesText"></span>
+</aside>
+
+<footer class="bottombar">
+  <div class="tb-actions">
+    <button type="button" id="btnPrev">← Önceki</button>
+    <button type="button" id="btnNext" class="pri">Sonraki →</button>
+  </div>
+  <div class="prog"><i id="progBar" style="width:6.25%"></i></div>
+  <span id="counter" style="font:700 13px var(--disp);min-width:64px;text-align:right">1 / 16</span>
+</footer>
+
+<div class="overview" id="overview">
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+const $ = id => document.getElementById(id);
+
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+  $('counter').textContent = `${cur + 1} / ${slides.length}`;
+  $('progBar').style.width = `${((cur + 1) / slides.length) * 100}%`;
+  $('notesText').textContent = slides[cur].dataset.note || '';
+  $('btnPrev').disabled = cur === 0;
+  $('btnNext').disabled = cur === slides.length - 1;
+  renderOverview();
+}
+function renderOverview() {
+  $('ovGrid').innerHTML = slides.map((s, i) => `
+    <button type="button" class="ov-item ${i === cur ? 'cur' : ''}" data-go="${i}">
+      <span>SLAYT ${i + 1}</span>
+      <b>${s.dataset.title || `Slayt ${i + 1}`}</b>
+    </button>
+  `).join('');
+}
+$('btnPrev').onclick = () => show(cur - 1);
+$('btnNext').onclick = () => show(cur + 1);
+$('btnNotes').onclick = () => {
+  $('notesDrawer').classList.toggle('open');
+  $('btnNotes').classList.toggle('active');
+};
+$('btnGrid').onclick = () => {
+  $('overview').classList.toggle('open');
+  $('btnGrid').classList.toggle('active');
+};
+$('btnTheme').onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'cozy' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+};
+$('btnPrint').onclick = () => window.print();
+$('overview').onclick = e => {
+  const b = e.target.closest('[data-go]');
+  if (b) { show(+b.dataset.go); $('overview').classList.remove('open'); $('btnGrid').classList.remove('active'); }
+  else if (e.target === $('overview')) { $('overview').classList.remove('open'); $('btnGrid').classList.remove('active'); }
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key.toLowerCase() === 'n') $('btnNotes').click();
+  else if (e.key.toLowerCase() === 'g') $('btnGrid').click();
+  else if (e.key.toLowerCase() === 't') $('btnTheme').click();
+  else if (e.key === 'Escape') { $('overview').classList.remove('open'); $('btnGrid').classList.remove('active'); }
+});
+show(0);
+</script>
+</body>
+</html>
