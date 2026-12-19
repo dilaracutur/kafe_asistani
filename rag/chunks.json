@@ -1,0 +1,555 @@
+[
+ {
+  "id": "ABU#1",
+  "source": "rag/cards/ABU.md",
+  "title": "Bilim Kampüs Study Lounge",
+  "section": "Konum ve kapasite",
+  "text": "Bilim Kampüs Study Lounge, Döşemealtı ilçesi Çıplaklı semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "ABU#2",
+  "source": "rag/cards/ABU.md",
+  "title": "Bilim Kampüs Study Lounge",
+  "section": "İnternet ve priz",
+  "text": "Bilim Kampüs Study Lounge internet: Fiber (yaklaşık 500 Mbps, sentetik değer). Prizli masa sayısı: 18 / 20."
+ },
+ {
+  "id": "ABU#3",
+  "source": "rag/cards/ABU.md",
+  "title": "Bilim Kampüs Study Lounge",
+  "section": "Ortam, alan ve vibe",
+  "text": "Bilim Kampüs Study Lounge gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 16 kapalı, 4 bahçe masası. Öne çıkan etiketler: 500 Mbps Fiber, Üniversite Odaklı, 24 Saat Vibe."
+ },
+ {
+  "id": "ABU#4",
+  "source": "rag/cards/ABU.md",
+  "title": "Bilim Kampüs Study Lounge",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Cold Brew + Bagel · Mühendislik & Kodlama Menüsü. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Bilim Kampüs Rozeti."
+ },
+ {
+  "id": "AUM#1",
+  "source": "rag/cards/AUM.md",
+  "title": "Akdeniz Kampüs Odak",
+  "section": "Konum ve kapasite",
+  "text": "Akdeniz Kampüs Odak, Konyaaltı ilçesi Pınarbaşı semtindedir. Toplam 24 çalışma masası vardır; en fazla 10 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "AUM#2",
+  "source": "rag/cards/AUM.md",
+  "title": "Akdeniz Kampüs Odak",
+  "section": "İnternet ve priz",
+  "text": "Akdeniz Kampüs Odak internet: Fiber (yaklaşık 500 Mbps, sentetik değer). Prizli masa sayısı: 22 / 24."
+ },
+ {
+  "id": "AUM#3",
+  "source": "rag/cards/AUM.md",
+  "title": "Akdeniz Kampüs Odak",
+  "section": "Ortam, alan ve vibe",
+  "text": "Akdeniz Kampüs Odak gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 20 kapalı, 4 bahçe masası. Öne çıkan etiketler: Sınav Dostu, 500 Mbps Fiber, Ergonomik Masa."
+ },
+ {
+  "id": "AUM#4",
+  "source": "rag/cards/AUM.md",
+  "title": "Akdeniz Kampüs Odak",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Sınav Haftası Termos Filtre + Simit Sandviç. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Termos Dolum Avantajı."
+ },
+ {
+  "id": "BKK#1",
+  "source": "rag/cards/BKK.md",
+  "title": "Bahçelievler Kitap & Kahve",
+  "section": "Konum ve kapasite",
+  "text": "Bahçelievler Kitap & Kahve, Muratpaşa ilçesi Bahçelievler semtindedir. Toplam 12 çalışma masası vardır; en fazla 5 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "BKK#2",
+  "source": "rag/cards/BKK.md",
+  "title": "Bahçelievler Kitap & Kahve",
+  "section": "İnternet ve priz",
+  "text": "Bahçelievler Kitap & Kahve internet: Standart (yaklaşık 100 Mbps, sentetik değer). Prizli masa sayısı: 10 / 12."
+ },
+ {
+  "id": "BKK#3",
+  "source": "rag/cards/BKK.md",
+  "title": "Bahçelievler Kitap & Kahve",
+  "section": "Ortam, alan ve vibe",
+  "text": "Bahçelievler Kitap & Kahve gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 9 kapalı, 3 bahçe masası. Öne çıkan etiketler: Kütüphane Modu, Sakin Bahçe, Kitap Dostu."
+ },
+ {
+  "id": "BKK#4",
+  "source": "rag/cards/BKK.md",
+  "title": "Bahçelievler Kitap & Kahve",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Türk Kahvesi / Filtre + Ev Yapımı Kurabiye. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Okuma Köşesi Rozeti."
+ },
+ {
+  "id": "DKL#1",
+  "source": "rag/cards/DKL.md",
+  "title": "Dokuma Kütüphane & Kahve",
+  "section": "Konum ve kapasite",
+  "text": "Dokuma Kütüphane & Kahve, Kepez ilçesi Dokuma semtindedir. Toplam 22 çalışma masası vardır; en fazla 9 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "DKL#2",
+  "source": "rag/cards/DKL.md",
+  "title": "Dokuma Kütüphane & Kahve",
+  "section": "İnternet ve priz",
+  "text": "Dokuma Kütüphane & Kahve internet: Fiber (yaklaşık 300 Mbps, sentetik değer). Prizli masa sayısı: 20 / 22."
+ },
+ {
+  "id": "DKL#3",
+  "source": "rag/cards/DKL.md",
+  "title": "Dokuma Kütüphane & Kahve",
+  "section": "Ortam, alan ve vibe",
+  "text": "Dokuma Kütüphane & Kahve gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 18 kapalı, 4 avlu masası. Öne çıkan etiketler: Kütüphane Sessizliği, Geniş Salon, Tam Priz."
+ },
+ {
+  "id": "DKL#4",
+  "source": "rag/cards/DKL.md",
+  "title": "Dokuma Kütüphane & Kahve",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Bitki Çayı / Filtre + Havuçlu Kek · Sessiz Salon. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Uzun Odak Rozeti."
+ },
+ {
+  "id": "DMB#1",
+  "source": "rag/cards/DMB.md",
+  "title": "Döşemealtı Minimal Brew & Desk",
+  "section": "Konum ve kapasite",
+  "text": "Döşemealtı Minimal Brew & Desk, Döşemealtı ilçesi Altınkale semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "DMB#2",
+  "source": "rag/cards/DMB.md",
+  "title": "Döşemealtı Minimal Brew & Desk",
+  "section": "İnternet ve priz",
+  "text": "Döşemealtı Minimal Brew & Desk internet: Fiber (yaklaşık 200 Mbps, sentetik değer). Prizli masa sayısı: 12 / 15."
+ },
+ {
+  "id": "DMB#3",
+  "source": "rag/cards/DMB.md",
+  "title": "Döşemealtı Minimal Brew & Desk",
+  "section": "Ortam, alan ve vibe",
+  "text": "Döşemealtı Minimal Brew & Desk gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 11 kapalı, 4 veranda masası. Öne çıkan etiketler: Minimalist, Geniş Masalar, Remote Dostu."
+ },
+ {
+  "id": "DMB#4",
+  "source": "rag/cards/DMB.md",
+  "title": "Döşemealtı Minimal Brew & Desk",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: V60 + Kruvasan · Minimalist Remote Paketi. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Minimalist Masa Rozeti."
+ },
+ {
+  "id": "FLC#1",
+  "source": "rag/cards/FLC.md",
+  "title": "Fener Laptop & Coffee",
+  "section": "Konum ve kapasite",
+  "text": "Fener Laptop & Coffee, Muratpaşa ilçesi Fener semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "FLC#2",
+  "source": "rag/cards/FLC.md",
+  "title": "Fener Laptop & Coffee",
+  "section": "İnternet ve priz",
+  "text": "Fener Laptop & Coffee internet: Fiber (yaklaşık 250 Mbps, sentetik değer). Prizli masa sayısı: 17 / 20."
+ },
+ {
+  "id": "FLC#3",
+  "source": "rag/cards/FLC.md",
+  "title": "Fener Laptop & Coffee",
+  "section": "Ortam, alan ve vibe",
+  "text": "Fener Laptop & Coffee gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 14 kapalı, 6 bahçe masası. Öne çıkan etiketler: Remote Çalışma, Hızlı Wi-Fi, Bahçe Masası."
+ },
+ {
+  "id": "FLC#4",
+  "source": "rag/cards/FLC.md",
+  "title": "Fener Laptop & Coffee",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Cortado + Avokadolu Tost · Remote Öğle Menüsü. QR programı: QR Check-in'de +15 Odak Puanı · Toplantı Masası Önceliği."
+ },
+ {
+  "id": "GSS#1",
+  "source": "rag/cards/GSS.md",
+  "title": "Gürsu Sahil Study",
+  "section": "Konum ve kapasite",
+  "text": "Gürsu Sahil Study, Konyaaltı ilçesi Gürsu semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "GSS#2",
+  "source": "rag/cards/GSS.md",
+  "title": "Gürsu Sahil Study",
+  "section": "İnternet ve priz",
+  "text": "Gürsu Sahil Study internet: Fiber (yaklaşık 250 Mbps, sentetik değer). Prizli masa sayısı: 13 / 15."
+ },
+ {
+  "id": "GSS#3",
+  "source": "rag/cards/GSS.md",
+  "title": "Gürsu Sahil Study",
+  "section": "Ortam, alan ve vibe",
+  "text": "Gürsu Sahil Study gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 10 kapalı, 5 teras masası. Öne çıkan etiketler: Ferah Teras, Sessiz Bölge, Prizli Cam Kenarı."
+ },
+ {
+  "id": "GSS#4",
+  "source": "rag/cards/GSS.md",
+  "title": "Gürsu Sahil Study",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Cold Brew + Limonlu Kek · Sabah Odak Paketi. QR programı: QR Girişte +15 Odak Puanı · Ücretsiz Boy Büyütme."
+ },
+ {
+  "id": "KKE#1",
+  "source": "rag/cards/KKE.md",
+  "title": "Kepez Kampüs Espresso",
+  "section": "Konum ve kapasite",
+  "text": "Kepez Kampüs Espresso, Kepez ilçesi Kültür-Dokuma semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "KKE#2",
+  "source": "rag/cards/KKE.md",
+  "title": "Kepez Kampüs Espresso",
+  "section": "İnternet ve priz",
+  "text": "Kepez Kampüs Espresso internet: Fiber (yaklaşık 250 Mbps, sentetik değer). Prizli masa sayısı: 17 / 20."
+ },
+ {
+  "id": "KKE#3",
+  "source": "rag/cards/KKE.md",
+  "title": "Kepez Kampüs Espresso",
+  "section": "Ortam, alan ve vibe",
+  "text": "Kepez Kampüs Espresso gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 15 kapalı, 5 bahçe masası. Öne çıkan etiketler: Öğrenci Dostu, Ekonomik Menü, Bol Priz."
+ },
+ {
+  "id": "KKE#4",
+  "source": "rag/cards/KKE.md",
+  "title": "Kepez Kampüs Espresso",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Öğrenci Filtre + Tost · Bütçe Dostu Study Menü. QR programı: Öğrenci QR Check-in'de +20 Odak Puanı · Kampüs Rozeti."
+ },
+ {
+  "id": "KPH#1",
+  "source": "rag/cards/KPH.md",
+  "title": "Kepez Park Co-Study",
+  "section": "Konum ve kapasite",
+  "text": "Kepez Park Co-Study, Kepez ilçesi Gülveren semtindedir. Toplam 16 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "KPH#2",
+  "source": "rag/cards/KPH.md",
+  "title": "Kepez Park Co-Study",
+  "section": "İnternet ve priz",
+  "text": "Kepez Park Co-Study internet: Fiber (yaklaşık 200 Mbps, sentetik değer). Prizli masa sayısı: 14 / 16."
+ },
+ {
+  "id": "KPH#3",
+  "source": "rag/cards/KPH.md",
+  "title": "Kepez Park Co-Study",
+  "section": "Ortam, alan ve vibe",
+  "text": "Kepez Park Co-Study gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 12 kapalı, 4 bahçe masası. Öne çıkan etiketler: Yeşil Manzara, Sessiz Ortam, Kampüs Hattı."
+ },
+ {
+  "id": "KPH#4",
+  "source": "rag/cards/KPH.md",
+  "title": "Kepez Park Co-Study",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Americano + Çikolatalı Muffin · Sınav Hazırlık. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Park Manzaralı Odak."
+ },
+ {
+  "id": "KSL#1",
+  "source": "rag/cards/KSL.md",
+  "title": "Kültür Study Lab",
+  "section": "Konum ve kapasite",
+  "text": "Kültür Study Lab, Konyaaltı ilçesi Kültür semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "KSL#2",
+  "source": "rag/cards/KSL.md",
+  "title": "Kültür Study Lab",
+  "section": "İnternet ve priz",
+  "text": "Kültür Study Lab internet: Fiber (yaklaşık 300 Mbps, sentetik değer). Prizli masa sayısı: 18 / 20."
+ },
+ {
+  "id": "KSL#3",
+  "source": "rag/cards/KSL.md",
+  "title": "Kültür Study Lab",
+  "section": "Ortam, alan ve vibe",
+  "text": "Kültür Study Lab gürültü seviyesi: Sessiz (kütüphane / derin odak modu). Tamamı kapalı çalışma mekânı. Öne çıkan etiketler: Ultra Sessiz, Yüksek Priz, Kampüs Yakını."
+ },
+ {
+  "id": "KSL#4",
+  "source": "rag/cards/KSL.md",
+  "title": "Kültür Study Lab",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: V60 Etiyopya + Yulaflı Kurabiye · 2. Filtre %20. QR programı: Sanal Koleksiyon +20 Odak Puanı · 2. Filtre Kahve %20."
+ },
+ {
+  "id": "KTA#1",
+  "source": "rag/cards/KTA.md",
+  "title": "Kaleiçi Tarihi Study Avlu",
+  "section": "Konum ve kapasite",
+  "text": "Kaleiçi Tarihi Study Avlu, Muratpaşa ilçesi Kaleiçi semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "KTA#2",
+  "source": "rag/cards/KTA.md",
+  "title": "Kaleiçi Tarihi Study Avlu",
+  "section": "İnternet ve priz",
+  "text": "Kaleiçi Tarihi Study Avlu internet: Standart (yaklaşık 80 Mbps, sentetik değer). Prizli masa sayısı: 10 / 15."
+ },
+ {
+  "id": "KTA#3",
+  "source": "rag/cards/KTA.md",
+  "title": "Kaleiçi Tarihi Study Avlu",
+  "section": "Ortam, alan ve vibe",
+  "text": "Kaleiçi Tarihi Study Avlu gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 7 kapalı, 8 avlu masası. Öne çıkan etiketler: Tarihi Avlu, Yaratıcı Ortam, Yoğun Lokasyon."
+ },
+ {
+  "id": "KTA#4",
+  "source": "rag/cards/KTA.md",
+  "title": "Kaleiçi Tarihi Study Avlu",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Ev Yapımı Limonata + Zeytinli Focaccia. QR programı: QR Check-in ile +15 Odak Puanı · Tarihi Avlu Rozeti."
+ },
+ {
+  "id": "KURALLAR#1",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 1: Teşvikli QR giriş-çıkış ve Sanal Koleksiyon",
+  "text": "Müşteri oturunca Giriş QR okutur; masa Dolu olur, Wi-Fi erişimi ve Odak Puanı tanımlanır. Kalkarken Çıkış QR okutur; masa Boş olur, Sanal Çalışma Köşesi koleksiyon ilerlemesi ve rozet kazanılır."
+ },
+ {
+  "id": "KURALLAR#2",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 2: ML tabanlı P95 otomatik oturum kapatma",
+  "text": "Çıkış QR okutulmazsa, zaman bazlı doğrulamayla seçilen en iyi ML modelinin (kafe, saat dilimi, priz, hafta sonu, sınav haftası ve grup/bireysel kırılımında) öngördüğü %95'lik süre sınırı aşıldığında oturum otomatik kapatılır ve masa Boş olur."
+ },
+ {
+  "id": "KURALLAR#3",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 3: %40 randevu kontenjanı ve %85 doluluk sınırı",
+  "text": "Masaların en fazla %40'ı randevuyla ayrılabilir, %60'ı kapıdan gelen (walk-in) müşterilere kalır. Doluluk %85'i geçince yeni randevu alımı durur."
+ },
+ {
+  "id": "KURALLAR#4",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 4: Masa krokisi renkleri",
+  "text": "Yeşil: anlık boş, walk-in. Mavi: boş, randevuya açık. Kırmızı: dolu, ML tahmini kalan süre görünür. Sarı: yaklaşan randevu."
+ },
+ {
+  "id": "KURALLAR#5",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 5: Pilot çalışma ekosistemi (4 ilçe, 18 study kafe)",
+  "text": "Pilot bölge Antalya'nın öğrenci ve uzaktan çalışan yoğunluklu 4 ilçesidir: Konyaaltı (Kültür, Pınarbaşı, Gürsu, Liman, Uncalı), Muratpaşa (Şirinyalı, Fener, Lara, Bahçelievler, Kaleiçi, Meltem), Kepez (Kültür-Dokuma, Dokuma, Varsak, Gülveren) ve Döşemealtı (Çıplaklı, Yeniköy, Altınkale)."
+ },
+ {
+  "id": "KURALLAR#6",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Kural 6: Standart study kafe kriterleri",
+  "text": "Her study kafe şu kriterlerle tanımlanır: çalışma masası sayısı, internet durumu ve hızı, prizli masa oranı, gürültü seviyesi, kapalı/açık alan, haftanın study menüsü ve topluluk vibe etiketleri."
+ },
+ {
+  "id": "KURALLAR#7",
+  "source": "rag/cards/KURALLAR.md",
+  "title": "Sistem kuralları",
+  "section": "Uygulama kararı: randevu penceresi",
+  "text": "Randevu en fazla 2 saat sonrasına alınır. Randevu saatinden 15 dakika sonra Giriş QR okutulmazsa masa otomatik serbest kalır."
+ },
+ {
+  "id": "LLC#1",
+  "source": "rag/cards/LLC.md",
+  "title": "Lara Lo-Fi Study House",
+  "section": "Konum ve kapasite",
+  "text": "Lara Lo-Fi Study House, Muratpaşa ilçesi Lara semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "LLC#2",
+  "source": "rag/cards/LLC.md",
+  "title": "Lara Lo-Fi Study House",
+  "section": "İnternet ve priz",
+  "text": "Lara Lo-Fi Study House internet: Fiber (yaklaşık 200 Mbps, sentetik değer). Prizli masa sayısı: 16 / 20."
+ },
+ {
+  "id": "LLC#3",
+  "source": "rag/cards/LLC.md",
+  "title": "Lara Lo-Fi Study House",
+  "section": "Ortam, alan ve vibe",
+  "text": "Lara Lo-Fi Study House gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 8 teras masası. Öne çıkan etiketler: Grup Çalışması, Lo-Fi Vibe, Geniş Teras."
+ },
+ {
+  "id": "LLC#4",
+  "source": "rag/cards/LLC.md",
+  "title": "Lara Lo-Fi Study House",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Iced Americano + San Sebastian · Grup Çalışma Seti. QR programı: QR Çıkışta +20 Odak Puanı · Grup Masası Rozeti."
+ },
+ {
+  "id": "LRW#1",
+  "source": "rag/cards/LRW.md",
+  "title": "Liman Roastery & Work",
+  "section": "Konum ve kapasite",
+  "text": "Liman Roastery & Work, Konyaaltı ilçesi Liman semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "LRW#2",
+  "source": "rag/cards/LRW.md",
+  "title": "Liman Roastery & Work",
+  "section": "İnternet ve priz",
+  "text": "Liman Roastery & Work internet: Fiber (yaklaşık 200 Mbps, sentetik değer). Prizli masa sayısı: 12 / 15."
+ },
+ {
+  "id": "LRW#3",
+  "source": "rag/cards/LRW.md",
+  "title": "Liman Roastery & Work",
+  "section": "Ortam, alan ve vibe",
+  "text": "Liman Roastery & Work gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 10 kapalı, 5 açık alan masası. Öne çıkan etiketler: Lo-Fi Müzik, Remote Dostu, Geniş Masalar."
+ },
+ {
+  "id": "LRW#4",
+  "source": "rag/cards/LRW.md",
+  "title": "Liman Roastery & Work",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Flat White + Bademli Kruvasan · Lo-Fi Mix. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Haftalık Roastery Tadımı."
+ },
+ {
+  "id": "MTC#1",
+  "source": "rag/cards/MTC.md",
+  "title": "Meltem Tech & Espresso",
+  "section": "Konum ve kapasite",
+  "text": "Meltem Tech & Espresso, Muratpaşa ilçesi Meltem semtindedir. Toplam 18 çalışma masası vardır; en fazla 7 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "MTC#2",
+  "source": "rag/cards/MTC.md",
+  "title": "Meltem Tech & Espresso",
+  "section": "İnternet ve priz",
+  "text": "Meltem Tech & Espresso internet: Fiber (yaklaşık 400 Mbps, sentetik değer). Prizli masa sayısı: 16 / 18."
+ },
+ {
+  "id": "MTC#3",
+  "source": "rag/cards/MTC.md",
+  "title": "Meltem Tech & Espresso",
+  "section": "Ortam, alan ve vibe",
+  "text": "Meltem Tech & Espresso gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 15 kapalı, 3 balkon masası. Öne çıkan etiketler: Yazılımcı Dostu, 400 Mbps Fiber, Ergonomik."
+ },
+ {
+  "id": "MTC#4",
+  "source": "rag/cards/MTC.md",
+  "title": "Meltem Tech & Espresso",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Double Espresso + Protein Bar · Yazılımcı Paketi. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Fiber Hız Rozeti."
+ },
+ {
+  "id": "SFH#1",
+  "source": "rag/cards/SFH.md",
+  "title": "Şirinyalı Focus Hub",
+  "section": "Konum ve kapasite",
+  "text": "Şirinyalı Focus Hub, Muratpaşa ilçesi Şirinyalı semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "SFH#2",
+  "source": "rag/cards/SFH.md",
+  "title": "Şirinyalı Focus Hub",
+  "section": "İnternet ve priz",
+  "text": "Şirinyalı Focus Hub internet: Fiber (yaklaşık 300 Mbps, sentetik değer). Prizli masa sayısı: 14 / 15."
+ },
+ {
+  "id": "SFH#3",
+  "source": "rag/cards/SFH.md",
+  "title": "Şirinyalı Focus Hub",
+  "section": "Ortam, alan ve vibe",
+  "text": "Şirinyalı Focus Hub gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 12 kapalı, 3 balkon masası. Öne çıkan etiketler: Ultra Sessiz, Deniz Esintisi, Tam Priz."
+ },
+ {
+  "id": "SFH#4",
+  "source": "rag/cards/SFH.md",
+  "title": "Şirinyalı Focus Hub",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Chemex Demleme + Cevizli Brownie. QR programı: QR Giriş-Çıkışta +20 Odak Puanı · Akşam Odak Rozeti."
+ },
+ {
+  "id": "UCD#1",
+  "source": "rag/cards/UCD.md",
+  "title": "Uncalı DeepWork Studio",
+  "section": "Konum ve kapasite",
+  "text": "Uncalı DeepWork Studio, Konyaaltı ilçesi Uncalı semtindedir. Toplam 20 çalışma masası vardır; en fazla 8 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "UCD#2",
+  "source": "rag/cards/UCD.md",
+  "title": "Uncalı DeepWork Studio",
+  "section": "İnternet ve priz",
+  "text": "Uncalı DeepWork Studio internet: Fiber (yaklaşık 350 Mbps, sentetik değer). Prizli masa sayısı: 18 / 20."
+ },
+ {
+  "id": "UCD#3",
+  "source": "rag/cards/UCD.md",
+  "title": "Uncalı DeepWork Studio",
+  "section": "Ortam, alan ve vibe",
+  "text": "Uncalı DeepWork Studio gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 16 kapalı, 4 veranda masası. Öne çıkan etiketler: Derin Odak, Sessiz Kabin, Yüksek Priz."
+ },
+ {
+  "id": "UCD#4",
+  "source": "rag/cards/UCD.md",
+  "title": "Uncalı DeepWork Studio",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Matcha Latte + Granola Kase · 3 Saat Odak Seti. QR programı: QR Check-in ile +20 Odak Puanı · Sessiz Kabin Önceliği."
+ },
+ {
+  "id": "VSW#1",
+  "source": "rag/cards/VSW.md",
+  "title": "Varsak Study Works",
+  "section": "Konum ve kapasite",
+  "text": "Varsak Study Works, Kepez ilçesi Varsak semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "VSW#2",
+  "source": "rag/cards/VSW.md",
+  "title": "Varsak Study Works",
+  "section": "İnternet ve priz",
+  "text": "Varsak Study Works internet: Standart (yaklaşık 100 Mbps, sentetik değer). Prizli masa sayısı: 12 / 15."
+ },
+ {
+  "id": "VSW#3",
+  "source": "rag/cards/VSW.md",
+  "title": "Varsak Study Works",
+  "section": "Ortam, alan ve vibe",
+  "text": "Varsak Study Works gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 3 teras masası. Öne çıkan etiketler: Sakin Semt, Ferah Salon, Grup Masaları."
+ },
+ {
+  "id": "VSW#4",
+  "source": "rag/cards/VSW.md",
+  "title": "Varsak Study Works",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Latte + Sandviç · Sabah Çalışma Paketi. QR programı: QR Check-in'de +15 Odak Puanı · Mahalle Study Rozeti."
+ },
+ {
+  "id": "YKF#1",
+  "source": "rag/cards/YKF.md",
+  "title": "Yeniköy Pine Focus",
+  "section": "Konum ve kapasite",
+  "text": "Yeniköy Pine Focus, Döşemealtı ilçesi Yeniköy semtindedir. Toplam 15 çalışma masası vardır; en fazla 6 tanesi (%40) randevuya açıktır. Çalışma saatleri 08:00-23:00 (sentetik)."
+ },
+ {
+  "id": "YKF#2",
+  "source": "rag/cards/YKF.md",
+  "title": "Yeniköy Pine Focus",
+  "section": "İnternet ve priz",
+  "text": "Yeniköy Pine Focus internet: Fiber (yaklaşık 250 Mbps, sentetik değer). Prizli masa sayısı: 13 / 15."
+ },
+ {
+  "id": "YKF#3",
+  "source": "rag/cards/YKF.md",
+  "title": "Yeniköy Pine Focus",
+  "section": "Ortam, alan ve vibe",
+  "text": "Yeniköy Pine Focus gürültü seviyesi: Sessiz (kütüphane / derin odak modu). 10 kapalı, 5 orman terası masası. Öne çıkan etiketler: Doğa Manzarası, Ultra Sessiz, Temiz Hava."
+ },
+ {
+  "id": "YKF#4",
+  "source": "rag/cards/YKF.md",
+  "title": "Yeniköy Pine Focus",
+  "section": "Haftanın menüsü ve QR odak programı",
+  "text": "Haftanın study menüsü: Filtre Kahve + Tarçınlı Rulo · Çam Kokulu Odak. QR programı: QR Check-in'de +15 Odak Puanı · Doğa Odak Rozeti."
+ }
+]

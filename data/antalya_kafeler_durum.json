@@ -1,0 +1,5286 @@
+{
+ "synthetic": true,
+ "demo_now": "2026-12-21T14:00",
+ "is_exam_week": true,
+ "rules": {
+  "quota_ratio": 0.4,
+  "stop_occupancy": 0.85
+ },
+ "cafes": [
+  {
+   "cafe_id": "KSL",
+   "name": "Kültür Study Lab",
+   "district": "Konyaaltı",
+   "neighborhood": "Kültür",
+   "total_tables": 20,
+   "socket_tables": 18,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 300,
+   "noise": "Sessiz",
+   "indoor_tables": 20,
+   "outdoor_tables": 0,
+   "outdoor_label": null,
+   "weekly_menu": "V60 Etiyopya + Yulaflı Kurabiye · 2. Filtre %20",
+   "qr_campaign": "Sanal Koleksiyon +20 Odak Puanı · 2. Filtre Kahve %20",
+   "vibe_tags": [
+    "Ultra Sessiz",
+    "Yüksek Priz",
+    "Kampüs Yakını"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "AUM",
+   "name": "Akdeniz Kampüs Odak",
+   "district": "Konyaaltı",
+   "neighborhood": "Pınarbaşı",
+   "total_tables": 24,
+   "socket_tables": 22,
+   "reservation_quota": 10,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 500,
+   "noise": "Sessiz",
+   "indoor_tables": 20,
+   "outdoor_tables": 4,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Sınav Haftası Termos Filtre + Simit Sandviç",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Termos Dolum Avantajı",
+   "vibe_tags": [
+    "Sınav Dostu",
+    "500 Mbps Fiber",
+    "Ergonomik Masa"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "GSS",
+   "name": "Gürsu Sahil Study",
+   "district": "Konyaaltı",
+   "neighborhood": "Gürsu",
+   "total_tables": 15,
+   "socket_tables": 13,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 250,
+   "noise": "Sessiz",
+   "indoor_tables": 10,
+   "outdoor_tables": 5,
+   "outdoor_label": "Teras",
+   "weekly_menu": "Cold Brew + Limonlu Kek · Sabah Odak Paketi",
+   "qr_campaign": "QR Girişte +15 Odak Puanı · Ücretsiz Boy Büyütme",
+   "vibe_tags": [
+    "Ferah Teras",
+    "Sessiz Bölge",
+    "Prizli Cam Kenarı"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "LRW",
+   "name": "Liman Roastery & Work",
+   "district": "Konyaaltı",
+   "neighborhood": "Liman",
+   "total_tables": 15,
+   "socket_tables": 12,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 200,
+   "noise": "Orta",
+   "indoor_tables": 10,
+   "outdoor_tables": 5,
+   "outdoor_label": "Açık alan",
+   "weekly_menu": "Flat White + Bademli Kruvasan · Lo-Fi Mix",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Haftalık Roastery Tadımı",
+   "vibe_tags": [
+    "Lo-Fi Müzik",
+    "Remote Dostu",
+    "Geniş Masalar"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "UCD",
+   "name": "Uncalı DeepWork Studio",
+   "district": "Konyaaltı",
+   "neighborhood": "Uncalı",
+   "total_tables": 20,
+   "socket_tables": 18,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 350,
+   "noise": "Sessiz",
+   "indoor_tables": 16,
+   "outdoor_tables": 4,
+   "outdoor_label": "Veranda",
+   "weekly_menu": "Matcha Latte + Granola Kase · 3 Saat Odak Seti",
+   "qr_campaign": "QR Check-in ile +20 Odak Puanı · Sessiz Kabin Önceliği",
+   "vibe_tags": [
+    "Derin Odak",
+    "Sessiz Kabin",
+    "Yüksek Priz"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "SFH",
+   "name": "Şirinyalı Focus Hub",
+   "district": "Muratpaşa",
+   "neighborhood": "Şirinyalı",
+   "total_tables": 15,
+   "socket_tables": 14,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 300,
+   "noise": "Sessiz",
+   "indoor_tables": 12,
+   "outdoor_tables": 3,
+   "outdoor_label": "Balkon",
+   "weekly_menu": "Chemex Demleme + Cevizli Brownie",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Akşam Odak Rozeti",
+   "vibe_tags": [
+    "Ultra Sessiz",
+    "Deniz Esintisi",
+    "Tam Priz"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "FLC",
+   "name": "Fener Laptop & Coffee",
+   "district": "Muratpaşa",
+   "neighborhood": "Fener",
+   "total_tables": 20,
+   "socket_tables": 17,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 250,
+   "noise": "Sessiz",
+   "indoor_tables": 14,
+   "outdoor_tables": 6,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Cortado + Avokadolu Tost · Remote Öğle Menüsü",
+   "qr_campaign": "QR Check-in'de +15 Odak Puanı · Toplantı Masası Önceliği",
+   "vibe_tags": [
+    "Remote Çalışma",
+    "Hızlı Wi-Fi",
+    "Bahçe Masası"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "LLC",
+   "name": "Lara Lo-Fi Study House",
+   "district": "Muratpaşa",
+   "neighborhood": "Lara",
+   "total_tables": 20,
+   "socket_tables": 16,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 200,
+   "noise": "Orta",
+   "indoor_tables": 12,
+   "outdoor_tables": 8,
+   "outdoor_label": "Teras",
+   "weekly_menu": "Iced Americano + San Sebastian · Grup Çalışma Seti",
+   "qr_campaign": "QR Çıkışta +20 Odak Puanı · Grup Masası Rozeti",
+   "vibe_tags": [
+    "Grup Çalışması",
+    "Lo-Fi Vibe",
+    "Geniş Teras"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "BKK",
+   "name": "Bahçelievler Kitap & Kahve",
+   "district": "Muratpaşa",
+   "neighborhood": "Bahçelievler",
+   "total_tables": 12,
+   "socket_tables": 10,
+   "reservation_quota": 5,
+   "internet": "Standart",
+   "internet_mbps_synthetic": 100,
+   "noise": "Sessiz",
+   "indoor_tables": 9,
+   "outdoor_tables": 3,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Türk Kahvesi / Filtre + Ev Yapımı Kurabiye",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Okuma Köşesi Rozeti",
+   "vibe_tags": [
+    "Kütüphane Modu",
+    "Sakin Bahçe",
+    "Kitap Dostu"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "KTA",
+   "name": "Kaleiçi Tarihi Study Avlu",
+   "district": "Muratpaşa",
+   "neighborhood": "Kaleiçi",
+   "total_tables": 15,
+   "socket_tables": 10,
+   "reservation_quota": 6,
+   "internet": "Standart",
+   "internet_mbps_synthetic": 80,
+   "noise": "Orta",
+   "indoor_tables": 7,
+   "outdoor_tables": 8,
+   "outdoor_label": "Avlu",
+   "weekly_menu": "Ev Yapımı Limonata + Zeytinli Focaccia",
+   "qr_campaign": "QR Check-in ile +15 Odak Puanı · Tarihi Avlu Rozeti",
+   "vibe_tags": [
+    "Tarihi Avlu",
+    "Yaratıcı Ortam",
+    "Yoğun Lokasyon"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "MTC",
+   "name": "Meltem Tech & Espresso",
+   "district": "Muratpaşa",
+   "neighborhood": "Meltem",
+   "total_tables": 18,
+   "socket_tables": 16,
+   "reservation_quota": 7,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 400,
+   "noise": "Sessiz",
+   "indoor_tables": 15,
+   "outdoor_tables": 3,
+   "outdoor_label": "Balkon",
+   "weekly_menu": "Double Espresso + Protein Bar · Yazılımcı Paketi",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Fiber Hız Rozeti",
+   "vibe_tags": [
+    "Yazılımcı Dostu",
+    "400 Mbps Fiber",
+    "Ergonomik"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "KKE",
+   "name": "Kepez Kampüs Espresso",
+   "district": "Kepez",
+   "neighborhood": "Kültür-Dokuma",
+   "total_tables": 20,
+   "socket_tables": 17,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 250,
+   "noise": "Orta",
+   "indoor_tables": 15,
+   "outdoor_tables": 5,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Öğrenci Filtre + Tost · Bütçe Dostu Study Menü",
+   "qr_campaign": "Öğrenci QR Check-in'de +20 Odak Puanı · Kampüs Rozeti",
+   "vibe_tags": [
+    "Öğrenci Dostu",
+    "Ekonomik Menü",
+    "Bol Priz"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "DKL",
+   "name": "Dokuma Kütüphane & Kahve",
+   "district": "Kepez",
+   "neighborhood": "Dokuma",
+   "total_tables": 22,
+   "socket_tables": 20,
+   "reservation_quota": 9,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 300,
+   "noise": "Sessiz",
+   "indoor_tables": 18,
+   "outdoor_tables": 4,
+   "outdoor_label": "Avlu",
+   "weekly_menu": "Bitki Çayı / Filtre + Havuçlu Kek · Sessiz Salon",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Uzun Odak Rozeti",
+   "vibe_tags": [
+    "Kütüphane Sessizliği",
+    "Geniş Salon",
+    "Tam Priz"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "VSW",
+   "name": "Varsak Study Works",
+   "district": "Kepez",
+   "neighborhood": "Varsak",
+   "total_tables": 15,
+   "socket_tables": 12,
+   "reservation_quota": 6,
+   "internet": "Standart",
+   "internet_mbps_synthetic": 100,
+   "noise": "Orta",
+   "indoor_tables": 12,
+   "outdoor_tables": 3,
+   "outdoor_label": "Teras",
+   "weekly_menu": "Latte + Sandviç · Sabah Çalışma Paketi",
+   "qr_campaign": "QR Check-in'de +15 Odak Puanı · Mahalle Study Rozeti",
+   "vibe_tags": [
+    "Sakin Semt",
+    "Ferah Salon",
+    "Grup Masaları"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "KPH",
+   "name": "Kepez Park Co-Study",
+   "district": "Kepez",
+   "neighborhood": "Gülveren",
+   "total_tables": 16,
+   "socket_tables": 14,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 200,
+   "noise": "Sessiz",
+   "indoor_tables": 12,
+   "outdoor_tables": 4,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Americano + Çikolatalı Muffin · Sınav Hazırlık",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Park Manzaralı Odak",
+   "vibe_tags": [
+    "Yeşil Manzara",
+    "Sessiz Ortam",
+    "Kampüs Hattı"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "ABU",
+   "name": "Bilim Kampüs Study Lounge",
+   "district": "Döşemealtı",
+   "neighborhood": "Çıplaklı",
+   "total_tables": 20,
+   "socket_tables": 18,
+   "reservation_quota": 8,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 500,
+   "noise": "Sessiz",
+   "indoor_tables": 16,
+   "outdoor_tables": 4,
+   "outdoor_label": "Bahçe",
+   "weekly_menu": "Cold Brew + Bagel · Mühendislik & Kodlama Menüsü",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Bilim Kampüs Rozeti",
+   "vibe_tags": [
+    "500 Mbps Fiber",
+    "Üniversite Odaklı",
+    "24 Saat Vibe"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "YKF",
+   "name": "Yeniköy Pine Focus",
+   "district": "Döşemealtı",
+   "neighborhood": "Yeniköy",
+   "total_tables": 15,
+   "socket_tables": 13,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 250,
+   "noise": "Sessiz",
+   "indoor_tables": 10,
+   "outdoor_tables": 5,
+   "outdoor_label": "Orman Terası",
+   "weekly_menu": "Filtre Kahve + Tarçınlı Rulo · Çam Kokulu Odak",
+   "qr_campaign": "QR Check-in'de +15 Odak Puanı · Doğa Odak Rozeti",
+   "vibe_tags": [
+    "Doğa Manzarası",
+    "Ultra Sessiz",
+    "Temiz Hava"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  },
+  {
+   "cafe_id": "DMB",
+   "name": "Döşemealtı Minimal Brew & Desk",
+   "district": "Döşemealtı",
+   "neighborhood": "Altınkale",
+   "total_tables": 15,
+   "socket_tables": 12,
+   "reservation_quota": 6,
+   "internet": "Fiber",
+   "internet_mbps_synthetic": 200,
+   "noise": "Orta",
+   "indoor_tables": 11,
+   "outdoor_tables": 4,
+   "outdoor_label": "Veranda",
+   "weekly_menu": "V60 + Kruvasan · Minimalist Remote Paketi",
+   "qr_campaign": "QR Giriş-Çıkışta +20 Odak Puanı · Minimalist Masa Rozeti",
+   "vibe_tags": [
+    "Minimalist",
+    "Geniş Masalar",
+    "Remote Dostu"
+   ],
+   "open": "08:00",
+   "close": "23:00"
+  }
+ ],
+ "tables": [
+  {
+   "table_id": "M-01",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T12:40"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-KSL-M-06",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-08",
+    "party": 2,
+    "check_in": "2026-12-21T10:55"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-10",
+    "party": 2,
+    "check_in": "2026-12-21T11:45"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T12:00"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T11:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-13",
+    "party": 2,
+    "check_in": "2026-12-21T11:24"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-16",
+    "party": 2,
+    "check_in": "2026-12-21T09:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-17",
+    "party": 1,
+    "check_in": "2026-12-21T12:58"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-18",
+    "party": 2,
+    "check_in": "2026-12-21T12:44"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KSL-M-19",
+    "party": 2,
+    "check_in": "2026-12-21T13:09"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "KSL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T09:26"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T09:45"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T13:40"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T11:19"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-05",
+    "party": 1,
+    "check_in": "2026-12-21T12:58"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T12:19"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-08",
+    "party": 2,
+    "check_in": "2026-12-21T13:05"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T11:38"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-AUM-M-10",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T11:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T11:40"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-16",
+    "party": 1,
+    "check_in": "2026-12-21T12:22"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-18",
+    "party": 1,
+    "check_in": "2026-12-21T12:06"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-AUM-M-19",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "AUM",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-21",
+   "cafe_id": "AUM",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-21",
+    "party": 1,
+    "check_in": "2026-12-21T13:19"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-22",
+   "cafe_id": "AUM",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-23",
+   "cafe_id": "AUM",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-23",
+    "party": 1,
+    "check_in": "2026-12-21T13:30"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-24",
+   "cafe_id": "AUM",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-AUM-M-24",
+    "party": 1,
+    "check_in": "2026-12-21T13:01"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T11:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-GSS-M-02",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-GSS-M-05",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T12:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-08",
+    "party": 2,
+    "check_in": "2026-12-21T13:38"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "GSS",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-10",
+    "party": 2,
+    "check_in": "2026-12-21T11:03"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "GSS",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T12:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "GSS",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T10:01"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "GSS",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-GSS-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T11:44"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "GSS",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "GSS",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-LRW-M-01",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T13:33"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T12:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-05",
+    "party": 3,
+    "check_in": "2026-12-21T13:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T12:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T09:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-LRW-M-09",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "LRW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-10",
+    "party": 3,
+    "check_in": "2026-12-21T11:24"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "LRW",
+   "area": "Açık alan",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T11:55"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "LRW",
+   "area": "Açık alan",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-12",
+    "party": 2,
+    "check_in": "2026-12-21T11:09"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "LRW",
+   "area": "Açık alan",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "LRW",
+   "area": "Açık alan",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LRW-M-14",
+    "party": 1,
+    "check_in": "2026-12-21T13:36"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "LRW",
+   "area": "Açık alan",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T12:35"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T11:54"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T11:22"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:37"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-05",
+    "party": 1,
+    "check_in": "2026-12-21T13:20"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T12:38"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-UCD-M-10",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-UCD-M-11",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-14",
+    "party": 1,
+    "check_in": "2026-12-21T11:06"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T10:37"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "UCD",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "UCD",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-17",
+    "party": 1,
+    "check_in": "2026-12-21T09:59"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "UCD",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-18",
+    "party": 2,
+    "check_in": "2026-12-21T13:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "UCD",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-19",
+    "party": 1,
+    "check_in": "2026-12-21T13:13"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "UCD",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-UCD-M-20",
+    "party": 2,
+    "check_in": "2026-12-21T11:46"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T13:23"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T10:36"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-SFH-M-03",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-05",
+    "party": 1,
+    "check_in": "2026-12-21T11:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T12:05"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-SFH-M-09",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T08:13"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "SFH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "SFH",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "SFH",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "SFH",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-SFH-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T13:07"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T11:06"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-03",
+    "party": 2,
+    "check_in": "2026-12-21T12:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:49"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T12:43"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T09:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T13:13"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-FLC-M-10",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-11",
+    "party": 2,
+    "check_in": "2026-12-21T09:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T08:14"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-FLC-M-13",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "FLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-14",
+    "party": 3,
+    "check_in": "2026-12-21T13:35"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T13:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-16",
+    "party": 1,
+    "check_in": "2026-12-21T11:34"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-FLC-M-19",
+    "party": 1,
+    "check_in": "2026-12-21T11:34"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "FLC",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T13:13"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T13:48"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-LLC-M-04",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-05",
+    "party": 2,
+    "check_in": "2026-12-21T13:40"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T12:49"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T11:25"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-08",
+    "party": 1,
+    "check_in": "2026-12-21T13:20"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-09",
+    "party": 3,
+    "check_in": "2026-12-21T12:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-10",
+    "party": 1,
+    "check_in": "2026-12-21T11:38"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T12:37"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "LLC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T13:32"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T11:52"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-LLC-M-15",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-18",
+    "party": 1,
+    "check_in": "2026-12-21T11:27"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-19",
+    "party": 1,
+    "check_in": "2026-12-21T13:45"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "LLC",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-LLC-M-20",
+    "party": 1,
+    "check_in": "2026-12-21T13:45"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-BKK-M-01",
+    "party": 3,
+    "check_in": "2026-12-21T11:11"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-BKK-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-BKK-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T12:41"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-BKK-M-06",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-BKK-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T12:53"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "BKK",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-BKK-M-09",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "BKK",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "BKK",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-BKK-M-11",
+    "party": 2,
+    "check_in": "2026-12-21T10:07"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "BKK",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T11:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T12:08"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-03",
+    "party": 3,
+    "check_in": "2026-12-21T13:28"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:11"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-05",
+    "party": 1,
+    "check_in": "2026-12-21T09:45"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T12:54"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "KTA",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-08",
+    "party": 1,
+    "check_in": "2026-12-21T13:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T13:03"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-10",
+    "party": 1,
+    "check_in": "2026-12-21T12:52"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T13:09"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T13:14"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-14",
+    "party": 1,
+    "check_in": "2026-12-21T12:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "KTA",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KTA-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T13:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-MTC-M-03",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:27"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T12:58"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T12:24"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-08",
+    "party": 1,
+    "check_in": "2026-12-21T08:25"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T13:14"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-10",
+    "party": 1,
+    "check_in": "2026-12-21T11:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T11:55"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-13",
+    "party": 2,
+    "check_in": "2026-12-21T12:17"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-14",
+    "party": 1,
+    "check_in": "2026-12-21T09:44"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "MTC",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "MTC",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-16",
+    "party": 1,
+    "check_in": "2026-12-21T12:30"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "MTC",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-MTC-M-17",
+    "party": 1,
+    "check_in": "2026-12-21T10:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "MTC",
+   "area": "Balkon",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-KKE-M-01",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T10:20"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-04",
+    "party": 2,
+    "check_in": "2026-12-21T09:51"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-05",
+    "party": 2,
+    "check_in": "2026-12-21T12:21"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-KKE-M-06",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T11:21"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-10",
+    "party": 2,
+    "check_in": "2026-12-21T12:17"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-11",
+    "party": 2,
+    "check_in": "2026-12-21T13:24"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T12:35"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-14",
+    "party": 1,
+    "check_in": "2026-12-21T13:21"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "KKE",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-15",
+    "party": 2,
+    "check_in": "2026-12-21T12:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "KKE",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-16",
+    "party": 3,
+    "check_in": "2026-12-21T12:34"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "KKE",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "KKE",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "KKE",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KKE-M-19",
+    "party": 2,
+    "check_in": "2026-12-21T13:36"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "KKE",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T12:55"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T12:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-DKL-M-03",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-DKL-M-04",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-05",
+    "party": 2,
+    "check_in": "2026-12-21T13:03"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-06",
+    "party": 1,
+    "check_in": "2026-12-21T13:17"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-07",
+    "party": 2,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-08",
+    "party": 1,
+    "check_in": "2026-12-21T10:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T11:29"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-10",
+    "party": 1,
+    "check_in": "2026-12-21T12:20"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T12:20"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-14",
+    "party": 2,
+    "check_in": "2026-12-21T13:00"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T13:19"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "DKL",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "DKL",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-19",
+    "party": 1,
+    "check_in": "2026-12-21T13:22"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "DKL",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-20",
+    "party": 1,
+    "check_in": "2026-12-21T12:06"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-21",
+   "cafe_id": "DKL",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-21",
+    "party": 1,
+    "check_in": "2026-12-21T13:13"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-22",
+   "cafe_id": "DKL",
+   "area": "Avlu",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DKL-M-22",
+    "party": 2,
+    "check_in": "2026-12-21T13:06"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T09:51"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:24"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T13:01"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-VSW-M-07",
+    "time": "2026-12-21T14:30",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-09",
+    "party": 1,
+    "check_in": "2026-12-21T13:50"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T13:47"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "VSW",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T13:07"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "VSW",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "VSW",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-VSW-M-14",
+    "party": 2,
+    "check_in": "2026-12-21T13:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "VSW",
+   "area": "Teras",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T11:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T13:35"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T11:34"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-05",
+    "party": 1,
+    "check_in": "2026-12-21T10:49"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-KPH-M-06",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T11:36"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-08",
+    "party": 2,
+    "check_in": "2026-12-21T11:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-09",
+    "party": 2,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T09:46"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "KPH",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "KPH",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "KPH",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "KPH",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-KPH-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T12:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "KPH",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T13:22"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-02",
+    "party": 1,
+    "check_in": "2026-12-21T10:44"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T11:59"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T11:00"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-ABU-M-05",
+    "time": "2026-12-21T14:45",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T12:26"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-10",
+    "party": 1,
+    "check_in": "2026-12-21T13:41"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-11",
+    "party": 2,
+    "check_in": "2026-12-21T12:46"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T08:12"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T12:54"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-16",
+   "cafe_id": "ABU",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-16",
+    "party": 1,
+    "check_in": "2026-12-21T13:27"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-17",
+   "cafe_id": "ABU",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-18",
+   "cafe_id": "ABU",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-18",
+    "party": 1,
+    "check_in": "2026-12-21T12:26"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-19",
+   "cafe_id": "ABU",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-19",
+    "party": 1,
+    "check_in": "2026-12-21T13:15"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-20",
+   "cafe_id": "ABU",
+   "area": "Bahçe",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-ABU-M-20",
+    "party": 1,
+    "check_in": "2026-12-21T13:41"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-01",
+    "party": 1,
+    "check_in": "2026-12-21T10:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-03",
+    "party": 1,
+    "check_in": "2026-12-21T08:17"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-YKF-M-04",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-05",
+    "party": 2,
+    "check_in": "2026-12-21T09:52"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-07",
+    "party": 3,
+    "check_in": "2026-12-21T10:26"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "YKF",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "YKF",
+   "area": "Orman Terası",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T13:21"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "YKF",
+   "area": "Orman Terası",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "YKF",
+   "area": "Orman Terası",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-13",
+    "party": 1,
+    "check_in": "2026-12-21T13:36"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "YKF",
+   "area": "Orman Terası",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "YKF",
+   "area": "Orman Terası",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-YKF-M-15",
+    "party": 1,
+    "check_in": "2026-12-21T13:31"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-01",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-01",
+    "party": 2,
+    "check_in": "2026-12-21T12:32"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-02",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-02",
+    "party": 2,
+    "check_in": "2026-12-21T13:39"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-03",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-DMB-M-03",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-04",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-04",
+    "party": 1,
+    "check_in": "2026-12-21T13:35"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-05",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "upcoming",
+   "session": null,
+   "reservation": {
+    "reservation_id": "R-DMB-M-05",
+    "time": "2026-12-21T15:00",
+    "name": "Sentetik Öğrenci"
+   }
+  },
+  {
+   "table_id": "M-06",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": true,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-06",
+    "party": 2,
+    "check_in": "2026-12-21T11:30"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-07",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-07",
+    "party": 1,
+    "check_in": "2026-12-21T12:18"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-08",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-09",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-10",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-11",
+   "cafe_id": "DMB",
+   "area": "Kapalı",
+   "is_indoor": true,
+   "has_socket": false,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-11",
+    "party": 1,
+    "check_in": "2026-12-21T13:42"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-12",
+   "cafe_id": "DMB",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-12",
+    "party": 1,
+    "check_in": "2026-12-21T13:43"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-13",
+   "cafe_id": "DMB",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": true,
+   "seats": 2,
+   "reservable": true,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  },
+  {
+   "table_id": "M-14",
+   "cafe_id": "DMB",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "occupied",
+   "session": {
+    "session_id": "S-DMB-M-14",
+    "party": 3,
+    "check_in": "2026-12-21T11:26"
+   },
+   "reservation": null
+  },
+  {
+   "table_id": "M-15",
+   "cafe_id": "DMB",
+   "area": "Veranda",
+   "is_indoor": false,
+   "has_socket": false,
+   "seats": 4,
+   "reservable": false,
+   "status": "free",
+   "session": null,
+   "reservation": null
+  }
+ ],
+ "vibe_notes": [
+  {
+   "id": "V001",
+   "cafe_id": "KSL",
+   "user": "@elif.akd",
+   "tag": "🎧 Ultra Sessiz",
+   "text": "Bugün kütüphane gibiydi, cam kenarı prizli masada 3 saat aralıksız kod yazdım.",
+   "time": "13:20",
+   "role": "student"
+  },
+  {
+   "id": "V002",
+   "cafe_id": "KSL",
+   "user": "@mert.dev",
+   "tag": "⚡ Priz Bol",
+   "text": "M-03 ve çevresindeki prizler çok rahat, 300 Mbps upload toplantıda hiç kopmadı.",
+   "time": "11:45",
+   "role": "student"
+  },
+  {
+   "id": "V003",
+   "cafe_id": "AUM",
+   "user": "@zeynep.tip",
+   "tag": "📚 Sınav Dostu",
+   "text": "Final haftası için birebir, gürültü sıfır. Sabah 09:00'da yer bulmak daha kolay.",
+   "time": "12:50",
+   "role": "student"
+  },
+  {
+   "id": "V004",
+   "cafe_id": "GSS",
+   "user": "@can.ux",
+   "tag": "☀️ Ferah Teras",
+   "text": "Gürsu terasta hafif esintiyle tasarım çalışmak şahaneydi, prizli köşe favorim.",
+   "time": "13:10",
+   "role": "student"
+  },
+  {
+   "id": "V005",
+   "cafe_id": "LRW",
+   "user": "@selin.pm",
+   "tag": "🎵 Lo-Fi Vibe",
+   "text": "Arka plandaki lo-fi müzik odaklanmayı hiç bozmuyor, flat white efsane.",
+   "time": "10:35",
+   "role": "student"
+  },
+  {
+   "id": "V006",
+   "cafe_id": "UCD",
+   "user": "@burak.ml",
+   "tag": "🎧 Ultra Sessiz",
+   "text": "Uncalı'da derin odak için tek adres. 50 dk Pomodoro x3 çok verimli geçti.",
+   "time": "13:05",
+   "role": "student"
+  },
+  {
+   "id": "V007",
+   "cafe_id": "SFH",
+   "user": "@deniz.arc",
+   "tag": "⚡ Priz Bol",
+   "text": "Neredeyse her masada priz var, balkon masaları öğleden sonra çok keyifli.",
+   "time": "12:15",
+   "role": "student"
+  },
+  {
+   "id": "V008",
+   "cafe_id": "FLC",
+   "user": "@kerem.js",
+   "tag": "📶 Hızlı Wi-Fi",
+   "text": "Fener'de remote çalışanlar için çok dengeli bir ortam, Zoom görüşmesi sorunsuzdu.",
+   "time": "11:20",
+   "role": "student"
+  },
+  {
+   "id": "V009",
+   "cafe_id": "LLC",
+   "user": "@irem.end",
+   "tag": "👥 Grup Çalışması",
+   "text": "Proje ödevi için 4 kişilik teras masasında buluştuk, ortam enerjik ama dağınık değil.",
+   "time": "12:40",
+   "role": "student"
+  },
+  {
+   "id": "V010",
+   "cafe_id": "BKK",
+   "user": "@yagmur.ed",
+   "tag": "🎧 Ultra Sessiz",
+   "text": "Kitap okuma ve tez yazımı için Bahçelievler'deki en huzurlu köşe.",
+   "time": "10:50",
+   "role": "student"
+  },
+  {
+   "id": "V011",
+   "cafe_id": "KTA",
+   "user": "@onur.des",
+   "tag": "☕ Harika Kahve",
+   "text": "Avlu çok kalabalık ama enerjisi müthiş; randevu kapandığında walk-in şansı yakaladım.",
+   "time": "13:30",
+   "role": "student"
+  },
+  {
+   "id": "V012",
+   "cafe_id": "MTC",
+   "user": "@kaan.eng",
+   "tag": "📶 Hızlı Wi-Fi",
+   "text": "400 Mbps fiber gerçek anlamda akıyor, büyük dataset indirirken hiç takılmadı.",
+   "time": "12:05",
+   "role": "student"
+  },
+  {
+   "id": "V013",
+   "cafe_id": "KKE",
+   "user": "@buse.stu",
+   "tag": "☕ Harika Kahve",
+   "text": "Öğrenci dostu fiyatlar + bol priz. Kepez tarafında ders çalışmak için favorim.",
+   "time": "11:55",
+   "role": "student"
+  },
+  {
+   "id": "V014",
+   "cafe_id": "DKL",
+   "user": "@emre.huk",
+   "tag": "📚 Sınav Dostu",
+   "text": "Dokuma salonu kocaman ve çıt çıkmıyor, 2 saatlik kesintisiz okuma yaptım.",
+   "time": "13:15",
+   "role": "student"
+  },
+  {
+   "id": "V015",
+   "cafe_id": "VSW",
+   "user": "@sude.mat",
+   "tag": "⚡ Priz Bol",
+   "text": "Sakin ve ferah, kalabalıktan kaçıp odaklanmak isteyenlere öneririm.",
+   "time": "10:40",
+   "role": "student"
+  },
+  {
+   "id": "V016",
+   "cafe_id": "KPH",
+   "user": "@arda.cs",
+   "tag": "🎧 Ultra Sessiz",
+   "text": "Park manzarasına karşı çalışmak gözü dinlendiriyor, internet stabil.",
+   "time": "12:30",
+   "role": "student"
+  },
+  {
+   "id": "V017",
+   "cafe_id": "ABU",
+   "user": "@nil.bilim",
+   "tag": "📶 Hızlı Wi-Fi",
+   "text": "Antalya Bilim'den çıkıp direkt buraya geldik, 500 Mbps ile grup sunumunu bitirdik.",
+   "time": "13:25",
+   "role": "student"
+  },
+  {
+   "id": "V018",
+   "cafe_id": "YKF",
+   "user": "@tarik.rem",
+   "tag": "☀️ Ferah Teras",
+   "text": "Çam ağaçlarının arasında laptop açmak bambaşka, tam kafa dinlemelik study kafe.",
+   "time": "11:10",
+   "role": "student"
+  },
+  {
+   "id": "V019",
+   "cafe_id": "DMB",
+   "user": "@ece.fin",
+   "tag": "⚡ Priz Bol",
+   "text": "Masalar çok geniş, monitör/tablet + defter aynı anda rahatça sığıyor.",
+   "time": "12:20",
+   "role": "student"
+  }
+ ]
+}

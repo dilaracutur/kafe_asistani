@@ -1,0 +1,20 @@
+id,cafe_id,user,tag,text,time,role
+V001,KSL,@elif.akd,🎧 Ultra Sessiz,"Bugün kütüphane gibiydi, cam kenarı prizli masada 3 saat aralıksız kod yazdım.",13:20,student
+V002,KSL,@mert.dev,⚡ Priz Bol,"M-03 ve çevresindeki prizler çok rahat, 300 Mbps upload toplantıda hiç kopmadı.",11:45,student
+V003,AUM,@zeynep.tip,📚 Sınav Dostu,"Final haftası için birebir, gürültü sıfır. Sabah 09:00'da yer bulmak daha kolay.",12:50,student
+V004,GSS,@can.ux,☀️ Ferah Teras,"Gürsu terasta hafif esintiyle tasarım çalışmak şahaneydi, prizli köşe favorim.",13:10,student
+V005,LRW,@selin.pm,🎵 Lo-Fi Vibe,"Arka plandaki lo-fi müzik odaklanmayı hiç bozmuyor, flat white efsane.",10:35,student
+V006,UCD,@burak.ml,🎧 Ultra Sessiz,Uncalı'da derin odak için tek adres. 50 dk Pomodoro x3 çok verimli geçti.,13:05,student
+V007,SFH,@deniz.arc,⚡ Priz Bol,"Neredeyse her masada priz var, balkon masaları öğleden sonra çok keyifli.",12:15,student
+V008,FLC,@kerem.js,📶 Hızlı Wi-Fi,"Fener'de remote çalışanlar için çok dengeli bir ortam, Zoom görüşmesi sorunsuzdu.",11:20,student
+V009,LLC,@irem.end,👥 Grup Çalışması,"Proje ödevi için 4 kişilik teras masasında buluştuk, ortam enerjik ama dağınık değil.",12:40,student
+V010,BKK,@yagmur.ed,🎧 Ultra Sessiz,Kitap okuma ve tez yazımı için Bahçelievler'deki en huzurlu köşe.,10:50,student
+V011,KTA,@onur.des,☕ Harika Kahve,Avlu çok kalabalık ama enerjisi müthiş; randevu kapandığında walk-in şansı yakaladım.,13:30,student
+V012,MTC,@kaan.eng,📶 Hızlı Wi-Fi,"400 Mbps fiber gerçek anlamda akıyor, büyük dataset indirirken hiç takılmadı.",12:05,student
+V013,KKE,@buse.stu,☕ Harika Kahve,Öğrenci dostu fiyatlar + bol priz. Kepez tarafında ders çalışmak için favorim.,11:55,student
+V014,DKL,@emre.huk,📚 Sınav Dostu,"Dokuma salonu kocaman ve çıt çıkmıyor, 2 saatlik kesintisiz okuma yaptım.",13:15,student
+V015,VSW,@sude.mat,⚡ Priz Bol,"Sakin ve ferah, kalabalıktan kaçıp odaklanmak isteyenlere öneririm.",10:40,student
+V016,KPH,@arda.cs,🎧 Ultra Sessiz,"Park manzarasına karşı çalışmak gözü dinlendiriyor, internet stabil.",12:30,student
+V017,ABU,@nil.bilim,📶 Hızlı Wi-Fi,"Antalya Bilim'den çıkıp direkt buraya geldik, 500 Mbps ile grup sunumunu bitirdik.",13:25,student
+V018,YKF,@tarik.rem,☀️ Ferah Teras,"Çam ağaçlarının arasında laptop açmak bambaşka, tam kafa dinlemelik study kafe.",11:10,student
+V019,DMB,@ece.fin,⚡ Priz Bol,"Masalar çok geniş, monitör/tablet + defter aynı anda rahatça sığıyor.",12:20,student

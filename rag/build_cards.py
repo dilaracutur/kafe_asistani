@@ -1,0 +1,57 @@
+"""Antalya Study Kafe bilgi kartlarını (RAG kaynağı) veri setinden üretir. Her '##' başlığı bir chunk'tır."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+s = json.loads((ROOT / "data/antalya_kafeler_durum.json").read_text(encoding="utf-8"))
+OUT = ROOT / "rag/cards"
+OUT.mkdir(exist_ok=True)
+
+# Eski kafe kartlarını temizle
+for old in OUT.glob("*.md"):
+    old.unlink()
+
+NOISE = {"Sessiz": "Sessiz (kütüphane / derin odak modu)", "Orta": "Orta (hafif lo-fi arka plan müziği)"}
+for c in s["cafes"]:
+    alan = "Tamamı kapalı çalışma mekânı." if not c["outdoor_tables"] else f"{c['indoor_tables']} kapalı, {c['outdoor_tables']} {c['outdoor_label'].lower()} masası."
+    vibes = ", ".join(c.get("vibe_tags", []))
+    (OUT / f"{c['cafe_id']}.md").write_text(f"""# {c['name']}
+## Konum ve kapasite
+{c['name']}, {c['district']} ilçesi {c['neighborhood']} semtindedir. Toplam {c['total_tables']} çalışma masası vardır; en fazla {c['reservation_quota']} tanesi (%40) randevuya açıktır. Çalışma saatleri {c['open']}-{c['close']} (sentetik).
+## İnternet ve priz
+{c['name']} internet: {c['internet']} (yaklaşık {c['internet_mbps_synthetic']} Mbps, sentetik değer). Prizli masa sayısı: {c['socket_tables']} / {c['total_tables']}.
+## Ortam, alan ve vibe
+{c['name']} gürültü seviyesi: {NOISE.get(c['noise'], c['noise'])}. {alan} Öne çıkan etiketler: {vibes}.
+## Haftanın menüsü ve QR odak programı
+Haftanın study menüsü: {c.get('weekly_menu', '')}. QR programı: {c['qr_campaign']}.
+""", encoding="utf-8")
+
+(OUT / "KURALLAR.md").write_text("""# Sistem kuralları
+## Kural 1: Teşvikli QR giriş-çıkış ve Sanal Koleksiyon
+Müşteri oturunca Giriş QR okutur; masa Dolu olur, Wi-Fi erişimi ve Odak Puanı tanımlanır. Kalkarken Çıkış QR okutur; masa Boş olur, Sanal Çalışma Köşesi koleksiyon ilerlemesi ve rozet kazanılır.
+## Kural 2: ML tabanlı P95 otomatik oturum kapatma
+Çıkış QR okutulmazsa, zaman bazlı doğrulamayla seçilen en iyi ML modelinin (kafe, saat dilimi, priz, hafta sonu, sınav haftası ve grup/bireysel kırılımında) öngördüğü %95'lik süre sınırı aşıldığında oturum otomatik kapatılır ve masa Boş olur.
+## Kural 3: %40 randevu kontenjanı ve %85 doluluk sınırı
+Masaların en fazla %40'ı randevuyla ayrılabilir, %60'ı kapıdan gelen (walk-in) müşterilere kalır. Doluluk %85'i geçince yeni randevu alımı durur.
+## Kural 4: Masa krokisi renkleri
+Yeşil: anlık boş, walk-in. Mavi: boş, randevuya açık. Kırmızı: dolu, ML tahmini kalan süre görünür. Sarı: yaklaşan randevu.
+## Kural 5: Pilot çalışma ekosistemi (4 ilçe, 18 study kafe)
+Pilot bölge Antalya'nın öğrenci ve uzaktan çalışan yoğunluklu 4 ilçesidir: Konyaaltı (Kültür, Pınarbaşı, Gürsu, Liman, Uncalı), Muratpaşa (Şirinyalı, Fener, Lara, Bahçelievler, Kaleiçi, Meltem), Kepez (Kültür-Dokuma, Dokuma, Varsak, Gülveren) ve Döşemealtı (Çıplaklı, Yeniköy, Altınkale).
+## Kural 6: Standart study kafe kriterleri
+Her study kafe şu kriterlerle tanımlanır: çalışma masası sayısı, internet durumu ve hızı, prizli masa oranı, gürültü seviyesi, kapalı/açık alan, haftanın study menüsü ve topluluk vibe etiketleri.
+## Uygulama kararı: randevu penceresi
+Randevu en fazla 2 saat sonrasına alınır. Randevu saatinden 15 dakika sonra Giriş QR okutulmazsa masa otomatik serbest kalır.
+""", encoding="utf-8")
+
+chunks = []
+for p in sorted(OUT.glob("*.md")):
+    title, *parts = p.read_text(encoding="utf-8").split("\n## ")
+    for i, part in enumerate(parts, 1):
+        head, body = part.split("\n", 1)
+        chunks.append(dict(
+            id=f"{p.stem}#{i}", source=f"rag/cards/{p.name}",
+            title=title[2:].strip(), section=head, text=body.strip()
+        ))
+
+(ROOT / "rag/chunks.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
+print(len(chunks), "chunk,", len(list(OUT.glob("*.md"))), "kart")

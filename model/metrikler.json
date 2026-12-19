@@ -1,0 +1,125 @@
+{
+  "train_sessions": 100753,
+  "test_sessions": 30002,
+  "split_days": {
+    "train": 96,
+    "test": 24
+  },
+  "winner_model": "HistGradientBoosting (Sklearn)",
+  "selected_timeout": "P95",
+  "models": [
+    {
+      "name": "İstatistiksel Kantil (Baseline)",
+      "type": "Baseline",
+      "mae": 42.08,
+      "rmse": 56.9,
+      "p95_pinball": 5.72,
+      "p95_early_close_pct": 5.2,
+      "p95_extra_min_median": 81,
+      "is_winner": false
+    },
+    {
+      "name": "Ridge Regresyon (Lineer ML)",
+      "type": "ML",
+      "mae": 40.57,
+      "rmse": 51.77,
+      "p95_pinball": 6.27,
+      "p95_early_close_pct": 4.2,
+      "p95_extra_min_median": 110,
+      "is_winner": false
+    },
+    {
+      "name": "Random Forest (Topluluk Ağaç)",
+      "type": "ML",
+      "mae": 35.01,
+      "rmse": 46.58,
+      "p95_pinball": 4.84,
+      "p95_early_close_pct": 5.0,
+      "p95_extra_min_median": 65,
+      "is_winner": false
+    },
+    {
+      "name": "HistGradientBoosting (Sklearn)",
+      "type": "ML",
+      "mae": 34.6,
+      "rmse": 46.75,
+      "p95_pinball": 4.73,
+      "p95_early_close_pct": 6.8,
+      "p95_extra_min_median": 69,
+      "is_winner": true
+    },
+    {
+      "name": "LightGBM (Kantil Gradient Boosting)",
+      "type": "ML",
+      "mae": 34.6,
+      "rmse": 46.77,
+      "p95_pinball": 4.66,
+      "p95_early_close_pct": 5.3,
+      "p95_extra_min_median": 68,
+      "is_winner": false
+    }
+  ],
+  "mae_minutes": {
+    "İstatistiksel Kantil (Baseline)": 42.08,
+    "Ridge Regresyon (Lineer ML)": 40.57,
+    "Random Forest (Topluluk Ağaç)": 35.01,
+    "HistGradientBoosting (Sklearn)": 34.6,
+    "LightGBM (Kantil Gradient Boosting)": 34.6
+  },
+  "feature_importance": [
+    {
+      "feature": "Prizli masa",
+      "key": "has_socket",
+      "pct": 31.2
+    },
+    {
+      "feature": "Giriş saati",
+      "key": "hour",
+      "pct": 20.4
+    },
+    {
+      "feature": "Saat dilimi",
+      "key": "slot",
+      "pct": 16.2
+    },
+    {
+      "feature": "Gürültü seviyesi",
+      "key": "noise",
+      "pct": 16.0
+    },
+    {
+      "feature": "Sınav / yoğun hafta",
+      "key": "is_exam_week",
+      "pct": 9.2
+    },
+    {
+      "feature": "Kafe profili",
+      "key": "cafe_id",
+      "pct": 1.8
+    },
+    {
+      "feature": "Kapalı / açık alan",
+      "key": "is_indoor",
+      "pct": 1.6
+    },
+    {
+      "feature": "Haftanın günü",
+      "key": "weekday",
+      "pct": 1.3
+    }
+  ],
+  "timeout_comparison": {
+    "P85": {
+      "erken_kapatma_orani_%": 15.7,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 40
+    },
+    "P90": {
+      "erken_kapatma_orani_%": 11.2,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 51
+    },
+    "P95": {
+      "erken_kapatma_orani_%": 6.9,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 69
+    }
+  }
+}

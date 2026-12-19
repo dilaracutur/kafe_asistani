@@ -1,0 +1,22 @@
+# Python ve test önbellekleri
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sanal ortamlar
+.venv/
+venv/
+env/
+
+# Çalışma anı canlı kopya (otomatik üretilir)
+data/canli_durum.json
+
+# İşletim sistemi ve editör dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
