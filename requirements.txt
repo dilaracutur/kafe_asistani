@@ -2,4 +2,6 @@ mcp>=1.10,<2
 pandas
 numpy
 scikit-learn
+lightgbm
+Pillow
 pytest

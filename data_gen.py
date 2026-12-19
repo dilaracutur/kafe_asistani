@@ -45,9 +45,9 @@ CAFES = [
   "QR Check-in'de +15 Odak Puanı · Toplantı Masası Önceliği",
   ["Remote Çalışma","Hızlı Wi-Fi","Bahçe Masası"]),
  ("LLC","Lara Lo-Fi Study House","Muratpaşa","Lara",20,16,"Fiber",200,"Orta",12,8,"Teras",14,
-  "Iced Americano + San Sebastian · Grup Çalışma Seti",
-  "QR Çıkışta +20 Odak Puanı · Grup Masası Rozeti",
-  ["Grup Çalışması","Lo-Fi Vibe","Geniş Teras"]),
+  "Iced Americano + San Sebastian · Teras Çalışma Seti",
+  "QR Çıkışta +20 Odak Puanı · Teras Masası Rozeti",
+  ["Ferah Teras","Lo-Fi Vibe","Geniş Masalar"]),
  ("BKK","Bahçelievler Kitap & Kahve","Muratpaşa","Bahçelievler",12,10,"Standart",100,"Sessiz",9,3,"Bahçe",5,
   "Türk Kahvesi / Filtre + Ev Yapımı Kurabiye",
   "QR Giriş-Çıkışta +20 Odak Puanı · Okuma Köşesi Rozeti",
@@ -73,7 +73,7 @@ CAFES = [
  ("VSW","Varsak Study Works","Kepez","Varsak",15,12,"Standart",100,"Orta",12,3,"Teras",7,
   "Latte + Sandviç · Sabah Çalışma Paketi",
   "QR Check-in'de +15 Odak Puanı · Mahalle Study Rozeti",
-  ["Sakin Semt","Ferah Salon","Grup Masaları"]),
+  ["Sakin Semt","Ferah Salon","Geniş Masalar"]),
  ("KPH","Kepez Park Co-Study","Kepez","Gülveren",16,14,"Fiber",200,"Sessiz",12,4,"Bahçe",9,
   "Americano + Çikolatalı Muffin · Sınav Hazırlık",
   "QR Giriş-Çıkışta +20 Odak Puanı · Park Manzaralı Odak",
@@ -103,7 +103,7 @@ SEED_VIBES = [
  ("UCD","@burak.ml","🎧 Ultra Sessiz","Uncalı'da derin odak için tek adres. 50 dk Pomodoro x3 çok verimli geçti.","13:05"),
  ("SFH","@deniz.arc","⚡ Priz Bol","Neredeyse her masada priz var, balkon masaları öğleden sonra çok keyifli.","12:15"),
  ("FLC","@kerem.js","📶 Hızlı Wi-Fi","Fener'de remote çalışanlar için çok dengeli bir ortam, Zoom görüşmesi sorunsuzdu.","11:20"),
- ("LLC","@irem.end","👥 Grup Çalışması","Proje ödevi için 4 kişilik teras masasında buluştuk, ortam enerjik ama dağınık değil.","12:40"),
+ ("LLC","@irem.end","☀️ Ferah Teras","Proje ödevi için teras masasında harika odaklandım, ortam enerjik ama dağınık değil.","12:40"),
  ("BKK","@yagmur.ed","🎧 Ultra Sessiz","Kitap okuma ve tez yazımı için Bahçelievler'deki en huzurlu köşe.","10:50"),
  ("KTA","@onur.des","☕ Harika Kahve","Avlu çok kalabalık ama enerjisi müthiş; randevu kapandığında walk-in şansı yakaladım.","13:30"),
  ("MTC","@kaan.eng","📶 Hızlı Wi-Fi","400 Mbps fiber gerçek anlamda akıyor, büyük dataset indirirken hiç takılmadı.","12:05"),
@@ -111,7 +111,7 @@ SEED_VIBES = [
  ("DKL","@emre.huk","📚 Sınav Dostu","Dokuma salonu kocaman ve çıt çıkmıyor, 2 saatlik kesintisiz okuma yaptım.","13:15"),
  ("VSW","@sude.mat","⚡ Priz Bol","Sakin ve ferah, kalabalıktan kaçıp odaklanmak isteyenlere öneririm.","10:40"),
  ("KPH","@arda.cs","🎧 Ultra Sessiz","Park manzarasına karşı çalışmak gözü dinlendiriyor, internet stabil.","12:30"),
- ("ABU","@nil.bilim","📶 Hızlı Wi-Fi","Antalya Bilim'den çıkıp direkt buraya geldik, 500 Mbps ile grup sunumunu bitirdik.","13:25"),
+ ("ABU","@nil.bilim","📶 Hızlı Wi-Fi","Antalya Bilim'den çıkıp direkt buraya geldim, 500 Mbps ile sunum hazırlığımı bitirdim.","13:25"),
  ("YKF","@tarik.rem","☀️ Ferah Teras","Çam ağaçlarının arasında laptop açmak bambaşka, tam kafa dinlemelik study kafe.","11:10"),
  ("DMB","@ece.fin","⚡ Priz Bol","Masalar çok geniş, monitör/tablet + defter aynı anda rahatça sığıyor.","12:20"),
 ]
@@ -126,16 +126,13 @@ def is_exam_day(d_offset):
     # Son 10 gün (final hazırlık), 45-58 gün önce (vize haftası), 90-99 gün önce (bütünleme/quiz)
     return d_offset <= 10 or (45 <= d_offset <= 58) or (90 <= d_offset <= 99)
 
-def duration(noise, sl, socket, party, weekend, exam_week, indoor, cafe_factor):
+def duration(noise, sl, socket, weekend, exam_week, indoor, cafe_factor):
     m = MEDIAN[noise] * cafe_factor
     m *= {"sabah": 1.04, "ogle": 1.16, "aksam": 0.84}[sl]
     m *= 1.32 if socket else 0.78
     m *= 1.08 if indoor else 0.92
-    is_group = party >= 2
-    if is_group:
-        m *= (1.14 if sl == "ogle" else 0.96) * (1 + 0.05 * (party - 2))
-    else:
-        m *= 1.06 if (noise == "Sessiz" and socket) else 0.97
+    if noise == "Sessiz" and socket:
+        m *= 1.05
     if weekend:
         m *= 1.12 if sl != "aksam" else 0.88
     if exam_week:
@@ -157,7 +154,7 @@ def make_tables(c):
     for i in range(n):
         out.append(dict(
             table_id=f"M-{i+1:02d}", cafe_id=cid, area=areas[i], is_indoor=(areas[i] == "Kapalı"),
-            has_socket=(i in socket_idx), seats=R.choice([2, 2, 2, 4]), reservable=False,
+            has_socket=(i in socket_idx), seats=1, reservable=False,
             status="free", session=None, reservation=None
         ))
     first = ["M-03"] if cid == "KSL" else []
@@ -180,14 +177,13 @@ def build_state():
             must = [t for t in pool if t["table_id"] in ("M-01", "M-02")]
             occupied = must + R.sample([t for t in pool if t not in must], full - len(must))
         for k, t in enumerate(occupied):
-            party = R.choice([1, 1, 1, 2, 2, 3]) if t["seats"] == 4 else R.choice([1, 1, 1, 2])
-            d = duration(noise, "ogle", t["has_socket"], party, False, DEMO_EXAM_WEEK, t["is_indoor"], cafe_factors[cid])
+            d = duration(noise, "ogle", t["has_socket"], False, DEMO_EXAM_WEEK, t["is_indoor"], cafe_factors[cid])
             elapsed = R.randint(8, max(12, int(d * 0.85)))
             if k == 0:
                 elapsed = min(330, int(MEDIAN[noise] * 2.5))
             t["status"] = "occupied"
             t["session"] = dict(
-                session_id=f"S-{cid}-{t['table_id']}", party=party,
+                session_id=f"S-{cid}-{t['table_id']}", party=1,
                 check_in=(DEMO_NOW - timedelta(minutes=elapsed)).isoformat(timespec="minutes")
             )
         freeq = [t for t in ts if t["reservable"] and t["status"] == "free" and not (cid == "KSL" and t["table_id"] == "M-03")]
@@ -227,8 +223,7 @@ def history(cafes, tables, cafe_factors, days=120):
             while now < base + timedelta(hours=22):
                 h = now.hour
                 sl = slot(h)
-                party = R.choice([1, 1, 1, 2, 2, 3, 4]) if t["seats"] == 4 else R.choice([1, 1, 1, 2])
-                dur = duration(c["noise"], sl, t["has_socket"], party, we, ex, t["is_indoor"], cf)
+                dur = duration(c["noise"], sl, t["has_socket"], we, ex, t["is_indoor"], cf)
                 dur = min(dur, int((base + timedelta(hours=23) - now).total_seconds() // 60))
                 if dur < 15:
                     break
@@ -238,8 +233,8 @@ def history(cafes, tables, cafe_factors, days=120):
                     session_id=f"H{n:06d}", cafe_id=c["cafe_id"], table_id=t["table_id"],
                     check_in=now.isoformat(timespec="minutes"), weekday=wd, is_weekend=int(we),
                     is_exam_week=int(ex), hour=h, slot=sl, has_socket=int(t["has_socket"]),
-                    is_indoor=int(t["is_indoor"]), seats=t["seats"], party=party,
-                    is_group=int(party >= 2), noise=c["noise"], actual_duration_min=dur,
+                    is_indoor=int(t["is_indoor"]), seats=1, party=1,
+                    is_group=0, noise=c["noise"], actual_duration_min=dur,
                     checkout_scanned=int(not forgot), observed_duration_min="" if forgot else dur
                 ))
                 gap = R.expovariate(1 / (45 if ex else (52 if we else 70))) + 4

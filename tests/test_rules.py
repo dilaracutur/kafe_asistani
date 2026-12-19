@@ -80,3 +80,30 @@ def test_ml_model_baseline_kiyaslamasi():
     assert winner["type"] == "ML"
     assert winner["mae"] < baseline["mae"]
     assert winner["rmse"] < baseline["rmse"]
+
+def test_randevu_sadece_30dk_ve_60dk_sonrasina_alinir(s):
+    # 14:00 başlangıcında yalnızca 14:30 (+30 dk) ve 15:00 (+60 dk) kabul edilir
+    for bad_time in ("14:15", "14:45", "15:30", "16:00"):
+        with pytest.raises(E.RuleError, match="30 dk veya 1 saat"):
+            E.reserve(s, "KSL", "M-03", bad_time, "Test")
+    r30 = E.reserve(s, "KSL", "M-03", "14:30", "Ayşe")
+    assert r30["lead_min"] == 30
+    assert E.color(E.table(s, "KSL", "M-03")) == "sari"
+    # Başka bir boş mavi masa için +60 dk (15:00) da kabul edilir
+    mavi2 = next(t for t in E.tables_of(s, "KSL") if E.color(t) == "mavi")
+    r60 = E.reserve(s, "KSL", mavi2["table_id"], "15:00", "Can")
+    assert r60["lead_min"] == 60
+    assert E.color(E.table(s, "KSL", mavi2["table_id"])) == "sari"
+
+def test_sari_masa_uyarisi_kalan_dakika_bildirir(s):
+    rid = E.reserve(s, "KSL", "M-03", "15:00", "Ayşe")["reservation_id"]
+    E.advance(s, 15)  # Saat 14:15 -> randevuya 45 dk kaldı
+    with pytest.raises(E.RuleError) as exc:
+        E.check_in(s, "KSL", "M-03")
+    msg = str(exc.value)
+    assert "15:00" in msg and "45 dk" in msg and "15:15" in msg
+    # Randevu sahibi kendi koduyla oturabilir; tekil giriş dışı reddedilir
+    with pytest.raises(E.RuleError, match="tekil"):
+        E.check_in(s, "KSL", "M-03", party=2, reservation_id=rid)
+    E.check_in(s, "KSL", "M-03", party=1, reservation_id=rid)
+    assert E.color(E.table(s, "KSL", "M-03")) == "kirmizi"

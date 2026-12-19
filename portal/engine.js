@@ -1,6 +1,6 @@
 // Kural motoru + ML P95 tahminleme (mcp_server/engine.py ile aynı kurallar). Tarayıcı ve Node testinde kullanılır.
 const Engine = (() => {
-  const HOLD = 15, WINDOW = 120, AUTO_CLOSE = 240;
+  const HOLD = 15, WINDOW = 60, AUTO_CLOSE = 240, ALLOWED_LEADS = [30, 60];
   const ms = s => Date.parse(s + ':00Z');
   const iso = n => new Date(n).toISOString().slice(0, 16);
   const hhmm = s => s.slice(11, 16);
@@ -15,8 +15,7 @@ const Engine = (() => {
     const sl = slot(dt.getUTCHours());
     const we = (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) ? 1 : 0;
     const ex = (s && s.is_exam_week === false) ? 0 : 1;
-    const grp = (t.session.party || 1) >= 2 ? 1 : 0;
-    const k = `${t.cafe_id}|${sl}|${t.has_socket ? 1 : 0}|${we}|${ex}|${grp}`;
+    const k = `${t.cafe_id}|${sl}|${t.has_socket ? 1 : 0}|${we}|${ex}`;
     if (MODEL[k]) return MODEL[k];
     const bk = `${t.cafe_id}|${sl}|${t.has_socket ? 1 : 0}`;
     return MODEL[bk] || [60, 100, 140, 180, 210];
@@ -68,8 +67,8 @@ const Engine = (() => {
     if (st.stopped) throw Error("Doluluk %85'i geçti; bu kafede yeni randevu alınmıyor.");
     if (!t.reservable) throw Error('Bu masa walk-in müşterilere ayrılmış.');
     if (t.status !== 'free') throw Error('Masa şu anda boş değil.');
-    const at = s.demo_now.slice(0, 11) + time, lead = (ms(at) - ms(s.demo_now)) / 60000;
-    if (!(lead > 0 && lead <= WINDOW)) throw Error('Saat, şimdiden sonraki 2 saat içinde olmalı.');
+    const at = s.demo_now.slice(0, 11) + time, lead = Math.round((ms(at) - ms(s.demo_now)) / 60000);
+    if (!ALLOWED_LEADS.includes(lead)) throw Error('Randevu yalnızca 30 dk veya 1 saat sonrası için oluşturulabilir.');
     if (time >= cafe(s, cid).close) throw Error('Kafe o saatte kapalı.');
     const id = `R-${cid}-${tid}-${time.replace(':', '')}`;
     Object.assign(t, { status: 'upcoming', reservation: { reservation_id: id, time: at, name } });
@@ -78,10 +77,14 @@ const Engine = (() => {
   function checkIn(s, cid, tid, party, rid) {
     const t = table(s, cid, tid);
     if (t.status === 'occupied') throw Error('Masa dolu.');
-    if (t.status === 'upcoming' && t.reservation.reservation_id !== rid) throw Error('Bu masa bir randevu için tutuluyor.');
-    if (!(party >= 1 && party <= t.seats)) throw Error(`Bu masa en fazla ${t.seats} kişilik.`);
+    if (t.status === 'upcoming' && t.reservation.reservation_id !== rid) {
+      const rem = Math.round((ms(t.reservation.time) - ms(s.demo_now)) / 60000);
+      const rel = hhmm(iso(ms(t.reservation.time) + HOLD * 60000));
+      if (rem > 0) throw Error(`Bu masa ${hhmm(t.reservation.time)} randevusu için ayrıldı (randevuya ${rem} dk kaldı). ${rel} saatine kadar gelinmezse serbest kalır.`);
+      throw Error(`Bu masa ${hhmm(t.reservation.time)} randevusu için 15 dk bekleme süresinde tutuluyor (${rel} saatinde serbest kalır).`);
+    }
     const id = `S-${cid}-${tid}-${hhmm(s.demo_now).replace(':', '')}`;
-    Object.assign(t, { status: 'occupied', reservation: null, session: { session_id: id, party, check_in: s.demo_now } });
+    Object.assign(t, { status: 'occupied', reservation: null, session: { session_id: id, party: 1, check_in: s.demo_now } });
     return id;
   }
   function checkOut(s, cid, tid) {
@@ -108,7 +111,7 @@ const Engine = (() => {
       if (q.mode !== 'simdi' && st.stopped) continue;
       const ok = tablesOf(s, c.cafe_id).filter(t =>
         (q.mode === 'simdi' ? ['yesil', 'mavi'] : ['mavi']).includes(color(t)) &&
-        (!q.socket || t.has_socket) && t.seats >= (q.party || 1) &&
+        (!q.socket || t.has_socket) &&
         (!q.area || t.is_indoor === (q.area === 'kapali')));
       if (!ok.length) continue;
       const k = t => (q.mode === 'simdi' && color(t) !== 'yesil' ? 'b' : 'a') + t.table_id;
@@ -148,7 +151,6 @@ const Engine = (() => {
     else if (has('teras', 'bahçede', 'avlu', 'balkon', 'veranda', 'dışarı', 'açıkta') || /açık (alan|hava)/.test(n)) q.area = 'acik';
     if (has('fiber') || /hızlı (internet|wifi|wi-fi)/.test(n)) q.fiber = true;
     if (has('şimdi', 'hemen', 'yoldayım')) q.mode = 'simdi';
-    const p = n.match(/(\d)\s*kişi/); if (p) q.party = +p[1]; else if (has('ikimiz', 'grup')) q.party = 2;
     const h = n.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/); if (h) q.time = h[1].padStart(2, '0') + ':' + h[2];
     return q;
   }

@@ -601,7 +601,7 @@ const DEFAULT_DEALS = {
   UCD: { title: 'Matcha Latte + Granola Kase', normalPrice: 310, salePrice: 240, condition: '2+ saat odaklananlara özel', desc: 'Derin odak seansları için hafif ve enerji veren matcha + granola.' },
   SFH: { title: 'Chemex Demleme + Cevizli Brownie', normalPrice: 280, salePrice: 210, condition: 'QR Check-in yapanlara özel', desc: 'Şirinyalı sessiz salonda el demlemesi kahve ve sıcak brownie.' },
   FLC: { title: 'Cortado + Avokadolu Tost', normalPrice: 320, salePrice: 245, condition: 'Hafta içi remote çalışanlara', desc: 'Öğle toplantıları arası doyurucu ve sağlıklı çalışma menüsü.' },
-  LLC: { title: 'Iced Americano + San Sebastian', normalPrice: 300, salePrice: 225, condition: 'Grup masası QR girişlerinde', desc: 'Proje ekibiyle çalışanlara tatlı molası eşliğinde soğuk kahve.' },
+  LLC: { title: 'Iced Americano + San Sebastian', normalPrice: 300, salePrice: 225, condition: 'QR Check-in yapanlara özel', desc: 'Teras çalışma seansına özel tatlı molası eşliğinde soğuk kahve.' },
   BKK: { title: 'Filtre Kahve + Ev Kurabiyesi', normalPrice: 190, salePrice: 145, condition: 'QR Check-in yapanlara özel', desc: 'Kitap ve tez okuma köşesine özel sıcak ikram ikilisi.' },
   KTA: { title: 'Ev Yapımı Limonata + Focaccia', normalPrice: 250, salePrice: 190, condition: 'Walk-in QR girişlerde geçerli', desc: 'Tarihi avluda serinleten naneli limonata ve zeytinli focaccia.' },
   MTC: { title: 'Double Espresso + Protein Bar', normalPrice: 220, salePrice: 165, condition: 'QR Check-in yapanlara özel', desc: 'Kodlama maratonları için hızlı kafein ve şekersiz protein bar.' },
@@ -872,16 +872,18 @@ let bizMonthKey = null, bizSelMonthWeek = null, bizSelHour = null, ownerUpdateTy
 let vibeCafeFilter = '', vibeTagFilter = '', openReplies = {}, shopCat = 'all', sample = null;
 
 const SYSTEM_RULES = [
-  { code: 'KURAL 1', title: 'Tek Kişilik Masa & Teşvikli QR Akışı', text: 'Her kullanıcı yalnızca kendi adına tek kişilik randevu veya giriş yapabilir. Giriş QR okutulduğunda masa Dolu olur (+10 Çekirdek); kalkarken Çıkış QR okutulunca masa anında serbest kalır (+15 Çekirdek). Çıkış QR ve Süreyi Uzat (QR) işlemleri Odak Odası ve Kroki üst bandından yapılır.' },
-  { code: 'KURAL 2', title: 'Sabit 4 Saat (240 dk) Otomatik Oturum Kapatma', text: 'Çıkış QR okutulmayı unutulan oturumlar tam 4 saat (240 dk) sonunda otomatik olarak kapatılır ve masa boşa çıkar. Oturmaya devam etmek isteyen kullanıcı süre dolmadan Süreyi Uzat (QR) butonuyla oturumunu anlık saatten itibaren 4 saat daha uzatabilir.' },
-  { code: 'KURAL 3', title: '%40 Randevu Kontenjanı & %85 Doluluk Sınırı', text: 'Her study kafedeki masaların en fazla %40\'ı randevuyla ayrılabilir (mavi); kalan %60\'ı kapıdan gelen (walk-in) müşteriler için ayrılır (yeşil). Kafe doluluğu %85\'i aştığında yeni randevu alımı otomatik durdurulur, yalnızca walk-in QR girişine izin verilir.' },
-  { code: 'KURAL 4', title: 'Randevu Penceresi & 15 Dk No-Show Kuralı', text: 'Randevular en fazla 2 saat sonrasına kadar oluşturulabilir. Randevu saatinden 15 dakika sonra Giriş QR okutulmazsa rezervasyon iptal edilir ve masa otomatik olarak serbest bırakılır.' },
-  { code: 'KURAL 5', title: 'Masa Krokisi Renk Kodları', text: 'Yeşil: Anlık boş, sadece walk-in girişe açık. Mavi: Boş ve randevuya açık. Sarı: Yaklaşan onaylı randevu. Kırmızı: Dolu masa (geçen süre ve tahmini kalan süre canlı gösterilir).' },
-  { code: 'KURAL 6', title: 'Antalya Study Kafe Ekosistemi (4 İlçe, 18 Kafe)', text: 'Konyaaltı, Muratpaşa, Kepez ve Döşemealtı ilçelerindeki 18 study kafe; prizli masa oranı, gürültü seviyesi, kapalı/açık alan, internet hızı ve indirimli menü kuponlarıyla standart biçimde listelenir.' },
-  { code: 'KURAL 7', title: 'Ziyaret Doğrulamalı Vibe Akışı & Müşteri Güncellemeleri', text: 'Bir kafeye yeni Vibe Notu yalnızca mevcut oturumu bulunan veya geçmişte o kafede QR girişi yapmış kullanıcılar tarafından bırakılabilir. Paylaşılmış tüm Vibe notlarına herkes şartsız ifade (❤️ 👍 👎 ☕ 🥐 🌅) ve alt yorum ekleyebilir; işletme sahipleri kendi kafelerine özel duyuru ve kupon yayınlayabilir.' },
-  { code: 'KURAL 8', title: 'Odak Odası, Dinamik Saat & Çekirdek Ekonomisi', text: 'Odak Odası 25/50/75 dk odak ve 10/20/30 dk mola blokları, 4 ortam teması (Ev, Sahil, Kütüphane, Kafe), 3 gün modu (Sabah, Öğle, Akşam) ve odak sesleri sunar. Tamamlanan bloklar aktif oturum süresiyle dinamik senkronize olur; kazanılan Çekirdek puanlarıyla Köşem mağazasından 16 dekor/eşlikçi açılır.' }
+  { code: 'KURAL 1', title: 'Tekil Kullanım (1 Kişi = 1 QR) & Teşvikli QR Akışı', text: 'Her kullanıcı yalnızca kendi adına tekil randevu veya giriş yapabilir. Giriş QR okutulduğunda masa Dolu olur (+10 Çekirdek); kalkarken Çıkış QR okutulunca masa anında serbest kalır (+15 Çekirdek). Çıkış QR ve Süreyi Uzat (QR) işlemleri Odak Odası ve Kroki üst bandından yapılır.' },
+  { code: 'KURAL 2', title: 'Sabit 4 Saat (240 dk) Otomatik Oturum Kapatma', text: 'Çıkış QR okutulması unutulan oturumlar tam 4 saat (240 dk) sonunda otomatik olarak kapatılır ve masa boşa çıkar. Oturmaya devam etmek isteyen kullanıcı süre dolmadan Süreyi Uzat (QR) butonuyla oturumunu anlık saatten itibaren 4 saat daha uzatabilir.' },
+  { code: 'KURAL 3', title: '%40 Randevu Kontenjanı & %85 Doluluk Sınırı', text: 'Her study kafedeki masaların en fazla %40\'ı randevuya açıktır (mavi); kalan %60\'ı kapıdan gelen (walk-in) müşteriler için ayrılır (yeşil). Kafe doluluğu %85\'i aştığında yeni randevu alımı otomatik durdurulur, yalnızca walk-in QR girişine izin verilir.' },
+  { code: 'KURAL 4', title: '30 Dk / 1 Saat Randevu, Sarı Koruma & 15 Dk No-Show', text: 'Randevular yalnızca kullanıcının tercihine göre 30 dk veya 1 saat sonrası için oluşturulabilir. Onaylanan masa çalışma oturumlarıyla çakışmaması için hemen Sarı korumaya geçer; diğer kullanıcılar kalan dakikayı görür. Randevu saatinden 15 dk sonra Giriş QR okutulmazsa masa otomatik serbest kalır.' },
+  { code: 'KURAL 5', title: 'Masa Krokisi Renk Kodları', text: 'Yeşil: Anlık boş, sadece walk-in girişe açık. Mavi: Boş ve randevuya açık. Sarı: Onaylı yaklaşan randevu (saat ve kalan dakika gösterilir). Kırmızı: Dolu masa (geçen süre ve tahmini kalan süre canlı gösterilir).' },
+  { code: 'KURAL 6', title: 'Antalya Study Kafe Ekosistemi (4 İlçe, 18 Kafe)', text: 'Konyaaltı, Muratpaşa, Kepez ve Döşemealtı ilçelerindeki 18 study kafe; priz sayısı (çoktan aza) ve internet hızı (en iyiden düşüğe) sıralaması, gürültü seviyesi, kapalı/açık alan ve indirimli menü kuponlarıyla listelenir.' },
+  { code: 'KURAL 7', title: 'Ziyaret Doğrulamalı Vibe Akışı & İşletme Güncellemeleri', text: 'Bir kafeye yeni Vibe Notu yalnızca mevcut oturumu bulunan veya geçmişte o kafede QR girişi yapmış kullanıcılar tarafından bırakılabilir. Paylaşılmış tüm notlara herkes şartsız ifade (❤️ 👍 👎 ☕ 🥐 🌅) ve alt yorum ekleyebilir; işletme sahipleri İşletme Güncellemeleri altından duyuru ve kupon yayınlayıp istedikleri zaman silebilir.' },
+  { code: 'KURAL 8', title: 'Odak Odası (Kafe / Ev Modu), Gerçek Sesler & Çekirdek Ekonomisi', text: 'Odak Odası Kafe Modu veya Ev Modu (Kafesiz) seçenekleri, 25/50/75 dk odak ve 10/20/30 dk mola blokları, 4 ambiyans, 3 gün modu ve 8 gerçek karıştırılabilir ortam sesi sunar. Kazanılan Çekirdek puanlarıyla Köşem mağazasından 16 etkileşimli eşya açılır.' }
 ];
-let sceneCtrlTab = 'ambiance', timerTab = 'focus';
+let sceneCtrlTab = 'ambiance', timerTab = 'focus', resLeadMin = 30;
+const noteTs = n => typeof n.ts === 'number' ? n.ts : ((parseInt(String(n.time || '00:00').slice(0, 2), 10) || 0) * 60 + (parseInt(String(n.time || '00:00').slice(3, 5), 10) || 0)) * 1000;
+const sortNotesDesc = list => [...list].sort((a, b) => noteTs(b) - noteTs(a));
 let focusPreset = FOCUS_PRESETS[0], focusSec = 25 * 60, focusRunning = false, focusInt = null, focusTask = '';
 let blockTickSec = 0, blockAdvancedMin = 0;
 let focusExpanded = false, autoExpand = true, lampWarm = true, sceneBubble = '', sceneBubbleItemId = null;
@@ -1113,8 +1115,13 @@ function dealCardHtml(c) {
 
 function tableBtn(t) {
   const k = E.color(t);
-  const sub = k === 'kirmizi' ? `~${E.remaining(A.s, t)} dk` : k === 'sari' ? E.hhmm(t.reservation.time) : k === 'mavi' ? 'Randevu' : 'Walk-in';
-  return `<button type="button" class="t ${k} ${t.seats > 2 ? 'four' : ''} ${tableFits(t) ? '' : 'dim'}" data-act="table" data-v="${t.table_id}" aria-pressed="${sel === t.table_id}" aria-label="${t.table_id}, ${CNAME[k]}${t.has_socket ? ', prizli' : ''}">
+  let sub = k === 'mavi' ? 'Randevu' : 'Walk-in';
+  if (k === 'kirmizi') sub = `~${E.remaining(A.s, t)} dk`;
+  else if (k === 'sari') {
+    const rem = Math.round((E.ms(t.reservation.time) - E.ms(A.s.demo_now)) / 60000);
+    sub = rem > 0 ? `${E.hhmm(t.reservation.time)} · ${rem} dk` : `${E.hhmm(t.reservation.time)} · +${Math.abs(rem)} dk`;
+  }
+  return `<button type="button" class="t ${k} ${tableFits(t) ? '' : 'dim'}" data-act="table" data-v="${t.table_id}" aria-pressed="${sel === t.table_id}" aria-label="${t.table_id}, ${CNAME[k]}${t.has_socket ? ', prizli' : ''}">
     ${t.has_socket ? '<span class="plug" aria-hidden="true">⚡</span>' : ''}<b>${t.table_id}</b><small>${sub}</small></button>`;
 }
 
@@ -1188,18 +1195,32 @@ function renderTable() {
   const k = E.color(t), mineRes = A.me.res && t.reservation && t.reservation.reservation_id === A.me.res.id, mineSes = A.me.ses && t.session && t.session.session_id === A.me.ses.id;
   const tagCls = k === 'yesil' ? 'ok' : k === 'mavi' ? 'info' : k === 'sari' ? 'warn' : 'err-tag';
   let body = '';
-  const st = E.stats(A.s, cur);
+  const st = E.stats(A.s, cur), cObj = E.cafe(A.s, cur);
   if (k === 'mavi') {
     if (st.stopped) body = '<p class="small">Kafe şu an %85 üzeri yoğunlukta olduğu için yeni randevu alınmıyor. Doğrudan gidip QR ile oturabilirsin.</p>';
     else if (A.me.res) body = '<p class="small">Zaten aktif bir randevun var. Odak Odası sekmesinden görebilirsin.</p>';
     else {
-      const dflt = E.iso(E.ms(A.s.demo_now) + 30 * 60000).slice(11);
-      body = `<form class="stack" id="resForm" style="gap:10px">
-        <div class="field"><label for="resName">Adın</label><input type="text" id="resName" placeholder="Örn. Ayşe" required maxlength="30"></div>
-        <div class="field"><label for="resTime">Randevu saati</label><input type="time" id="resTime" value="${dflt}" required></div>
-        <button class="pri" style="width:100%">Masayı Ayır</button>
-      </form>
-      <p class="xs muted">En fazla 2 saat sonrasına ayırabilirsin. 15 dk gecikmede masa serbest kalır.</p>`;
+      const t30 = E.hhmm(E.iso(E.ms(A.s.demo_now) + 30 * 60000));
+      const t60 = E.hhmm(E.iso(E.ms(A.s.demo_now) + 60 * 60000));
+      const ok30 = E.iso(E.ms(A.s.demo_now) + 30 * 60000).slice(0, 10) === A.s.demo_now.slice(0, 10) && t30 < cObj.close;
+      const ok60 = E.iso(E.ms(A.s.demo_now) + 60 * 60000).slice(0, 10) === A.s.demo_now.slice(0, 10) && t60 < cObj.close;
+      if (resLeadMin === 60 && !ok60 && ok30) resLeadMin = 30;
+      const pickedTime = resLeadMin === 60 && ok60 ? t60 : t30;
+      body = (!ok30 && !ok60)
+        ? '<p class="small muted">Kafe kapanış saatine yaklaştığı için yeni randevu oluşturulamıyor. Walk-in QR ile oturabilirsin.</p>'
+        : `<form class="stack" id="resForm" style="gap:10px">
+            <div class="field"><label for="resName">Adın</label><input type="text" id="resName" placeholder="Örn. Ayşe" required maxlength="30"></div>
+            <div class="field">
+              <label>Randevu zamanı seç (yalnızca 30 dk veya 1 saat sonrası)</label>
+              <div class="seg" role="tablist" aria-label="Randevu süresi seçimi">
+                <button type="button" role="tab" data-act="res-lead" data-v="30" aria-selected="${pickedTime === t30}" ${ok30 ? '' : 'disabled'}>30 dk sonra · ${t30}</button>
+                <button type="button" role="tab" data-act="res-lead" data-v="60" aria-selected="${pickedTime === t60}" ${ok60 ? '' : 'disabled'}>1 saat sonra · ${t60}</button>
+              </div>
+              <input type="hidden" id="resTime" value="${pickedTime}">
+            </div>
+            <button class="pri" style="width:100%">Masayı Ayır (${pickedTime})</button>
+          </form>
+          <p class="xs muted">Onaylandığında masa hemen Sarı korumaya geçer. Randevu saatinden 15 dk sonra Giriş QR okutulmazsa serbest kalır.</p>`;
     }
     body += `<button type="button" style="width:100%" data-act="qrin">Masadayım, Giriş QR Okut</button><div class="auto-warn">⏳ ${AUTO_WARN}</div>`;
   } else if (k === 'yesil') {
@@ -1207,11 +1228,16 @@ function renderTable() {
       <button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button>
       <div class="auto-warn">⏳ ${AUTO_WARN}</div>`;
   } else if (k === 'sari') {
+    const resHH = E.hhmm(t.reservation.time);
+    const rem = Math.round((E.ms(t.reservation.time) - E.ms(A.s.demo_now)) / 60000);
+    const relHH = E.hhmm(E.iso(E.ms(t.reservation.time) + 15 * 60000));
+    const altFree = E.tablesOf(A.s, cur).find(x => ['yesil', 'mavi'].includes(E.color(x)));
     body = mineRes
-      ? `<p class="small"><b>${E.hhmm(t.reservation.time)}</b> randevun onaylı. Masaya oturduğunda Giriş QR okutup Odak Odası'na geç!</p>
+      ? `<p class="small"><b>${resHH}</b> randevun onaylı (${rem > 0 ? `randevuya <b>${rem} dk</b> kaldı` : `giriş penceresindesin · <b>${relHH}</b> son`}). Erken geldiysen şimdi Giriş QR okutup Odak Odası'na geçebilirsin!</p>
          <div class="stack" style="gap:8px"><button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button><button type="button" style="width:100%" data-act="cancel">Randevuyu İptal Et</button></div>
          <div class="auto-warn">⏳ ${AUTO_WARN}</div>`
-      : `<p class="small muted">Bu masa <b>${E.hhmm(t.reservation.time)}</b> randevusu için tutuluyor.</p>`;
+      : `<div class="auto-warn">⏳ Bu masa <b>${resHH}</b> onaylı randevusu için ayrıldı (${rem > 0 ? `<b>randevuya ${rem} dk kaldı</b>` : `<b>15 dk bekleme süresinde</b>`}).<br><br>Çalışma oturumlarıyla çakışmayı önlemek için onaylı randevu masaları başka girişlere kapalıdır. Randevu sahibi <b>${relHH}</b> saatine kadar Giriş QR okutmazsa masa otomatik olarak serbest kalır.</div>
+         ${altFree ? `<button type="button" class="soft" style="width:100%" data-act="table" data-v="${altFree.table_id}">✨ Boş Alternatif Masa Seç (${altFree.table_id})</button>` : '<p class="xs muted">Bu kafede şu an boş alternatif masa yok; Keşfet sekmesinden yakın kafelere bakabilirsin.</p>'}`;
   } else {
     const elMin = E.elapsed(A.s, t), left4h = Math.max(0, E.limit(A.s, t) - elMin);
     body = `<p class="small"><b>${elMin} dakikadır</b> dolu. Tahminen <b>~${E.remaining(A.s, t)} dk</b> içinde boşalabilir.</p>
@@ -1855,7 +1881,7 @@ function renderFocus() {
 
 /* Vibe Akışı (Ziyaret Şartlı Kafe Notu + Herkese Açık 6 İfade & Alt Yorumlar) */
 function renderVibe() {
-  const all = A.s.vibe_notes || [];
+  const all = sortNotesDesc(A.s.vibe_notes || []);
   const notes = all.filter(n => (!vibeCafeFilter || n.cafe_id === vibeCafeFilter) && (!vibeTagFilter || n.tag === vibeTagFilter));
   const cname = id => esc(E.cafe(A.s, id)?.name || id);
   const visited = visitedCafeIds();
@@ -1998,7 +2024,7 @@ function renderCorner() {
     </div>`;
 }
 
-/* İşletme Sahibi Paneli (Seçili Kafeye Kilitli · Tüm Haftalar & Aylar Tarihli Dinamik Analitik · Müşteri Güncellemeleri & Vibe Notları · Sistem İş Kuralları) */
+/* İşletme Sahibi Paneli (Seçili Kafeye Kilitli · Tüm Haftalar & Aylar Tarihli Dinamik Analitik · İşletme Güncellemeleri & Vibe Notları · Sistem İş Kuralları) */
 function renderBiz() {
   if (ownerCafeId) cur = ownerCafeId;
   const c = E.cafe(A.s, cur), st = E.stats(A.s, cur), d = c.menu_deal;
@@ -2006,7 +2032,7 @@ function renderBiz() {
   const pct = Math.round(st.occupancy * 100);
   const logs = A.log.filter(l => l.cid === cur);
   const aiClosed = logs.filter(l => l.text.startsWith('Otomatik') || l.text.startsWith('AI')).length;
-  const cafeVibes = (A.s.vibe_notes || []).filter(n => n.cafe_id === cur);
+  const cafeVibes = sortNotesDesc((A.s.vibe_notes || []).filter(n => n.cafe_id === cur));
   const ownerPosts = cafeVibes.filter(n => n.role === 'owner');
   const studentVibes = cafeVibes.filter(n => n.role !== 'owner');
 
@@ -2148,13 +2174,14 @@ function renderBiz() {
               <p class="xs muted">${scopeSub}</p>
             </div>
             <div class="row" style="gap:6px">
+              <span class="tag ok">Canlı (${time()}): %${pct}</span>
               <span class="tag ${resetBtnHtml ? 'terra' : ''}">${esc(scopeBadge)}</span>
               ${resetBtnHtml}
             </div>
           </div>
           <div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="min-width:480px;width:100%;display:block" role="img" aria-label="Saatlik ortalama doluluk">${bars}</svg></div>
           <div class="between xs" style="background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 12px">
-            <span>📅 <b>${esc(scopeDateText)}</b> · ⏱️ <b>${activeHrObj.h}:00</b> doluluk: <b>%${activeHrObj.v}</b> · Ort. oturma: <b>${scopeAgg.avg} dk</b> (${scopeAgg.sessions.toLocaleString('tr')} oturum)</span>
+            <span>📍 Canlı (${time()}): <b>%${pct}</b> (${st.occupied}/${st.total}) · 📅 <b>${esc(scopeDateText)}</b> (${activeHrObj.h}:00 ort.): <b>%${activeHrObj.v}</b> · Ort. oturma: <b>${scopeAgg.avg} dk</b></span>
             ${bizSelHour !== null ? '<button type="button" class="ghost xs" style="padding:2px 7px" data-act="biz-hour" data-v="reset">Şimdiki saate dön</button>' : '<span class="muted">Saate tıkla</span>'}
           </div>
         </div>
@@ -2180,7 +2207,7 @@ function renderBiz() {
           <div class="stack" style="gap:10px">
             <div><div class="between xs"><span>⚡ Prizli Masa Tercihi</span><b>%${pr.socket_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i style="width:${pr.socket_pct || 0}%"></i></span></div>
             <div><div class="between xs"><span>🏠 Kapalı Sessiz Alan</span><b>%${pr.indoor_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i style="width:${pr.indoor_pct || 0}%"></i></span></div>
-            <div><div class="between xs"><span>💻 Bireysel Odak (vs Grup %${100 - (pr.solo_pct || 0)})</span><b>%${pr.solo_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i class="latte" style="width:${pr.solo_pct || 0}%"></i></span></div>
+            <div><div class="between xs"><span>⏱️ Uzun Oturum (2+ saat) Oranı</span><b>%${pr.long_session_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i class="latte" style="width:${pr.long_session_pct || 0}%"></i></span></div>
           </div>
           <p class="xs muted">Genel ortalama oturma süresi: <b>${pr.avg_min || 0} dk</b> · Sınav / yoğun haftalarda oturma süresi ortalaması <b>+%${pr.exam_boost_pct || 0}</b> artıyor.</p>
         </div>
@@ -2232,8 +2259,8 @@ function renderBiz() {
     bodyHtml = `<div class="panel stack" style="gap:14px">
         <div class="between">
           <div>
-            <h3>Müşteri Güncellemeleri</h3>
-            <p class="xs muted">${esc(c.name)} müşterilerine Vibe Akışı üzerinden duyuru veya yeni kupon paylaş</p>
+            <h3>İşletme Güncellemeleri</h3>
+            <p class="xs muted">${esc(c.name)} için Vibe Akışı'nda yayınlanacak duyuru veya yeni kupon paylaş · dilediğin zaman silebilirsin</p>
           </div>
           <div class="ui-theme-seg" role="tablist" aria-label="Güncelleme türü">
             <button type="button" role="tab" data-act="owner-update-type" data-v="announcement" aria-selected="${!isCoupon}">📢 İşletme Duyurusu</button>
@@ -2250,10 +2277,16 @@ function renderBiz() {
           <button class="pri">${isCoupon ? 'Yeni Kupon Yayınla' : 'İşletme Duyurusu Yayınla'}</button>
         </form>
         ${ownerPosts.length ? `<div class="stack" style="gap:8px">
-          <span class="xs muted">Yayınlanan İşletme Güncellemeleri (${ownerPosts.length})</span>
+          <span class="xs muted">Yayınlanan İşletme Güncellemeleri (${ownerPosts.length} · en yeniden eskiye)</span>
           <div class="vibe-grid">
             ${ownerPosts.map(n => `<div class="vibe-note owner-post">
-              <div class="between xs"><b>${esc(n.user)} <span class="tag terra">İşletme</span></b><span class="muted">${esc(n.time)}</span></div>
+              <div class="between xs">
+                <b>${esc(n.user)} <span class="tag terra">İşletme</span></b>
+                <div class="row" style="gap:6px">
+                  <span class="muted">${esc(n.time)}</span>
+                  <button type="button" class="ghost xs" style="padding:2px 8px;color:var(--kirmizi)" data-act="del-owner-post" data-v="${n.id}" title="Bu güncellemeyi sil">🗑️ Sil</button>
+                </div>
+              </div>
               <div><span class="tag">${esc(n.tag)}</span></div>
               <p class="small">${esc(n.text)}</p>
             </div>`).join('')}
@@ -2264,7 +2297,7 @@ function renderBiz() {
         <div class="between">
           <div>
             <h3>Vibe Notları</h3>
-            <p class="xs muted">Vibe Akışı\'nda ${esc(c.name)} için paylaşılan müşteri yorumları</p>
+            <p class="xs muted">Vibe Akışı\'nda ${esc(c.name)} için paylaşılan müşteri yorumları (en yeniden eskiye)</p>
           </div>
           <span class="tag">${studentVibes.length} müşteri yorumu</span>
         </div>
@@ -2450,33 +2483,105 @@ function doOut(cArg, tArg) {
     } else toast('Masa boşaldı.');
   });
 }
+function syncLiveOccupancyFromDataset(minStep, justClosedKeys) {
+  const nowH = +time().slice(0, 2);
+  if (minStep < 10 || nowH < 8 || nowH > 22 || time() >= '22:45') return;
+  const lastWeek = BIZ_CAL.weeks[BIZ_CAL.weeks.length - 1];
+  const hashScore = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  for (const c of A.s.cafes) {
+    const cid = c.cafe_id;
+    const wkAgg = lastWeek ? aggCafePeriod(cid, lastWeek.days) : null;
+    const hIdx = Math.max(0, Math.min(14, nowH - 8));
+    const targetPct = wkAgg ? wkAgg.hourly[hIdx] : ((D.hourly[cid] && D.hourly[cid][hIdx] && D.hourly[cid][hIdx].v) || 50);
+    const targetOcc = Math.max(1, Math.min(c.total_tables - 1, Math.round(c.total_tables * targetPct / 100)));
+    const ts = E.tablesOf(A.s, cid);
+    const occList = ts.filter(t => t.status === 'occupied');
+    let added = 0, left = 0;
+
+    if (occList.length < targetOcc) {
+      const need = targetOcc - occList.length;
+      const freeCand = ts
+        .filter(t => t.status === 'free' && (minStep >= 30 || !justClosedKeys.has(`${cid}|${t.table_id}`)))
+        .sort((a, b) =>
+          (justClosedKeys.has(`${cid}|${a.table_id}`) ? 1 : 0) - (justClosedKeys.has(`${cid}|${b.table_id}`) ? 1 : 0) ||
+          hashScore(`${cid}|${a.table_id}|${A.s.demo_now}`) - hashScore(`${cid}|${b.table_id}|${A.s.demo_now}`)
+        );
+      for (const t of freeCand.slice(0, need)) {
+        const ago = 12 + (hashScore(`${cid}|${t.table_id}|${nowH}`) % 95);
+        const ci = E.iso(Math.max(E.ms(A.s.demo_now.slice(0, 11) + '08:05'), E.ms(A.s.demo_now) - ago * 60000));
+        Object.assign(t, {
+          status: 'occupied', reservation: null,
+          session: { session_id: `S-${cid}-${t.table_id}-${time().replace(':', '')}`, party: 1, check_in: ci }
+        });
+        added += 1;
+      }
+    } else if (occList.length > targetOcc + 1) {
+      const drop = occList.length - targetOcc;
+      const removable = occList
+        .filter(t => !(A.me.ses && t.session && t.session.session_id === A.me.ses.id) && !(t.session && t.session.extended) && E.elapsed(A.s, t) >= 45)
+        .sort((a, b) => E.elapsed(A.s, b) - E.elapsed(A.s, a));
+      for (const t of removable.slice(0, drop)) {
+        Object.assign(t, { status: 'free', session: null });
+        left += 1;
+      }
+    }
+
+    // Kafe %85 altında ve 21:30'dan önceyse en az 1 güncel yaklaşan randevu (30 veya 60 dk sonra) tut
+    const stNow = E.stats(A.s, cid);
+    if (!stNow.stopped && stNow.upcoming === 0 && nowH <= 21) {
+      const freeMavi = ts.find(t => t.status === 'free' && t.reservable && !justClosedKeys.has(`${cid}|${t.table_id}`));
+      if (freeMavi) {
+        const lead = (hashScore(`${cid}|${A.s.demo_now}`) % 2 === 0) ? 30 : 60;
+        const atIso = E.iso(E.ms(A.s.demo_now) + lead * 60000);
+        if (atIso.slice(0, 10) === A.s.demo_now.slice(0, 10) && E.hhmm(atIso) < c.close) {
+          Object.assign(freeMavi, {
+            status: 'upcoming',
+            reservation: { reservation_id: `R-${cid}-${freeMavi.table_id}-${E.hhmm(atIso).replace(':', '')}`, time: atIso, name: 'Sentetik Öğrenci' }
+          });
+        }
+      }
+    }
+
+    if (added || left) {
+      const pAfter = Math.round(E.stats(A.s, cid).occupancy * 100);
+      const parts = [];
+      if (added) parts.push(`+${added} yeni QR girişi`);
+      if (left) parts.push(`${left} normal çıkış`);
+      log(cid, `Saatlik yoğunluk akışı: ${parts.join(', ')} → anlık %${pAfter}`);
+    }
+  }
+}
+
 function stepClock(min, opts) {
   if (!(min > 0)) return { closed: [], myClosed: false };
   const closed = E.advance(A.s, min);
+  const closedKeys = new Set();
   let myClosed = false;
   for (const c of closed) {
-    log(c.cid || c.cafe_id, c.reason === 'timeout' ? `Otomatik kapatma (4 sa): masa ${c.table_id} (${c.elapsed} dk, sınır ${c.limit} dk)` : `Randevuya gelinmedi: masa ${c.table_id} serbest`);
+    const cid = c.cid || c.cafe_id;
+    closedKeys.add(`${cid}|${c.table_id}`);
+    log(cid, c.reason === 'timeout' ? `Otomatik kapatma (4 sa): masa ${c.table_id} (${c.elapsed} dk, sınır ${c.limit} dk)` : `Randevuya gelinmedi: masa ${c.table_id} serbest`);
     if (A.me.ses && c.session_id === A.me.ses.id) { A.me.ses = null; myClosed = true; }
     if (A.me.res && c.reservation_id === A.me.res.id) A.me.res = null;
   }
+  syncLiveOccupancyFromDataset(min, closedKeys);
   if (!opts || !opts.quiet) {
     const a = closed.filter(c => c.reason === 'timeout').length, n = closed.length - a;
-    toast(closed.length ? `${a} oturum 4 saat sınırıyla kapatıldı${n ? `, ${n} gelinmeyen randevu serbest kaldı` : ''}.` : `Saat ${time()} oldu.`);
+    toast(closed.length ? `Saat ${time()} oldu · ${a} oturum 4 saat sınırıyla kapatıldı${n ? `, ${n} gelinmeyen randevu serbest kaldı` : ''} · canlı yoğunluk güncellendi.` : `Saat ${time()} oldu · canlı doluluk güncellendi.`);
   }
   return { closed, myClosed };
 }
 function advance(min) { return stepClock(min, { quiet: false }); }
 
 /* Akıllı Masa Önerici (Müşteri ekranında teknik jargon yok) */
-const crit = q => [q.district, q.neighborhood, q.noise && (NOISE[q.noise] || q.noise), q.socket && 'prizli', q.area === 'kapali' && 'kapalı alan', q.area === 'acik' && 'açık alan', q.fiber && 'fiber', q.party > 1 && q.party + ' kişi', q.mode === 'simdi' ? 'hemen oturmak için' : 'randevu için'].filter(Boolean);
+const crit = q => [q.district, q.neighborhood, q.noise && (NOISE[q.noise] || q.noise), q.socket && 'prizli', q.area === 'kapali' && 'kapalı alan', q.area === 'acik' && 'açık alan', q.fiber && 'fiber', q.mode === 'simdi' ? 'hemen oturmak için' : 'randevu için'].filter(Boolean);
 async function interpret(text) {
   if (sample) try {
-    const j = await sample.json(`Antalya study kafe masa arama isteğinden kriterleri çıkar. Yalnızca JSON döndür. Alanlar (kullanıcı belirtmediyse yazma): district: "Konyaaltı"|"Muratpaşa"|"Kepez"|"Döşemealtı"; neighborhood; noise: "Sessiz"|"Orta"; socket: true; area: "kapali"|"acik"; fiber: true; mode: "simdi"|"randevu"; party: sayı; time: "HH:MM".\n\nİstek: ${JSON.stringify(text)}`, { modelTier: 'quick' });
+    const j = await sample.json(`Antalya study kafe masa arama isteğinden kriterleri çıkar. Yalnızca JSON döndür. Alanlar (kullanıcı belirtmediyse yazma): district: "Konyaaltı"|"Muratpaşa"|"Kepez"|"Döşemealtı"; neighborhood; noise: "Sessiz"|"Orta"; socket: true; area: "kapali"|"acik"; fiber: true; mode: "simdi"|"randevu"; time: "HH:MM".\n\nİstek: ${JSON.stringify(text)}`, { modelTier: 'quick' });
     const ok = { district: ['Konyaaltı','Muratpaşa','Kepez','Döşemealtı'], neighborhood: D.state.cafes.map(c => c.neighborhood), noise: ['Sessiz','Orta'], area: ['kapali','acik'] };
     const q = { mode: j.mode === 'simdi' ? 'simdi' : 'randevu' };
     for (const k in ok) if (ok[k].includes(j[k])) q[k] = j[k];
     if (j.socket === true) q.socket = true; if (j.fiber === true) q.fiber = true;
-    if (j.party >= 1 && j.party <= 8) q.party = Math.floor(j.party);
     if (/^([01]\d|2[0-3]):[0-5]\d$/.test(j.time)) q.time = j.time;
     return q;
   } catch (e) {}
@@ -2574,6 +2679,17 @@ document.addEventListener('click', e => {
     bizSelHour = (hr === null || bizSelHour === hr) ? null : hr;
     renderBiz(); return;
   } else if (act === 'owner-update-type') { ownerUpdateType = v === 'coupon' ? 'coupon' : 'announcement'; renderBiz(); return; }
+  else if (act === 'del-owner-post') {
+    const cid = ownerCafeId || cur;
+    const before = (A.s.vibe_notes || []).length;
+    A.s.vibe_notes = (A.s.vibe_notes || []).filter(n => !(n.id === v && n.cafe_id === cid && n.role === 'owner'));
+    if (A.s.vibe_notes.length < before) {
+      log(cid, 'İşletme güncellemesi silindi');
+      save(); render();
+      toast('İşletme güncellemesi silindi.');
+    }
+    return;
+  } else if (act === 'res-lead') { resLeadMin = +v === 60 ? 60 : 30; renderTable(); return; }
   else if (act === 'cafe') { if (role === 'owner') return; cur = v; sel = null; if (role === 'customer') view = 'floor'; }
   else if (act === 'goto-vibe') { vibeCafeFilter = v; vibeTagFilter = ''; view = 'vibe'; }
   else if (act === 'vtag') { vibeTagFilter = v; renderVibe(); return; }
@@ -2600,8 +2716,12 @@ document.addEventListener('click', e => {
   } else if (act === 'sound-off') { SoundEngine.stopAll(); renderFocus(); return; }
   else if (act === 'table') { sel = v; }
   else if (act === 'goto') {
-    cur = b.dataset.c; sel = v; view = 'floor'; render();
-    if (b.dataset.time && $('resTime')) $('resTime').value = b.dataset.time;
+    cur = b.dataset.c; sel = v; view = 'floor';
+    if (b.dataset.time) {
+      const t60 = E.hhmm(E.iso(E.ms(A.s.demo_now) + 60 * 60000));
+      resLeadMin = b.dataset.time === t60 ? 60 : 30;
+    }
+    render();
     $('tablePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   } else if (act === 'adv') { advance(+v); save(); }
@@ -2704,7 +2824,7 @@ document.addEventListener('submit', e => {
     if (!text) return;
     if (!visitedCafeIds().includes(cid)) { toast('Yalnızca mevcut bulunduğun veya geçmişte QR okuttuğun kafelere not bırakabilirsin.'); return; }
     A.s.vibe_notes = A.s.vibe_notes || [];
-    A.s.vibe_notes.unshift({ id: 'V' + Date.now(), cafe_id: cid, user: '@sen.study', tag: String(fd.get('tag')), text, time: time(), role: 'student', reactions: {}, replies: [] });
+    A.s.vibe_notes.unshift({ id: 'V' + Date.now(), cafe_id: cid, user: '@sen.study', tag: String(fd.get('tag')), text, time: time(), ts: Date.now(), role: 'student', reactions: {}, replies: [] });
     A.me.notesPosted += 1; A.me.beans += 10;
     const qMsg = checkQuests();
     log(cid, `Yeni vibe notu: ${String(fd.get('tag'))}`);
@@ -2744,10 +2864,10 @@ document.addEventListener('submit', e => {
     if (!text) return;
     const cid = ownerCafeId || cur;
     A.s.vibe_notes = A.s.vibe_notes || [];
-    A.s.vibe_notes.unshift({ id: 'VO' + Date.now(), cafe_id: cid, user: E.cafe(A.s, cid).name, tag, text, time: time(), role: 'owner', reactions: {}, replies: [] });
+    A.s.vibe_notes.unshift({ id: 'VO' + Date.now(), cafe_id: cid, user: E.cafe(A.s, cid).name, tag, text, time: time(), ts: Date.now(), role: 'owner', reactions: {}, replies: [] });
     log(cid, `${tag} paylaşıldı`);
     save(); render();
-    toast(`${tag} Vibe Akışı'nda yayınlandı.`);
+    toast(`${tag} İşletme Güncellemeleri ve Vibe Akışı'nda yayınlandı.`);
   }
 });
 
@@ -2773,6 +2893,17 @@ $('examples').innerHTML = [
 ].map(x => `<button type="button" class="chip" data-act="ex" data-v="${esc(x)}">${esc(x)}</button>`).join('');
 
 applyUiTheme(uiTheme); fillSelects(); syncLoginForm(true); render();
+// Kullanıcı ve İşletme girişleri arasında (farklı sekmeler dahil) Sıfırla'ya basılana kadar eş zamanlı senkronizasyon
+window.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue) return;
+  try {
+    const v = JSON.parse(e.newValue);
+    if (v && v.s && v.s.cafes) {
+      A = { ...fresh(), ...v, s: ensureState(v.s), me: { ...fresh().me, ...(v.me || {}) } };
+      render();
+    }
+  } catch (err) {}
+});
 // Canlı ortam saati: odak sayacı çalışmıyorken de her 60 gerçek saniyede uygulama saatini +1 dk ilerletir
 setInterval(() => {
   if (!role || focusRunning) return;

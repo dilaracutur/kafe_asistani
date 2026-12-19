@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/antalya_kafeler_durum.json"
 LIVE = ROOT / "data/canli_durum.json"
-HOLD_MIN, WINDOW_MIN, AUTO_CLOSE_MIN = 15, 120, 240
+HOLD_MIN, WINDOW_MIN, AUTO_CLOSE_MIN = 15, 60, 240
+ALLOWED_LEAD_MINS = (30, 60)
 
 _MODEL_CACHE = None
 
@@ -63,8 +64,7 @@ def quantiles(s, t):
     sl = slot(start.hour)
     we = int(start.weekday() >= 5)
     ex = int(bool(s.get("is_exam_week", True)))
-    grp = int(t["session"].get("party", 1) >= 2)
-    k = f"{t['cafe_id']}|{sl}|{int(t['has_socket'])}|{we}|{ex}|{grp}"
+    k = f"{t['cafe_id']}|{sl}|{int(t['has_socket'])}|{we}|{ex}"
     if k in tbl:
         return tbl[k]
     bk = f"{t['cafe_id']}|{sl}|{int(t['has_socket'])}"
@@ -133,26 +133,37 @@ def reserve(s, cid, tid, time, name):
     if t["status"] != "free":
         raise RuleError("Masa şu anda boş değil")
     at = datetime.combine(now(s).date(), datetime.strptime(time, "%H:%M").time())
-    lead = (at - now(s)).total_seconds() / 60
-    if not 0 < lead <= WINDOW_MIN:
-        raise RuleError("Randevu saati şimdiden sonraki 2 saat içinde olmalı")
+    lead = int(round((at - now(s)).total_seconds() / 60))
+    if lead not in ALLOWED_LEAD_MINS:
+        raise RuleError("Randevu yalnızca şimdiden 30 dk veya 1 saat sonrası için oluşturulabilir")
     if time >= cafe(s, cid)["close"]:
         raise RuleError("Kafe o saatte kapalı")
     rid = f"R-{cid}-{tid}-{at:%H%M}"
     t.update(status="upcoming", reservation=dict(reservation_id=rid, time=at.isoformat(timespec="minutes"), name=name))
-    return dict(reservation_id=rid, cafe_id=cid, table_id=tid, time=time)
+    return dict(reservation_id=rid, cafe_id=cid, table_id=tid, time=time, lead_min=lead)
 
 def check_in(s, cid, tid, party=1, reservation_id=None):
     t = table(s, cid, tid)
     if t["status"] == "occupied":
         raise RuleError("Masa dolu")
     if t["status"] == "upcoming" and t["reservation"]["reservation_id"] != reservation_id:
-        raise RuleError("Masa yaklaşan bir randevu için tutuluyor")
-    if not 1 <= party <= t["seats"]:
-        raise RuleError(f"Bu masa en fazla {t['seats']} kişilik")
+        res_dt = datetime.fromisoformat(t["reservation"]["time"])
+        rel_dt = res_dt + timedelta(minutes=HOLD_MIN)
+        rem = int(round((res_dt - now(s)).total_seconds() / 60))
+        if rem > 0:
+            raise RuleError(
+                f"Bu masa {res_dt:%H:%M} randevusu için ayrıldı (randevuya {rem} dk kaldı). "
+                f"{rel_dt:%H:%M} saatine kadar gelinmezse otomatik serbest kalır."
+            )
+        raise RuleError(
+            f"Bu masa {res_dt:%H:%M} randevusu için 15 dk bekleme süresinde tutuluyor "
+            f"({rel_dt:%H:%M} saatinde serbest kalır)."
+        )
+    if party != 1:
+        raise RuleError("Her QR girişi tekil (1 kişi = 1 QR) olarak yapılır")
     t.update(
         status="occupied", reservation=None,
-        session=dict(session_id=f"S-{cid}-{tid}-{now(s):%H%M}", party=party, check_in=s["demo_now"])
+        session=dict(session_id=f"S-{cid}-{tid}-{now(s):%H%M}", party=1, check_in=s["demo_now"])
     )
     c = cafe(s, cid)
     return dict(session_id=t["session"]["session_id"], reward="Wi-Fi erişimi + Odak Puanı", campaign=c["qr_campaign"])
@@ -192,7 +203,7 @@ def match(s, district=None, neighborhood=None, noise=None, needs_socket=False, a
         ok = [
             t for t in tables_of(s, c["cafe_id"])
             if color(t) in (("mavi",) if mode == "randevu" else ("yesil", "mavi"))
-            and (not needs_socket or t["has_socket"]) and t["seats"] >= party
+            and (not needs_socket or t["has_socket"])
             and (area is None or t["is_indoor"] == (area == "kapali"))
         ]
         if not ok:

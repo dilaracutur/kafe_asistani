@@ -11,12 +11,13 @@ let r = E.match(s, q)[0]; assert.equal(r.cafe.cafe_id + r.table.table_id, 'KSLM-
 let qd = E.parse("Döşemealtı'nda fiber internetli sessiz masa");
 assert.equal(qd.district, 'Döşemealtı');
 assert.ok(E.match(s, qd).length >= 1);
+assert.throws(() => E.reserve(s, 'KSL', 'M-03', '14:45', 'x'));
 const id = E.reserve(s, 'KSL', 'M-03', '15:00', 'x');
 assert.throws(() => E.checkIn(s, 'KSL', 'M-03', 1, null));
 E.checkIn(s, 'KSL', 'M-03', 1, id); E.checkOut(s, 'KSL', 'M-03');
 assert.equal(E.color(E.table(s, 'KSL', 'M-03')), 'mavi');
 assert.ok(E.stats(s, 'KTA').stopped);
 s = load(); assert.ok(E.advance(s, 15).filter(c => c.reason === 'timeout').length >= 18);
-assert.equal(E.parse('Lara’da şimdi açık havada 2 kişi').area, 'acik');
+assert.equal(E.parse('Lara’da şimdi açık havada masa').area, 'acik');
 assert.equal(E.parse('masalara bakıyorum').neighborhood, undefined);
 console.log('portal motoru: tüm testler geçti');

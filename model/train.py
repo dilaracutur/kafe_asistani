@@ -32,7 +32,7 @@ y_te = test.actual_duration_min.to_numpy(dtype=float)
 forgot_mask = (test.checkout_scanned == 0).to_numpy()
 
 CAT_FEATS = ["cafe_id", "noise", "slot"]
-NUM_FEATS = ["hour", "weekday", "is_weekend", "is_exam_week", "has_socket", "is_indoor", "seats", "party", "is_group"]
+NUM_FEATS = ["hour", "weekday", "is_weekend", "is_exam_week", "has_socket", "is_indoor"]
 ALL_FEATS = CAT_FEATS + NUM_FEATS
 
 FEAT_LABELS = {
@@ -45,9 +45,6 @@ FEAT_LABELS = {
     "is_exam_week": "Sınav / yoğun hafta",
     "has_socket": "Prizli masa",
     "is_indoor": "Kapalı / açık alan",
-    "seats": "Masa kapasitesi",
-    "party": "Kişi sayısı",
-    "is_group": "Grup / bireysel",
 }
 
 def eval_model(name, kind, pred_med, pred_p95):
@@ -194,7 +191,7 @@ for q in Q_LIST:
             q_models[q] = m
 
 # Kazanan modelin tüm çalışma bağlamları için hızlı tahmin tablosunu üret
-# Anahtar: cafe_id|slot|has_socket|is_weekend|is_exam_week|is_group
+# Anahtar: cafe_id|slot|has_socket|is_weekend|is_exam_week (1 kişi = 1 QR tekil model)
 sp = ROOT / "data/antalya_kafeler_durum.json"
 state = json.loads(sp.read_text(encoding="utf-8"))
 cafe_noise = {c["cafe_id"]: c["noise"] for c in state["cafes"]}
@@ -207,14 +204,12 @@ for cid, noise in sorted(cafe_noise.items()):
         for sock in (0, 1):
             for we in (0, 1):
                 for ex in (0, 1):
-                    for grp in (0, 1):
-                        grid_keys.append(f"{cid}|{sl}|{sock}|{we}|{ex}|{grp}")
-                        grid_rows.append(dict(
-                            cafe_id=cid, noise=noise, slot=sl, hour=hr,
-                            weekday=5 if we else 1, is_weekend=we, is_exam_week=ex,
-                            has_socket=sock, is_indoor=1, seats=4 if grp else 2,
-                            party=2 if grp else 1, is_group=grp
-                        ))
+                    grid_keys.append(f"{cid}|{sl}|{sock}|{we}|{ex}")
+                    grid_rows.append(dict(
+                        cafe_id=cid, noise=noise, slot=sl, hour=hr,
+                        weekday=5 if we else 1, is_weekend=we, is_exam_week=ex,
+                        has_socket=sock, is_indoor=1
+                    ))
 
 grid_df = to_cat_df(pd.DataFrame(grid_rows))
 q_preds = np.column_stack([q_models[q].predict(grid_df) for q in Q_LIST])
@@ -278,7 +273,7 @@ for q in (0.85, 0.90, 0.95):
 (ROOT / "model/sure_tablosu.json").write_text(json.dumps({
     "winner_model": winner["name"],
     "quantiles": Q_LIST,
-    "keys": ["cafe_id", "slot", "has_socket", "is_weekend", "is_exam_week", "is_group"],
+    "keys": ["cafe_id", "slot", "has_socket", "is_weekend", "is_exam_week"],
     "table": ml_table,
     "baseline_table": base_table,
 }, ensure_ascii=False), encoding="utf-8")

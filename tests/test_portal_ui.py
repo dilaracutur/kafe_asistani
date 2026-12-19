@@ -11,7 +11,7 @@ with sync_playwright() as p:
     assert pg.locator("[data-act=view][data-v=biz]").count() == 0
     pg.click('[data-act=ex] >> nth=0'); pg.wait_for_selector("text=Öneri:")
     pg.click('[data-act=goto] >> nth=0'); pg.wait_for_selector("#resForm")
-    pg.fill("#resName","Ayşe"); pg.click("#resForm button"); pg.wait_for_selector("text=Yaklaşan randevu")
+    pg.fill("#resName","Ayşe"); pg.click("#resForm button.pri"); pg.wait_for_selector("text=Yaklaşan randevu")
     pg.click("[data-act=qrin]"); pg.wait_for_selector("#qr svg"); pg.click("[data-ok]"); pg.wait_for_selector("text=Dolu")
     pg.click("#nav [data-act=view][data-v=focus]"); pg.wait_for_selector("text=Odak Odan")
     pg.click('[data-act=scene-tab][data-v=daymode]'); pg.click('[data-act=day-mode][data-v=evening]'); pg.wait_for_selector("#laptop-evening-glow")
@@ -30,7 +30,7 @@ with sync_playwright() as p:
     assert pg.locator("[data-act=view][data-v=find]").count() == 0
     pg.wait_for_selector("text=Otomatik kapatma")
     pg.click('[data-act=biztab][data-v=menu]'); pg.wait_for_selector("#menuForm")
-    pg.click('[data-act=biztab][data-v=system]'); pg.wait_for_selector("text=ML Süre Tahmini")
+    pg.click('[data-act=biztab][data-v=system]'); pg.wait_for_selector("text=Sistem İş Kuralları")
     pg.click("[data-act=logout]"); pg.click('[data-act=login-tab][data-v=customer]'); pg.click('[data-act=quick-login]')
     pg.click("[data-act=reset]")
     pg.click('[data-act=ex] >> nth=2'); pg.wait_for_selector("text=tamamına uyan boş masa yok")

@@ -26,7 +26,7 @@ def masa_krokisi(kafe_id: str) -> dict:
     def f(s):
         E.cafe(s, kafe_id)
         return dict(now=s["demo_now"], stats=E.stats(s, kafe_id), tables=[dict(
-            table_id=t["table_id"], color=E.color(t), socket=t["has_socket"], area=t["area"], seats=t["seats"],
+            table_id=t["table_id"], color=E.color(t), socket=t["has_socket"], area=t["area"],
             remaining_min=E.remaining_min(s, t) if t["status"] == "occupied" else None,
             reservation_time=t["reservation"]["time"] if t["reservation"] else None) for t in E.tables_of(s, kafe_id)])
     return run(f)

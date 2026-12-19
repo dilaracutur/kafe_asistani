@@ -1,4 +1,4 @@
-"""Portalı tek dosya olarak üretir: portal/index.html (çevrimdışı uygulama) ve portal/artifact.html."""
+"""Portalı tek dosya olarak üretir: portal/index.html (çevrimdışı uygulama)."""
 import base64, io, json, hashlib
 from pathlib import Path
 import pandas as pd
@@ -59,7 +59,7 @@ for cid, g in h.groupby("cafe_id"):
     prefs[cid] = dict(
         socket_pct=int(round(g["has_socket"].mean() * 100)),
         indoor_pct=int(round(g["is_indoor"].mean() * 100)),
-        solo_pct=int(round((g["is_group"] == 0).mean() * 100)),
+        long_session_pct=int(round((g["actual_duration_min"] >= 120).mean() * 100)),
         avg_min=int(round(g["actual_duration_min"].mean())),
         exam_boost_pct=boost,
         sessions=int(len(g)),
@@ -87,7 +87,6 @@ page = (
         .replace("/*DATA*/", blob)
         .replace("/*LOGO*/", logo_uri)
 )
-(ROOT / "portal/artifact.html").write_text(page, encoding="utf-8")
 (ROOT / "portal/index.html").write_text(
     '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n'

@@ -311,15 +311,15 @@
   "id": "KURALLAR#1",
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
-  "section": "Kural 1: Teşvikli QR giriş-çıkış ve Sanal Koleksiyon",
-  "text": "Müşteri oturunca Giriş QR okutur; masa Dolu olur, Wi-Fi erişimi ve Odak Puanı tanımlanır. Kalkarken Çıkış QR okutur; masa Boş olur, Sanal Çalışma Köşesi koleksiyon ilerlemesi ve rozet kazanılır."
+  "section": "Kural 1: Tekil kullanım (1 kişi = 1 QR) ve Teşvikli QR akışı",
+  "text": "Her kullanıcı yalnızca kendi adına tekil randevu veya giriş yapabilir. Müşteri oturunca Giriş QR okutur; masa Dolu olur, Wi-Fi erişimi ve Çekirdek puanı tanımlanır. Kalkarken Çıkış QR okutur; masa Boş olur ve Çekirdek koleksiyon ilerlemesi kazanılır."
  },
  {
   "id": "KURALLAR#2",
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
-  "section": "Kural 2: Sabit 4 saat (240 dk) otomatik oturum kapatma ve ML kalan süre tahmini",
-  "text": "Çıkış QR okutulmazsa oturum tam 4 saat (240 dakika) sonunda otomatik kapatılır ve masa Boş olur; kullanıcı oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonunu kullanabilir. Makine öğrenmesi (HistGradientBoosting) modeli ise dolu (kırmızı) masalardaki tahmini kalan süreyi (~XX dk kaldı) hesaplar."
+  "section": "Kural 2: Sabit 4 saat (240 dk) otomatik oturum kapatma ve kalan süre tahmini",
+  "text": "Çıkış QR okutulmazsa oturum tam 4 saat (240 dakika) sonunda otomatik kapatılır ve masa Boş olur; kullanıcı oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonunu kullanabilir. Dolu (kırmızı) masalardaki tahmini kalan süre (~XX dk) canlı olarak hesaplanır."
  },
  {
   "id": "KURALLAR#3",
@@ -332,8 +332,8 @@
   "id": "KURALLAR#4",
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
-  "section": "Kural 4: Masa krokisi renkleri",
-  "text": "Yeşil: anlık boş, walk-in. Mavi: boş, randevuya açık. Kırmızı: dolu, ML tahmini kalan süre görünür. Sarı: yaklaşan randevu."
+  "section": "Kural 4: Masa krokisi renkleri ve Sarı masa koruması",
+  "text": "Yeşil: anlık boş, walk-in. Mavi: boş, randevuya açık. Kırmızı: dolu, tahmini kalan süre görünür. Sarı: 30 dk veya 1 saat sonrası için onaylanmış yaklaşan randevu (kalan dakika canlı gösterilir; başka kullanıcıların oturumuyla çakışmayı önlemek için ayrılır)."
  },
  {
   "id": "KURALLAR#5",
@@ -347,14 +347,14 @@
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
   "section": "Kural 6: Standart study kafe kriterleri",
-  "text": "Her study kafe şu kriterlerle tanımlanır: çalışma masası sayısı, internet durumu ve hızı, prizli masa oranı, gürültü seviyesi, kapalı/açık alan, haftanın study menüsü ve topluluk vibe etiketleri."
+  "text": "Her study kafe şu kriterlerle tanımlanır: çalışma masası sayısı, internet durumu ve hızı, prizli masa oranı, gürültü seviyesi, kapalı/açık alan, indirimli haftanın study menüsü ve topluluk vibe etiketleri."
  },
  {
   "id": "KURALLAR#7",
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
-  "section": "Uygulama kararı: randevu penceresi",
-  "text": "Randevu en fazla 2 saat sonrasına alınır. Randevu saatinden 15 dakika sonra Giriş QR okutulmazsa masa otomatik serbest kalır."
+  "section": "Uygulama kararı: randevu penceresi (30 dk ve 1 saat)",
+  "text": "Randevu yalnızca şimdiden 30 dakika veya 1 saat (60 dakika) sonrası için oluşturulabilir. Onaylandığı anda masa Sarı koruma durumuna geçer; randevu saatinden 15 dakika sonra Giriş QR okutulmazsa masa otomatik serbest kalır."
  },
  {
   "id": "LLC#1",
@@ -375,14 +375,14 @@
   "source": "rag/cards/LLC.md",
   "title": "Lara Lo-Fi Study House",
   "section": "Ortam, alan ve vibe",
-  "text": "Lara Lo-Fi Study House gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 8 teras masası. Öne çıkan etiketler: Grup Çalışması, Lo-Fi Vibe, Geniş Teras."
+  "text": "Lara Lo-Fi Study House gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 8 teras masası. Öne çıkan etiketler: Ferah Teras, Lo-Fi Vibe, Geniş Masalar."
  },
  {
   "id": "LLC#4",
   "source": "rag/cards/LLC.md",
   "title": "Lara Lo-Fi Study House",
   "section": "Haftanın menüsü ve QR odak programı",
-  "text": "Haftanın study menüsü: Iced Americano + San Sebastian · Grup Çalışma Seti. QR programı: QR Çıkışta +20 Odak Puanı · Grup Masası Rozeti."
+  "text": "Haftanın study menüsü: Iced Americano + San Sebastian · Teras Çalışma Seti. QR programı: QR Çıkışta +20 Odak Puanı · Teras Masası Rozeti."
  },
  {
   "id": "LRW#1",
@@ -515,7 +515,7 @@
   "source": "rag/cards/VSW.md",
   "title": "Varsak Study Works",
   "section": "Ortam, alan ve vibe",
-  "text": "Varsak Study Works gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 3 teras masası. Öne çıkan etiketler: Sakin Semt, Ferah Salon, Grup Masaları."
+  "text": "Varsak Study Works gürültü seviyesi: Orta (hafif lo-fi arka plan müziği). 12 kapalı, 3 teras masası. Öne çıkan etiketler: Sakin Semt, Ferah Salon, Geniş Masalar."
  },
  {
   "id": "VSW#4",
