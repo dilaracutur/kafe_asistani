@@ -1,8 +1,8 @@
 # Sistem kuralları
 ## Kural 1: Teşvikli QR giriş-çıkış ve Sanal Koleksiyon
 Müşteri oturunca Giriş QR okutur; masa Dolu olur, Wi-Fi erişimi ve Odak Puanı tanımlanır. Kalkarken Çıkış QR okutur; masa Boş olur, Sanal Çalışma Köşesi koleksiyon ilerlemesi ve rozet kazanılır.
-## Kural 2: ML tabanlı P95 otomatik oturum kapatma
-Çıkış QR okutulmazsa, zaman bazlı doğrulamayla seçilen en iyi ML modelinin (kafe, saat dilimi, priz, hafta sonu, sınav haftası ve grup/bireysel kırılımında) öngördüğü %95'lik süre sınırı aşıldığında oturum otomatik kapatılır ve masa Boş olur.
+## Kural 2: Sabit 4 saat (240 dk) otomatik oturum kapatma ve ML kalan süre tahmini
+Çıkış QR okutulmazsa oturum tam 4 saat (240 dakika) sonunda otomatik kapatılır ve masa Boş olur; kullanıcı oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonunu kullanabilir. Makine öğrenmesi (HistGradientBoosting) modeli ise dolu (kırmızı) masalardaki tahmini kalan süreyi (~XX dk kaldı) hesaplar.
 ## Kural 3: %40 randevu kontenjanı ve %85 doluluk sınırı
 Masaların en fazla %40'ı randevuyla ayrılabilir, %60'ı kapıdan gelen (walk-in) müşterilere kalır. Doluluk %85'i geçince yeni randevu alımı durur.
 ## Kural 4: Masa krokisi renkleri

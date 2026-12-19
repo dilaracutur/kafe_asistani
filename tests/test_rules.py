@@ -49,10 +49,23 @@ def test_yuzde85_durdurma(s):
         E.reserve(s, "KTA", t["table_id"], "15:00", "x")
     assert not E.match(s, neighborhood="Kaleiçi")
 
-def test_unutulan_cikis_ml_p95_kapanir(s):
-    assert not E.sweep(s)  # 14:00 başlangıcında hiçbir oturum eşiği aşmaz
+def test_unutulan_cikis_sabit_4_saat_kapanir_ve_uzatilir(s):
+    assert not E.sweep(s)  # 14:00 başlangıcında hiçbir oturum 240 dk sınırını aşmaz
+    t = next(t for t in E.tables_of(s, "KSL") if t["status"] == "occupied")
+    assert E.timeout_min(s, t) == 240
+    assert E.remaining_min(s, t) >= 5  # ML modeli tahmini kalan süreyi hesaplamaya devam eder
     closed = E.advance(s, 15)
-    assert sum(c["reason"] == "ai_zaman_asimi" for c in closed) >= 18
+    assert sum(c["reason"] == "ai_zaman_asimi" and c["limit_min"] == 240 for c in closed) >= 18
+    # Süreyi Uzat (QR) testi: yeni giriş yap, 200 dk ilerlet, uzat, 200 dk daha ilerlet -> hâlâ dolu
+    E.check_in(s, "KSL", "M-03")
+    E.advance(s, 200)
+    assert E.table(s, "KSL", "M-03")["status"] == "occupied"
+    ext = E.extend_session(s, "KSL", "M-03")
+    assert ext["new_limit_min"] == 240
+    E.advance(s, 200)
+    assert E.table(s, "KSL", "M-03")["status"] == "occupied"
+    E.advance(s, 45)
+    assert E.table(s, "KSL", "M-03")["status"] == "free"
 
 def test_gelmeyen_randevu_serbest(s):
     E.reserve(s, "KSL", "M-03", "14:30", "x")

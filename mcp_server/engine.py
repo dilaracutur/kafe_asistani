@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/antalya_kafeler_durum.json"
 LIVE = ROOT / "data/canli_durum.json"
-HOLD_MIN, WINDOW_MIN = 15, 120
+HOLD_MIN, WINDOW_MIN, AUTO_CLOSE_MIN = 15, 120, 240
 
 _MODEL_CACHE = None
 
@@ -74,8 +74,7 @@ def elapsed(s, t):
     return int((now(s) - datetime.fromisoformat(t["session"]["check_in"])).total_seconds() // 60)
 
 def timeout_min(s, t):
-    q = quantiles(s, t)
-    return q[38] if len(q) >= 39 else q[-1]  # P95
+    return AUTO_CLOSE_MIN  # Sabit 4 saat (240 dk) otomatik kapatma; ML modeli kalan süreyi tahmin eder
 
 def remaining_min(s, t):
     e, q = elapsed(s, t), quantiles(s, t)
@@ -164,6 +163,14 @@ def check_out(s, cid, tid):
         raise RuleError("Masada aktif oturum yok")
     t.update(status="free", session=None)
     return dict(ok=True, campaign=cafe(s, cid)["qr_campaign"])
+
+def extend_session(s, cid, tid):
+    t = table(s, cid, tid)
+    if t["status"] != "occupied" or not t.get("session"):
+        raise RuleError("Masada uzatılacak aktif oturum yok")
+    t["session"]["check_in"] = s["demo_now"]
+    t["session"]["extended"] = t["session"].get("extended", 0) + 1
+    return dict(ok=True, session_id=t["session"]["session_id"], new_limit_min=AUTO_CLOSE_MIN, check_in=s["demo_now"])
 
 ORDER = {"Fiber": 2, "Standart": 1, "Kısıtlı": 0}
 def match(s, district=None, neighborhood=None, noise=None, needs_socket=False, area=None, fiber=False,

@@ -453,7 +453,7 @@
    "session": {
     "session_id": "S-KSL-M-01",
     "party": 1,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -665,7 +665,7 @@
    "session": {
     "session_id": "S-KSL-M-16",
     "party": 2,
-    "check_in": "2026-12-21T09:47"
+    "check_in": "2026-12-21T10:32"
    },
    "reservation": null
   },
@@ -741,7 +741,7 @@
    "session": {
     "session_id": "S-AUM-M-01",
     "party": 2,
-    "check_in": "2026-12-21T09:26"
+    "check_in": "2026-12-21T10:41"
    },
    "reservation": null
   },
@@ -757,7 +757,7 @@
    "session": {
     "session_id": "S-AUM-M-02",
     "party": 2,
-    "check_in": "2026-12-21T09:45"
+    "check_in": "2026-12-21T10:30"
    },
    "reservation": null
   },
@@ -929,7 +929,7 @@
    "session": {
     "session_id": "S-AUM-M-13",
     "party": 1,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -1173,7 +1173,7 @@
    "session": {
     "session_id": "S-GSS-M-06",
     "party": 1,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -1265,7 +1265,7 @@
    "session": {
     "session_id": "S-GSS-M-12",
     "party": 1,
-    "check_in": "2026-12-21T10:01"
+    "check_in": "2026-12-21T10:31"
    },
    "reservation": null
   },
@@ -1413,7 +1413,7 @@
    "session": {
     "session_id": "S-LRW-M-07",
     "party": 1,
-    "check_in": "2026-12-21T09:50"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -1625,7 +1625,7 @@
    "session": {
     "session_id": "S-UCD-M-06",
     "party": 2,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -1781,7 +1781,7 @@
    "session": {
     "session_id": "S-UCD-M-17",
     "party": 1,
-    "check_in": "2026-12-21T09:59"
+    "check_in": "2026-12-21T10:44"
    },
    "reservation": null
   },
@@ -1989,7 +1989,7 @@
    "session": {
     "session_id": "S-SFH-M-11",
     "party": 1,
-    "check_in": "2026-12-21T08:13"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -2145,7 +2145,7 @@
    "session": {
     "session_id": "S-FLC-M-07",
     "party": 1,
-    "check_in": "2026-12-21T09:42"
+    "check_in": "2026-12-21T10:42"
    },
    "reservation": null
   },
@@ -2205,7 +2205,7 @@
    "session": {
     "session_id": "S-FLC-M-11",
     "party": 2,
-    "check_in": "2026-12-21T09:29"
+    "check_in": "2026-12-21T10:44"
    },
    "reservation": null
   },
@@ -2221,7 +2221,7 @@
    "session": {
     "session_id": "S-FLC-M-12",
     "party": 1,
-    "check_in": "2026-12-21T08:14"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -2445,7 +2445,7 @@
    "session": {
     "session_id": "S-LLC-M-07",
     "party": 1,
-    "check_in": "2026-12-21T11:25"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -2673,7 +2673,7 @@
    "session": {
     "session_id": "S-BKK-M-02",
     "party": 1,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -2801,7 +2801,7 @@
    "session": {
     "session_id": "S-BKK-M-11",
     "party": 2,
-    "check_in": "2026-12-21T10:07"
+    "check_in": "2026-12-21T10:37"
    },
    "reservation": null
   },
@@ -2893,7 +2893,7 @@
    "session": {
     "session_id": "S-KTA-M-05",
     "party": 1,
-    "check_in": "2026-12-21T09:45"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -3161,7 +3161,7 @@
    "session": {
     "session_id": "S-MTC-M-08",
     "party": 1,
-    "check_in": "2026-12-21T08:25"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -3253,7 +3253,7 @@
    "session": {
     "session_id": "S-MTC-M-14",
     "party": 1,
-    "check_in": "2026-12-21T09:44"
+    "check_in": "2026-12-21T10:44"
    },
    "reservation": null
   },
@@ -3353,7 +3353,7 @@
    "session": {
     "session_id": "S-KKE-M-03",
     "party": 1,
-    "check_in": "2026-12-21T10:20"
+    "check_in": "2026-12-21T10:35"
    },
    "reservation": null
   },
@@ -3369,7 +3369,7 @@
    "session": {
     "session_id": "S-KKE-M-04",
     "party": 2,
-    "check_in": "2026-12-21T09:51"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -3713,7 +3713,7 @@
    "session": {
     "session_id": "S-DKL-M-07",
     "party": 2,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -3949,7 +3949,7 @@
    "session": {
     "session_id": "S-VSW-M-01",
     "party": 1,
-    "check_in": "2026-12-21T09:51"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -4285,7 +4285,7 @@
    "session": {
     "session_id": "S-KPH-M-09",
     "party": 2,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -4313,7 +4313,7 @@
    "session": {
     "session_id": "S-KPH-M-11",
     "party": 1,
-    "check_in": "2026-12-21T09:46"
+    "check_in": "2026-12-21T10:31"
    },
    "reservation": null
   },
@@ -4569,7 +4569,7 @@
    "session": {
     "session_id": "S-ABU-M-13",
     "party": 1,
-    "check_in": "2026-12-21T08:12"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -4717,7 +4717,7 @@
    "session": {
     "session_id": "S-YKF-M-03",
     "party": 1,
-    "check_in": "2026-12-21T08:17"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },
@@ -4749,7 +4749,7 @@
    "session": {
     "session_id": "S-YKF-M-05",
     "party": 2,
-    "check_in": "2026-12-21T09:52"
+    "check_in": "2026-12-21T10:37"
    },
    "reservation": null
   },
@@ -4777,7 +4777,7 @@
    "session": {
     "session_id": "S-YKF-M-07",
     "party": 3,
-    "check_in": "2026-12-21T10:26"
+    "check_in": "2026-12-21T10:41"
    },
    "reservation": null
   },
@@ -5093,7 +5093,7 @@
    "session": {
     "session_id": "S-DMB-M-14",
     "party": 3,
-    "check_in": "2026-12-21T11:26"
+    "check_in": "2026-12-21T10:12"
    },
    "reservation": null
   },

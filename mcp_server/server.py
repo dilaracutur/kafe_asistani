@@ -58,6 +58,11 @@ def qr_cikis(kafe_id: str, masa_id: str) -> dict:
     return run(lambda s: E.check_out(s, kafe_id, masa_id), write=True)
 
 @mcp.tool()
+def sure_uzat(kafe_id: str, masa_id: str) -> dict:
+    """Süreyi Uzat (QR): aktif oturumun 4 saatlik otomatik kapanma süresini yeniler."""
+    return run(lambda s: E.extend_session(s, kafe_id, masa_id), write=True)
+
+@mcp.tool()
 def zamani_ilerlet(dakika: int) -> dict:
     """Demo saati: zamanı ilerletir ve otomatik kapatmaları uygular."""
     return run(lambda s: dict(closed=E.advance(s, dakika), now=s["demo_now"]), write=True)

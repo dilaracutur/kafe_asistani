@@ -1,5 +1,6 @@
-<title>MasaBul Antalya · Cozy Study Cafe & Odak Oyunu</title>
-<meta name="claude:search" content="Antalya study kafeleri için sıcak pastel tasarımlı canlı masa krokisi, 4 Antalya mekanlı interaktif odak odası, odak sesleri, 16 eşyalı çekirdek koleksiyonu, tepkili vibe akışı ve indirimli menü yönetim paneli.">
+<title>cozydesk · Antalya Study Cafe Ekosistemi</title>
+<link rel="icon" type="image/jpeg" href="/*LOGO*/">
+<meta name="claude:search" content="cozydesk: Antalya study kafeleri için canlı masa krokisi, 4 Antalya mekanlı interaktif odak odası, odak sesleri, 16 eşyalı çekirdek koleksiyonu, tepkili vibe akışı ve indirimli menü yönetim paneli.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -17,19 +18,43 @@
   --kirmizi:#c8594a;--kirmizi-soft:#fceae7;
   --sari:#eab444;--sari-ink:#422c00;--sari-soft:#fef4d7;
   --on:#fffdf9;--floor:#efe7da;
+  --bar-bg:rgba(255,253,248,.88);--bnav-bg:rgba(255,253,248,.96);
+  --glow-1:rgba(232,199,165,.36);--glow-2:rgba(162,208,204,.30);
   --shadow-sm:0 1px 3px rgba(84,56,34,.05);
   --shadow:0 3px 10px rgba(84,56,34,.05),0 14px 30px -16px rgba(84,56,34,.15);
   --shadow-lg:0 12px 28px rgba(84,56,34,.08),0 28px 58px -20px rgba(84,56,34,.20);
   --r:20px;--r-sm:13px;--r-xs:9px;
   --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
 }
+:root[data-ui-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12151c;--panel:#1a1f29;--surface:#222836;--surface-2:#2b3344;
+  --ink:#f3ede4;--muted:#a49d95;
+  --line:rgba(243,237,228,.09);--line-strong:rgba(243,237,228,.17);
+  --sage:#6aa887;--sage-hover:#7dbc9a;--sage-ink:#0c1d14;--sage-soft:#1b3328;--sage-deep:#a9e2c3;
+  --terra:#e28162;--terra-soft:#38221b;--terra-deep:#f8baa5;
+  --latte:#d79c68;--latte-soft:#34271b;--latte-deep:#f4cca5;
+  --sea:#5da8be;--sea-soft:#192e36;--sea-deep:#a4dce9;
+  --honey:#ecc05b;--honey-soft:#352c16;--honey-deep:#fae09a;
+  --yesil:#4da677;--yesil-soft:#173325;
+  --mavi:#6294e3;--mavi-soft:#192944;
+  --kirmizi:#df6c5d;--kirmizi-soft:#3c1d1a;
+  --sari:#f0be4d;--sari-ink:#2f1f00;--sari-soft:#372c14;
+  --on:#fffdf9;--floor:#151a22;
+  --bar-bg:rgba(20,24,33,.88);--bnav-bg:rgba(20,24,33,.96);
+  --glow-1:rgba(215,156,104,.14);--glow-2:rgba(93,168,190,.16);
+  --shadow-sm:0 2px 6px rgba(0,0,0,.28);
+  --shadow:0 6px 18px rgba(0,0,0,.36);
+  --shadow-lg:0 16px 42px rgba(0,0,0,.52);
+}
 *{box-sizing:border-box}
 body{
   background:
-    radial-gradient(circle at 8% 0%,rgba(232,199,165,.36) 0%,transparent 42%),
-    radial-gradient(circle at 92% 4%,rgba(162,208,204,.30) 0%,transparent 38%),
+    radial-gradient(circle at 8% 0%,var(--glow-1) 0%,transparent 42%),
+    radial-gradient(circle at 92% 4%,var(--glow-2) 0%,transparent 38%),
     var(--bg);
-  color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh
+  color:var(--ink);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;
+  transition:background-color .35s ease,color .3s ease
 }
 .wrap{max-width:1160px;margin:0 auto;padding-block:20px 72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 h1,h2,h3,h4{font-family:var(--disp);margin:0;text-wrap:balance;line-height:1.18;letter-spacing:-.02em;color:var(--ink)}
@@ -88,9 +113,12 @@ input[type=range]{accent-color:var(--sage);cursor:pointer}
 /* Giriş ekranı */
 .login-shell{min-height:calc(100vh - 96px);display:flex;align-items:center;justify-content:center;padding:12px 0}
 .login-card{width:100%;max-width:454px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow-lg)}
-.brand-mark{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,var(--sage),var(--latte));color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 22px var(--disp);box-shadow:0 10px 22px -8px rgba(185,127,78,.6)}
-.brand-mark.sm{width:36px;height:36px;border-radius:12px;font-size:16px}
-.login-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:22px}
+.login-logo{width:142px;height:142px;border-radius:26px;object-fit:contain;background:#fdf7ee;padding:4px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.brand-logo{width:46px;height:46px;border-radius:13px;object-fit:contain;background:#fdf7ee;padding:2px;border:1px solid var(--line);box-shadow:var(--shadow-sm);display:block}
+.ui-theme-seg{display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:99px}
+.ui-theme-seg button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:99px;font-size:12px}
+.ui-theme-seg button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
+.login-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:20px}
 .login-head h1{font-size:28px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);padding:4px;border-radius:14px}
 .seg button{border:0;background:transparent;color:var(--muted);padding:9px 10px;border-radius:10px;font-size:14px;box-shadow:none}
@@ -104,7 +132,7 @@ input[type=range]{accent-color:var(--sage);cursor:pointer}
 /* Uygulama üst şeridi */
 .app-bar{
   position:sticky;top:0;z-index:15;margin:-20px -18px 22px;padding:12px 18px;
-  background:rgba(255,253,248,.88);backdrop-filter:blur(14px);
+  background:var(--bar-bg);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)
 }
 .app-bar-inner{max-width:1124px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
@@ -115,7 +143,9 @@ nav.top-nav button{border:0;background:transparent;color:var(--muted);padding:8p
 nav.top-nav button:hover:not(:disabled){color:var(--ink);background:transparent}
 nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-deep);box-shadow:var(--shadow-sm)}
 .bar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.clock-pill{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 10px}
+.clock-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 10px}
+.chart-bar-hit{cursor:pointer;transition:opacity .18s,filter .18s}
+.chart-bar-hit:hover{filter:brightness(1.07)}
 .clock-pill b{font:800 15px var(--disp);font-variant-numeric:tabular-nums;margin-right:3px}
 .clock-pill button{padding:4px 8px;font-size:12px;border-radius:8px;border-color:transparent;background:var(--panel);box-shadow:var(--shadow-sm)}
 .bean-pill{display:inline-flex;align-items:center;gap:5px;background:var(--latte-soft);color:var(--latte-deep);padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;border:1px solid rgba(185,127,78,.22)}
@@ -128,7 +158,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
   .bottom-nav.active{
     display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     position:fixed;left:0;right:0;bottom:0;z-index:18;
-    background:rgba(255,253,248,.96);backdrop-filter:blur(14px);
+    background:var(--bnav-bg);backdrop-filter:blur(14px);
     border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
     box-shadow:0 -8px 24px rgba(84,56,34,.08)
   }
@@ -139,7 +169,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 
 /* Keşfet ekranı */
 .hero-card{
-  background:linear-gradient(135deg,#fffdf8 40%,var(--sage-soft) 100%);
+  background:linear-gradient(135deg,var(--panel) 40%,var(--sage-soft) 100%);
   border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)
 }
 .ask{display:flex;gap:10px;flex-wrap:wrap}.ask input{flex:1 1 260px;font-size:15px;padding:12px 16px;background:var(--panel)}
@@ -175,7 +205,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
   display:flex;align-items:center;justify-content:space-between;gap:8px
 }
 .deal-card{
-  background:linear-gradient(135deg,#fff8f1 0%,var(--terra-soft) 55%,var(--latte-soft) 100%);
+  background:linear-gradient(135deg,var(--panel) 0%,var(--terra-soft) 55%,var(--latte-soft) 100%);
   border:1.5px dashed rgba(209,109,79,.48);border-radius:18px;padding:16px 20px;
   display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;
   box-shadow:var(--shadow-sm)
@@ -211,22 +241,45 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 /* Odak Odası: Büyüyebilen Stüdyo Modu, 4 Antalya Mekanı & Ses Mikseri */
 .focus-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,0.9fr);gap:18px;align-items:start}
 @media (max-width:940px){.focus-layout{grid-template-columns:minmax(0,1fr)}}
-.scene-card{padding:16px;background:linear-gradient(180deg,#fffaf2 0%,var(--surface) 100%);transition:all .28s ease}
-.scene-frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:#f3e5d0}
+.scene-card{padding:16px;background:linear-gradient(180deg,#fffaf2 0%,var(--surface) 100%);transition:background .6s ease,border-color .5s ease,color .5s ease}
+.scene-card.mode-morning{background:linear-gradient(180deg,#fffdf8 0%,#eaf5fb 100%)}
+.scene-card.mode-noon{background:linear-gradient(180deg,#fff9ef 0%,#fae9d4 100%)}
+.scene-card.mode-evening{background:linear-gradient(180deg,#2c2635 0%,#1f1b28 100%);border-color:rgba(255,224,158,.22);color:#f4ece2}
+.scene-card.mode-evening h3,.scene-card.mode-evening p{color:#f4ece2}
+.scene-card.mode-evening .muted{color:#bfb4c8}
+.scene-card.mode-evening .chip:not(.active){background:rgba(255,253,248,.10);border-color:rgba(255,253,248,.20);color:#f4ece2}
+.scene-frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:#f3e5d0;transition:background .6s ease,border-color .5s ease}
 .scene-frame svg{display:block;width:100%;height:auto}
+.scene-frame svg *,.focus-expanded-stage svg *{transition:fill .6s ease,stop-color .6s ease,opacity .6s ease}
 .scene-clickable{cursor:pointer;transition:filter .15s}
 .scene-clickable:hover{filter:brightness(1.09)}
 .scene-bubble{
-  position:absolute;left:14px;bottom:14px;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);
+  position:absolute;left:14px;bottom:14px;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);color:var(--ink);
   border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:600;
   box-shadow:var(--shadow-sm);max-width:calc(100% - 28px)
 }
+.day-seg{display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:99px}
+.scene-card.mode-evening .day-seg{background:rgba(255,253,248,.10);border-color:rgba(255,253,248,.18)}
+.day-seg button{border:0;background:transparent;padding:5px 11px;border-radius:99px;font-size:12px;color:var(--muted)}
+.scene-card.mode-evening .day-seg button{color:#cfc5d8}
+.day-seg button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
+.auto-warn{background:var(--honey-soft);color:var(--honey-deep);border:1px dashed rgba(185,127,78,.42);border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.45;text-align:left}
 
 /* Tam Ekran / Büyütülmüş Odak Stüdyosu */
 .focus-expanded-overlay{
   position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 10%,#f9efe0 0%,#e9dcc9 100%);
-  padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center
+  padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;
+  transition:background .65s ease
 }
+.focus-expanded-overlay.mode-morning{background:radial-gradient(circle at 50% 8%,#f4fbff 0%,#dceef8 100%)}
+.focus-expanded-overlay.mode-noon{background:radial-gradient(circle at 50% 8%,#fff3e0 0%,#f0d5b5 100%)}
+.focus-expanded-overlay.mode-evening{background:radial-gradient(circle at 50% 8%,#232136 0%,#12131f 100%)}
+.focus-expanded-overlay.mode-evening .focus-expanded-top,.focus-expanded-overlay.mode-evening .focus-hud{
+  background:rgba(34,30,48,.88);border-color:rgba(255,224,158,.2);color:#f4ece2
+}
+.focus-expanded-overlay.mode-evening .muted{color:#bfb4c8}
+.focus-expanded-overlay.mode-evening .chip:not(.active):not(.sea-active){background:rgba(255,253,248,.10);border-color:rgba(255,253,248,.22);color:#f4ece2}
+.focus-expanded-overlay.mode-evening .focus-expanded-stage{border-color:rgba(255,224,158,.28);background:#1b1826}
 .focus-expanded-inner{width:100%;max-width:1180px;display:flex;flex-direction:column;gap:14px}
 .focus-expanded-top{
   display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
@@ -288,7 +341,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 /* Vibe Akışı + Tepkiler + Alt Yorumlar */
 .vibe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}
 .vibe-note{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)}
-.vibe-note.owner-post{background:linear-gradient(135deg,#fffaf0,var(--latte-soft));border-color:rgba(185,127,78,.32)}
+.vibe-note.owner-post{background:linear-gradient(135deg,var(--panel),var(--latte-soft));border-color:rgba(185,127,78,.32)}
 .vibe-composer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
 .vibe-composer input[type=text]{flex:1 1 240px;background:var(--panel)}
 .react-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:6px;border-top:1px solid var(--line)}
@@ -303,7 +356,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
 
 /* Köşem: 4 Kategorili Çekirdek Mağazası */
 .shop-hero{
-  background:linear-gradient(135deg,#fffaf2 0%,var(--latte-soft) 55%,var(--sea-soft) 100%);
+  background:linear-gradient(135deg,var(--panel) 0%,var(--latte-soft) 55%,var(--sea-soft) 100%);
   border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)
 }
 .cat-tabs{display:flex;flex-wrap:wrap;gap:6px}
@@ -312,7 +365,7 @@ nav.top-nav button[aria-selected=true]{background:var(--panel);color:var(--sage-
   background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;
   display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--shadow-sm)
 }
-.shop-item.owned{border-color:var(--sage);background:linear-gradient(180deg,#fffdf8,var(--sage-soft))}
+.shop-item.owned{border-color:var(--sage);background:linear-gradient(180deg,var(--panel),var(--sage-soft))}
 .shop-item.equipped{box-shadow:0 0 0 2px var(--sage),var(--shadow)}
 .shop-emo{width:46px;height:46px;border-radius:14px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-size:25px}
 
@@ -339,7 +392,7 @@ tr.win-row{background:var(--sage-soft)}
 dialog{border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);max-width:min(380px,calc(100vw - 32px));padding:24px;text-align:center;box-shadow:var(--shadow-lg)}
 dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
 .qr{background:#fff;color:#000;padding:14px;border-radius:14px;display:inline-block;margin:14px 0;box-shadow:var(--shadow-sm)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fffdf9;padding:11px 18px;border-radius:14px;max-width:calc(100vw - 32px);z-index:55;font-weight:500;box-shadow:var(--shadow-lg)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--panel);padding:11px 18px;border-radius:14px;max-width:calc(100vw - 32px);z-index:55;font-weight:600;box-shadow:var(--shadow-lg)}
 @media (max-width:920px){body.has-bottom-nav .toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:no-preference){.t{transition:background-color .3s,transform .12s,filter .15s}.t:hover{transform:translateY(-2px)}}
 </style>
@@ -348,19 +401,24 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
   <!-- GİRİŞ EKRANI -->
   <section id="v-login" class="login-shell">
     <div class="login-card">
+      <div class="between" style="justify-content:flex-end;margin-bottom:8px">
+        <div class="ui-theme-seg" role="tablist" aria-label="Arayüz modu" id="loginThemeSwitch">
+          <button type="button" role="tab" data-act="ui-theme" data-v="cozy" aria-selected="true">☀️ Antalya (Cozy)</button>
+          <button type="button" role="tab" data-act="ui-theme" data-v="dark" aria-selected="false">🌙 Antalya (Dark)</button>
+        </div>
+      </div>
       <div class="login-head">
-        <span class="brand-mark" aria-hidden="true">☕</span>
-        <h1>MasaBul Antalya</h1>
-        <p class="small muted">Cozy Study Cafe &amp; Odak Oyunu · 4 ilçe, 18 çalışma kafesi</p>
+        <img class="login-logo" src="/*LOGO*/" alt="cozydesk">
+        <p class="small muted">Antalya Study Cafe &amp; Odak Ekosistemi · 4 ilçe, 18 çalışma kafesi</p>
       </div>
       <div class="seg" role="tablist" aria-label="Hesap türü" style="margin-bottom:18px">
-        <button type="button" role="tab" id="tabCustomer" data-act="login-tab" data-v="customer" aria-selected="true">Öğrenci / Uzaktan</button>
-        <button type="button" role="tab" id="tabOwner" data-act="login-tab" data-v="owner" aria-selected="false">İşletme Sahibi</button>
+        <button type="button" role="tab" id="tabCustomer" data-act="login-tab" data-v="customer" aria-selected="true">Kullanıcı Girişi</button>
+        <button type="button" role="tab" id="tabOwner" data-act="login-tab" data-v="owner" aria-selected="false">İşletme Sahibi Girişi</button>
       </div>
       <form id="loginForm" class="stack" style="gap:14px">
         <div class="field">
           <label for="loginEmail">E-posta</label>
-          <input type="email" id="loginEmail" autocomplete="username" placeholder="ogrenci@masabul.com" required>
+          <input type="email" id="loginEmail" autocomplete="username" placeholder="ogrenci@cozydesk.com" required>
         </div>
         <div class="field">
           <label for="loginPass">Şifre</label>
@@ -375,7 +433,7 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
       </form>
       <div class="demo-note" style="margin-top:16px">
         <span><b>Demo erişimi:</b> Alanlar hazır demo bilgileriyle doldurulur (sentetik veri).</span>
-        <span>Öğrenci: <code>ogrenci@masabul.com</code> / <code>1234</code> · İşletme: <code>kafe@masabul.com</code> / <code>1234</code></span>
+        <span>Kullanıcı: <code>ogrenci@cozydesk.com</code> / <code>1234</code> · İşletme Sahibi: <code>kafe@cozydesk.com</code> / <code>1234</code></span>
       </div>
     </div>
   </section>
@@ -384,19 +442,25 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
   <header id="appHeader" class="app-bar" hidden>
     <div class="app-bar-inner">
       <div class="brand-inline">
-        <span class="brand-mark sm" aria-hidden="true">☕</span>
+        <img class="brand-logo" src="/*LOGO*/" alt="cozydesk">
         <div>
-          <h1>MasaBul</h1>
-          <p class="xs muted" id="headerSub">Antalya · Cozy Study Cafe</p>
+          <h1>cozydesk</h1>
+          <p class="xs muted" id="headerSub">Antalya · Study Cafe</p>
         </div>
       </div>
       <nav role="tablist" id="nav" class="top-nav"></nav>
       <div class="bar-right">
+        <div class="ui-theme-seg" role="tablist" aria-label="Arayüz modu" id="headerThemeSwitch">
+          <button type="button" role="tab" data-act="ui-theme" data-v="cozy" aria-selected="true">☀️ Antalya (Cozy)</button>
+          <button type="button" role="tab" data-act="ui-theme" data-v="dark" aria-selected="false">🌙 Antalya (Dark)</button>
+        </div>
         <span class="bean-pill" id="beanBadge" hidden></span>
         <div class="clock-pill" title="Demo saati">
           <b id="clock"></b>
           <button type="button" data-act="adv" data-v="15">+15 dk</button>
           <button type="button" data-act="adv" data-v="60">+1 sa</button>
+          <button type="button" data-act="adv" data-v="120">+2 sa</button>
+          <button type="button" data-act="adv" data-v="180">+3 sa</button>
           <button type="button" data-act="reset">Sıfırla</button>
         </div>
         <span class="tag latte" id="roleTag"></span>
@@ -453,6 +517,7 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
 
   <!-- MÜŞTERİ 2: KROKİ & REZERVASYON -->
   <section id="v-floor" class="stack" hidden>
+    <div id="floorActiveBar"></div>
     <div class="panel flat between" style="padding:14px 18px">
       <div class="row">
         <button type="button" class="ghost" style="padding:7px 10px" data-act="view" data-v="find">← Keşfet</button>
@@ -494,7 +559,7 @@ dialog::backdrop{background:rgba(47,36,29,.52);backdrop-filter:blur(4px)}
 <script>
 const D = /*DATA*/;
 Engine.setModel(D.model);
-const E = Engine, KEY = 'masabul-cozy2-' + D.version;
+const E = Engine, KEY = 'cozydesk-' + D.version, THEME_KEY = 'cozydesk-ui-theme';
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -538,7 +603,7 @@ function ensureState(st) {
   }
   for (let i = 0; i < (st.vibe_notes || []).length; i++) {
     const n = st.vibe_notes[i];
-    if (!n.reactions) n.reactions = { '🔥': 2 + (i % 4), '☕': 1 + (i % 3), '🎧': (i % 3) };
+    if (!n.reactions) n.reactions = { '❤️': 3 + (i % 4), '👍': 2 + (i % 3), '☕': 1 + (i % 3), '🥐': (i % 2), '🌅': (i % 3) };
     if (!n.replies) n.replies = SEED_REPLIES[n.id] ? JSON.parse(JSON.stringify(SEED_REPLIES[n.id])) : [];
   }
   return st;
@@ -548,13 +613,20 @@ const calcDiscount = d => {
   return n > 0 && s < n ? Math.round((1 - s / n) * 100) : 0;
 };
 
-/* 4 Antalya Odak Mekanı Teması */
+/* 4 Antalya Odak Mekanı Teması (Ambiyans) & 3 Zaman Modu (Gün Modu) */
 const ROOM_THEMES = [
-  { id: 'cafe',    emo: '☕', name: 'Konyaaltı Kafe', sub: 'Beydağları günbatımı & sıcak ahşap kafe köşesi' },
-  { id: 'beach',   emo: '🌊', name: 'Antalya Sahil',  sub: 'Turkuaz Akdeniz, palmiye gölgesi & esinti' },
-  { id: 'library', emo: '📚', name: 'Dokuma Kütüphane', sub: 'Kemerli kitaplıklar & dingin okuma salonu' },
-  { id: 'office',  emo: '💻', name: 'Modern Stüdyo',  sub: 'Ferah terakota manzaralı kreatif çalışma ofisi' }
+  { id: 'home',    emo: '🏠', name: 'Ev',        sub: 'Sıcak çalışma köşesi, not panosu & ferah gün ışığı' },
+  { id: 'beach',   emo: '🌊', name: 'Sahil',     sub: 'Turkuaz Akdeniz, palmiye gölgesi & esinti' },
+  { id: 'library', emo: '📚', name: 'Kütüphane', sub: 'Kemerli kitaplıklar & dingin okuma salonu' },
+  { id: 'cafe',    emo: '☕', name: 'Kafe',      sub: 'Beydağları günbatımı & sıcak ahşap kafe köşesi' }
 ];
+const DAY_MODES = [
+  { id: 'morning', emo: '🌅', label: 'Sabah' },
+  { id: 'noon',    emo: '☀️', label: 'Öğle' },
+  { id: 'evening', emo: '🌙', label: 'Akşam' }
+];
+const AUTO_WARN = 'Çıkış QR okutmayı unutursanız oturumunuz tam 4 saat sonunda otomatik kapatılır. Oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonuna basabilirsiniz.';
+const QR_LOC_TIP = 'Masadan çıkarken Çıkış QR veya süreni yenilemek için Süreyi Uzat (QR) butonuna üstteki Odak Odası sekmesinden (veya Kroki üst bandından) ulaşabilirsin.';
 
 /* 5 Karıştırılabilir Odak Sesi (Web Audio API ile %100 çevrimdışı) */
 const SOUNDS = [
@@ -632,19 +704,23 @@ const SHOP_ITEMS = [
 ];
 
 const FOCUS_PRESETS = [
-  { min: 25, kind: 'focus', label: '25 dk Pomodoro' },
-  { min: 50, kind: 'focus', label: '50 dk Derin Odak' },
-  { min: 5,  kind: 'break', label: '5 dk Kısa Mola' },
-  { min: 15, kind: 'break', label: '15 dk Orta Mola' },
-  { min: 30, kind: 'break', label: '30 dk Uzun Mola' }
+  { min: 25, kind: 'focus', label: '25 dk' },
+  { min: 50, kind: 'focus', label: '50 dk' },
+  { min: 75, kind: 'focus', label: '75 dk' },
+  { min: 10, kind: 'break', label: '10 dk' },
+  { min: 20, kind: 'break', label: '20 dk' },
+  { min: 30, kind: 'break', label: '30 dk' }
 ];
 
 const DEMO_CRED = {
-  customer: { email: 'ogrenci@masabul.com', pass: '1234' },
-  owner: { email: 'kafe@masabul.com', pass: '1234' }
+  customer: { email: 'ogrenci@cozydesk.com', pass: '1234' },
+  owner: { email: 'kafe@cozydesk.com', pass: '1234' }
 };
 const VIBE_TAGS = ['🎧 Ultra Sessiz', '⚡ Priz Bol', '📶 Hızlı Wi-Fi', '☕ Harika Kahve', '📚 Sınav Dostu', '☀️ Ferah Teras'];
-const REACTION_EMOJIS = ['🔥', '☕', '🎧', '👏'];
+const REACTION_EMOJIS = [
+  ['❤️', 'Kalp'], ['👍', 'Like'], ['👎', 'Dislike'],
+  ['☕', 'İçecek'], ['🥐', 'Yiyecek'], ['🌅', 'Manzara']
+];
 const ICONS = {
   find: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   floor: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -658,17 +734,126 @@ const fresh = () => ({
   s: ensureState(JSON.parse(JSON.stringify(D.state))),
   me: {
     res: null, ses: null, beans: 15, streak: 1, streakBumped: false,
-    focusMin: 0, focusSessions: 0, combo: 0, checkouts: 0, notesPosted: 0,
+    focusMin: 0, breakMin: 0, focusSessions: 0, combo: 0, checkouts: 0, notesPosted: 0,
     usedSound: false, visits: {}, owned: [], equipped: [],
-    roomTheme: 'cafe', myReacts: {}, claimedQuests: []
+    roomTheme: 'cafe', dayTime: 'noon', myReacts: {}, claimedQuests: []
   },
   log: []
 });
 
-let A = fresh(), role = null, loginTab = 'customer', view = 'find', bizTab = 'overview', cur = 'KSL', sel = null;
+let uiTheme = 'cozy';
+try { const st = localStorage.getItem(THEME_KEY); if (st === 'dark' || st === 'cozy') uiTheme = st; } catch (e) {}
+function applyUiTheme(t) {
+  uiTheme = t === 'dark' ? 'dark' : 'cozy';
+  document.documentElement.setAttribute('data-ui-theme', uiTheme);
+  try { localStorage.setItem(THEME_KEY, uiTheme); } catch (e) {}
+  document.querySelectorAll('[data-act="ui-theme"]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === uiTheme));
+}
+/* === TAKVİM & DİNAMİK ANALİTİK MOTORU (AĞUSTOS–ARALIK 2026 · TÜM HAFTALAR & AYLAR) === */
+const MONTHS_SHORT_TR = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const MONTHS_FULL_TR  = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DAYS_SHORT_TR   = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const DAYS_FULL_TR    = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+
+const BIZ_CAL = (() => {
+  const days = (D.days || []).map((iso, idx) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const wd = (dt.getUTCDay() + 6) % 7;
+    const monDt = new Date(dt.getTime() - wd * 86400000);
+    return {
+      idx, iso, y, m, d, wd,
+      monthKey: iso.slice(0, 7),
+      weekKey: monDt.toISOString().slice(0, 10),
+      shortDate: `${d} ${MONTHS_SHORT_TR[m - 1]}`,
+      fullDate: `${d} ${MONTHS_SHORT_TR[m - 1]} ${y}`,
+      dayShort: DAYS_SHORT_TR[wd],
+      dayFull: DAYS_FULL_TR[wd]
+    };
+  });
+  const fmtRange = (a, b, withYear) => {
+    const yr = withYear ? ` ${b.y}` : '';
+    if (a.iso === b.iso) return `${a.d} ${MONTHS_SHORT_TR[a.m - 1]}${yr}`;
+    if (a.m === b.m) return `${a.d}–${b.d} ${MONTHS_SHORT_TR[b.m - 1]}${yr}`;
+    return `${a.d} ${MONTHS_SHORT_TR[a.m - 1]}–${b.d} ${MONTHS_SHORT_TR[b.m - 1]}${yr}`;
+  };
+  const weekMap = new Map();
+  for (const x of days) { if (!weekMap.has(x.weekKey)) weekMap.set(x.weekKey, []); weekMap.get(x.weekKey).push(x); }
+  const weeks = [...weekMap.entries()].map(([key, list], i) => ({
+    idx: i, key, num: i + 1,
+    label: `${i + 1}. Hafta`,
+    shortRange: fmtRange(list[0], list[list.length - 1], false),
+    fullRange: fmtRange(list[0], list[list.length - 1], true),
+    days: list
+  }));
+  const monthMap = new Map();
+  for (const x of days) { if (!monthMap.has(x.monthKey)) monthMap.set(x.monthKey, []); monthMap.get(x.monthKey).push(x); }
+  const months = [...monthMap.entries()].map(([key, list]) => {
+    const m = list[0].m, y = list[0].y;
+    const subW = new Map();
+    for (const x of list) { if (!subW.has(x.weekKey)) subW.set(x.weekKey, []); subW.get(x.weekKey).push(x); }
+    const mWeeks = [...subW.entries()].map(([wKey, wList], wi) => ({
+      idx: wi, weekKey: wKey,
+      globalWeekIdx: weeks.findIndex(w => w.key === wKey),
+      label: `${wi + 1}. Hafta`,
+      shortRange: fmtRange(wList[0], wList[wList.length - 1], false),
+      fullRange: fmtRange(wList[0], wList[wList.length - 1], true),
+      days: wList
+    }));
+    return {
+      key, m, y,
+      name: MONTHS_FULL_TR[m - 1],
+      shortName: MONTHS_SHORT_TR[m - 1],
+      fullName: `${MONTHS_FULL_TR[m - 1]} ${y}`,
+      shortRange: fmtRange(list[0], list[list.length - 1], false),
+      fullRange: fmtRange(list[0], list[list.length - 1], true),
+      days: list,
+      weeks: mWeeks
+    };
+  });
+  return { days, weeks, months, fullRange: days.length ? fmtRange(days[0], days[days.length - 1], true) : '' };
+})();
+
+function aggCafePeriod(cid, dayList) {
+  const rows = (D.daily && D.daily[cid]) || [];
+  const c = E.cafe(A.s, cid), totTables = (c && c.total_tables) || 1;
+  const nDays = Math.max(1, dayList.length);
+  let sumMin = 0, sessions = 0;
+  const hCounts = new Array(15).fill(0);
+  for (const d of dayList) {
+    const r = rows[d.idx];
+    if (!r) continue;
+    sumMin += r[0]; sessions += r[1];
+    for (let i = 0; i < 15; i++) hCounts[i] += r[2 + i];
+  }
+  return {
+    avg: sessions > 0 ? Math.round(sumMin / sessions) : 0,
+    sessions,
+    daysCount: dayList.length,
+    hourly: hCounts.map(cnt => Math.min(100, Math.round(100 * cnt / (nDays * totTables))))
+  };
+}
+
+let A = fresh(), role = null, ownerCafeId = null, loginTab = 'customer', view = 'find', bizTab = 'overview', cur = 'KSL', sel = null;
+let bizPerfMode = 'weekly', bizWeekIdx = Math.max(0, BIZ_CAL.weeks.length - 1), bizSelDay = null;
+let bizMonthKey = null, bizSelMonthWeek = null, bizSelHour = null, ownerUpdateType = 'announcement';
 let vibeCafeFilter = '', vibeTagFilter = '', openReplies = {}, shopCat = 'all', sample = null;
+
+const SYSTEM_RULES = [
+  { code: 'KURAL 1', title: 'Tek Kişilik Masa & Teşvikli QR Akışı', text: 'Her kullanıcı yalnızca kendi adına tek kişilik randevu veya giriş yapabilir. Giriş QR okutulduğunda masa Dolu olur (+10 Çekirdek); kalkarken Çıkış QR okutulunca masa anında serbest kalır (+15 Çekirdek). Çıkış QR ve Süreyi Uzat (QR) işlemleri Odak Odası ve Kroki üst bandından yapılır.' },
+  { code: 'KURAL 2', title: 'Sabit 4 Saat (240 dk) Otomatik Oturum Kapatma', text: 'Çıkış QR okutulmayı unutulan oturumlar tam 4 saat (240 dk) sonunda otomatik olarak kapatılır ve masa boşa çıkar. Oturmaya devam etmek isteyen kullanıcı süre dolmadan Süreyi Uzat (QR) butonuyla oturumunu anlık saatten itibaren 4 saat daha uzatabilir.' },
+  { code: 'KURAL 3', title: '%40 Randevu Kontenjanı & %85 Doluluk Sınırı', text: 'Her study kafedeki masaların en fazla %40\'ı randevuyla ayrılabilir (mavi); kalan %60\'ı kapıdan gelen (walk-in) müşteriler için ayrılır (yeşil). Kafe doluluğu %85\'i aştığında yeni randevu alımı otomatik durdurulur, yalnızca walk-in QR girişine izin verilir.' },
+  { code: 'KURAL 4', title: 'Randevu Penceresi & 15 Dk No-Show Kuralı', text: 'Randevular en fazla 2 saat sonrasına kadar oluşturulabilir. Randevu saatinden 15 dakika sonra Giriş QR okutulmazsa rezervasyon iptal edilir ve masa otomatik olarak serbest bırakılır.' },
+  { code: 'KURAL 5', title: 'Masa Krokisi Renk Kodları', text: 'Yeşil: Anlık boş, sadece walk-in girişe açık. Mavi: Boş ve randevuya açık. Sarı: Yaklaşan onaylı randevu. Kırmızı: Dolu masa (geçen süre ve tahmini kalan süre canlı gösterilir).' },
+  { code: 'KURAL 6', title: 'Antalya Study Kafe Ekosistemi (4 İlçe, 18 Kafe)', text: 'Konyaaltı, Muratpaşa, Kepez ve Döşemealtı ilçelerindeki 18 study kafe; prizli masa oranı, gürültü seviyesi, kapalı/açık alan, internet hızı ve indirimli menü kuponlarıyla standart biçimde listelenir.' },
+  { code: 'KURAL 7', title: 'Ziyaret Doğrulamalı Vibe Akışı & Müşteri Güncellemeleri', text: 'Bir kafeye yeni Vibe Notu yalnızca mevcut oturumu bulunan veya geçmişte o kafede QR girişi yapmış kullanıcılar tarafından bırakılabilir. Paylaşılmış tüm Vibe notlarına herkes şartsız ifade (❤️ 👍 👎 ☕ 🥐 🌅) ve alt yorum ekleyebilir; işletme sahipleri kendi kafelerine özel duyuru ve kupon yayınlayabilir.' },
+  { code: 'KURAL 8', title: 'Odak Odası, Dinamik Saat & Çekirdek Ekonomisi', text: 'Odak Odası 25/50/75 dk odak ve 10/20/30 dk mola blokları, 4 ortam teması (Ev, Sahil, Kütüphane, Kafe), 3 gün modu (Sabah, Öğle, Akşam) ve odak sesleri sunar. Tamamlanan bloklar aktif oturum süresiyle dinamik senkronize olur; kazanılan Çekirdek puanlarıyla Köşem mağazasından 16 dekor/eşlikçi açılır.' }
+];
+let sceneCtrlTab = 'ambiance', timerTab = 'focus';
 let focusPreset = FOCUS_PRESETS[0], focusSec = 25 * 60, focusRunning = false, focusInt = null, focusTask = '';
+let blockTickSec = 0, blockAdvancedMin = 0;
 let focusExpanded = false, autoExpand = true, lampWarm = true, sceneBubble = '';
+const visitedCafeIds = () => [...new Set([...Object.keys(A.me.visits || {}).filter(k => A.me.visits[k] > 0), ...(A.me.ses ? [A.me.ses.cid] : [])])];
 
 try {
   const v = JSON.parse(localStorage.getItem(KEY));
@@ -810,7 +995,7 @@ function syncLoginForm(forceFill) {
   $('loginEmail').placeholder = c.email;
   if (forceFill || !$('loginEmail').value) $('loginEmail').value = c.email;
   if (forceFill || !$('loginPass').value) $('loginPass').value = c.pass;
-  $('quickLoginBtn').textContent = loginTab === 'owner' ? 'İşletme Sahibi Demo Girişi Yap' : 'Öğrenci / Uzaktan Demo Girişi Yap';
+  $('quickLoginBtn').textContent = loginTab === 'owner' ? 'İşletme Sahibi Girişi (Demo)' : 'Kullanıcı Girişi (Demo)';
   fillLoginCafes();
 }
 function fillLoginCafes() {
@@ -821,11 +1006,14 @@ function fillLoginCafes() {
 function doLogin(targetRole) {
   role = targetRole;
   if (role === 'owner') {
-    const chosen = $('loginCafe')?.value;
-    if (chosen) cur = chosen;
+    ownerCafeId = $('loginCafe')?.value || cur;
+    cur = ownerCafeId;
     sel = null; view = 'biz'; bizTab = 'overview';
+    bizPerfMode = 'weekly'; bizWeekIdx = Math.max(0, BIZ_CAL.weeks.length - 1); bizSelDay = null;
+    bizMonthKey = null; bizSelMonthWeek = null; bizSelHour = null; ownerUpdateType = 'announcement';
     toast(`${E.cafe(A.s, cur).name} işletme paneline hoş geldin.`);
   } else {
+    ownerCafeId = null;
     view = 'find';
     toast('Hoş geldin! Bugün Antalya\'nın neresinde odaklanalım?');
   }
@@ -908,13 +1096,46 @@ function dealCardHtml(c) {
 function tableBtn(t) {
   const k = E.color(t);
   const sub = k === 'kirmizi' ? `~${E.remaining(A.s, t)} dk` : k === 'sari' ? E.hhmm(t.reservation.time) : k === 'mavi' ? 'Randevu' : 'Walk-in';
-  return `<button type="button" class="t ${k} ${t.seats > 2 ? 'four' : ''} ${tableFits(t) ? '' : 'dim'}" data-act="table" data-v="${t.table_id}" aria-pressed="${sel === t.table_id}" aria-label="${t.table_id}, ${CNAME[k]}, ${t.seats} kişilik${t.has_socket ? ', prizli' : ''}">
+  return `<button type="button" class="t ${k} ${t.seats > 2 ? 'four' : ''} ${tableFits(t) ? '' : 'dim'}" data-act="table" data-v="${t.table_id}" aria-pressed="${sel === t.table_id}" aria-label="${t.table_id}, ${CNAME[k]}${t.has_socket ? ', prizli' : ''}">
     ${t.has_socket ? '<span class="plug" aria-hidden="true">⚡</span>' : ''}<b>${t.table_id}</b><small>${sub}</small></button>`;
+}
+
+function activeSessionBarHtml() {
+  const m = A.me, cname = id => esc(E.cafe(A.s, id).name);
+  if (m.ses) {
+    const t = E.table(A.s, m.ses.cid, m.ses.tid);
+    const elSinceLimit = t ? E.elapsed(A.s, t) : 0;
+    const fMin = m.ses.focusMin || 0, bMin = m.ses.breakMin || 0;
+    const totalSesMin = m.ses.startedAt ? Math.max(elSinceLimit, fMin + bMin, Math.floor((E.ms(A.s.demo_now) - E.ms(m.ses.startedAt)) / 60000)) : Math.max(elSinceLimit, fMin + bMin);
+    const left4h = Math.max(0, 240 - elSinceLimit);
+    const pct4h = Math.min(100, Math.round(elSinceLimit / 240 * 100));
+    return `<div class="pass-strip">
+      <div class="stack" style="gap:5px;flex:1 1 340px">
+        <div><b>📍 Aktif Masa: ${cname(m.ses.cid)} · Masa ${m.ses.tid}</b> <span class="xs" style="opacity:.92">· Saat ${time()} · Toplam <b>${totalSesMin} dk</b></span></div>
+        <div class="xs" style="opacity:.95">⏱️ Odak: <b>${fMin} dk</b> · ☕ Mola: <b>${bMin} dk</b> · ⏳ 4 saatlik sınıra <b>${left4h} dk</b> kaldı</div>
+        <span class="bar" style="background:rgba(255,255,255,.22);border-color:transparent;height:5px"><i style="width:${pct4h}%;background:${left4h <= 45 ? '#FFE08C' : '#fff'}"></i></span>
+        <div class="xs" style="opacity:.88">${AUTO_WARN}</div>
+      </div>
+      <div class="row">
+        <button type="button" class="pri" data-act="qrextend" data-c="${m.ses.cid}" data-t="${m.ses.tid}">⏳ Süreyi Uzat (QR)</button>
+        <button type="button" data-act="qrout" data-c="${m.ses.cid}" data-t="${m.ses.tid}">Çıkış QR Okut</button>
+        ${view !== 'focus' ? `<button type="button" data-act="view" data-v="focus">🕯️ Odak Odası</button>` : `<button type="button" data-act="goto" data-c="${m.ses.cid}" data-v="${m.ses.tid}">Kroki</button>`}
+      </div>
+    </div>`;
+  }
+  if (m.res) {
+    return `<div class="pass-strip">
+      <div><b>🗓️ Yaklaşan Randevu: ${cname(m.res.cid)} · Masa ${m.res.tid} (${m.res.time})</b></div>
+      <div class="row"><button type="button" class="pri" data-act="qrin" data-c="${m.res.cid}" data-t="${m.res.tid}">Giriş QR Okut</button><button type="button" data-act="cancel" data-c="${m.res.cid}" data-t="${m.res.tid}">İptal</button></div>
+    </div>`;
+  }
+  return '';
 }
 
 function renderFloor() {
   const c = E.cafe(A.s, cur), ts = E.tablesOf(A.s, cur), st = E.stats(A.s, cur);
   const inn = ts.filter(t => t.is_indoor), out = ts.filter(t => !t.is_indoor);
+  $('floorActiveBar').innerHTML = activeSessionBarHtml();
   $('floorCafe').innerHTML = A.s.cafes.map(x => `<option value="${x.cafe_id}" ${x.cafe_id === cur ? 'selected' : ''}>${esc(x.name)} (${esc(x.district)} · ${esc(x.neighborhood)})</option>`).join('');
   $('floorMeta').innerHTML = `<span class="tag">%40 kontenjan: ${st.quotaUsed}/${st.quota}</span>
     <span class="tag ${st.stopped ? 'warn' : 'ok'}">${st.stopped ? 'Yoğun (%85+) · Walk-in açık' : `Doluluk %${Math.round(st.occupancy * 100)} (${st.occupied}/${st.total})`}</span>
@@ -962,19 +1183,23 @@ function renderTable() {
       </form>
       <p class="xs muted">En fazla 2 saat sonrasına ayırabilirsin. 15 dk gecikmede masa serbest kalır.</p>`;
     }
-    body += `<button type="button" style="width:100%" data-act="qrin">Masadayım, Giriş QR Okut</button>`;
+    body += `<button type="button" style="width:100%" data-act="qrin">Masadayım, Giriş QR Okut</button><div class="auto-warn">⏳ ${AUTO_WARN}</div>`;
   } else if (k === 'yesil') {
     body = `<p class="small muted">Bu masa doğrudan kapıdan gelenler (walk-in) için ayrılmış.</p>
-      <button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button>`;
+      <button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button>
+      <div class="auto-warn">⏳ ${AUTO_WARN}</div>`;
   } else if (k === 'sari') {
     body = mineRes
       ? `<p class="small"><b>${E.hhmm(t.reservation.time)}</b> randevun onaylı. Masaya oturduğunda Giriş QR okutup Odak Odası'na geç!</p>
-         <div class="stack" style="gap:8px"><button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button><button type="button" style="width:100%" data-act="cancel">Randevuyu İptal Et</button></div>`
+         <div class="stack" style="gap:8px"><button type="button" class="pri" style="width:100%" data-act="qrin">Giriş QR Okut</button><button type="button" style="width:100%" data-act="cancel">Randevuyu İptal Et</button></div>
+         <div class="auto-warn">⏳ ${AUTO_WARN}</div>`
       : `<p class="small muted">Bu masa <b>${E.hhmm(t.reservation.time)}</b> randevusu için tutuluyor.</p>`;
   } else {
-    body = `<p class="small"><b>${E.elapsed(A.s, t)} dakikadır</b> dolu. Tahminen <b>~${E.remaining(A.s, t)} dk</b> içinde boşalabilir.</p>
-      <p class="xs muted">Çıkış QR okutulmazsa akıllı süre sınırı (${E.limit(A.s, t)} dk) sonunda masa otomatik boşalır.</p>
+    const elMin = E.elapsed(A.s, t), left4h = Math.max(0, E.limit(A.s, t) - elMin);
+    body = `<p class="small"><b>${elMin} dakikadır</b> dolu. Tahminen <b>~${E.remaining(A.s, t)} dk</b> içinde boşalabilir.</p>
+      <div class="auto-warn">⏳ ${AUTO_WARN} ${mineSes ? `<b>(4 saatlik sınıra ${left4h} dk kaldı)</b>` : ''}</div>
       <div class="stack" style="gap:8px">
+        ${mineSes ? `<button type="button" class="latte" style="width:100%" data-act="qrextend">⏳ Süreyi Uzat (QR)</button>` : ''}
         ${mineSes ? `<button type="button" class="soft" style="width:100%" data-act="view" data-v="focus">🕯️ Odak Odasına Geç</button>` : ''}
         <button type="button" class="${mineSes ? 'pri' : ''}" style="width:100%" data-act="qrout">${mineSes ? 'Kalkıyorum, Çıkış QR Okut' : 'Çıkış QR Okut (demo)'}</button>
       </div>`;
@@ -983,119 +1208,134 @@ function renderTable() {
     <div>
       <span class="tag ${tagCls}" style="margin-bottom:8px">${CNAME[k]}</span>
       <h3>Masa ${t.table_id} · ${CNAME[k]}</h3>
-      <p class="small muted" style="margin-top:4px">${t.seats} kişilik · ${t.has_socket ? '⚡ prizli' : 'prizsiz'} · ${esc(t.area)}</p>
+      <p class="small muted" style="margin-top:4px">${t.has_socket ? '⚡ prizli' : 'prizsiz'} · ${esc(t.area)}</p>
     </div>
     ${body}
     <p class="err small" id="err"></p>
   </div>`;
 }
 
-/* === 4 ANTALYA MEKANI + 16 ETKİLEŞİMLİ EŞYALI CANLI SVG ODAK SAHNESİ === */
-function cozySceneSvg(eq, themeId) {
+/* === 4 ANTALYA MEKANI + SABAH/ÖĞLE/AKŞAM ATMOSFERİ + 16 ETKİLEŞİMLİ EŞYALI CANLI SVG ODAK SAHNESİ === */
+function cozySceneSvg(eq, themeId, dayMode) {
   const has = id => eq.includes(id);
-  const rain = has('rain'), lamp = has('lamp');
-  const palettes = {
-    cafe:    { w1: rain ? '#E8DDD0' : '#FAF0E1', w2: rain ? '#DBC9B4' : '#EEDEC7', wain: '#E1CEB7', d1: '#D9B38C', d2: '#BD8E62', mat: '#DCE7DF' },
-    beach:   { w1: rain ? '#DCE4E8' : '#FBF4E7', w2: rain ? '#CCD7DD' : '#F3E7D4', wain: '#E6D6C0', d1: '#E2C39D', d2: '#C7A074', mat: '#D9ECEF' },
-    library: { w1: rain ? '#DFD3C3' : '#F2E5D3', w2: rain ? '#CFC0AC' : '#E3D0B8', wain: '#B89572', d1: '#B58459', d2: '#946640', mat: '#D8E3D5' },
-    office:  { w1: rain ? '#E2E4E3' : '#F7F3EC', w2: rain ? '#D3D7D5' : '#ECE4D8', wain: '#DDD3C5', d1: '#E0C6A8', d2: '#C5A480', mat: '#E7DED2' }
+  const rain = has('rain'), lamp = has('lamp'), eve = dayMode === 'evening', morn = dayMode === 'morning';
+  const basePalettes = {
+    cafe:    { w1: '#FAF0E1', w2: '#EEDEC7', wain: '#E1CEB7', d1: '#D9B38C', d2: '#BD8E62', mat: '#DCE7DF' },
+    beach:   { w1: '#FBF4E7', w2: '#F3E7D4', wain: '#E6D6C0', d1: '#E2C39D', d2: '#C7A074', mat: '#D9ECEF' },
+    library: { w1: '#F2E5D3', w2: '#E3D0B8', wain: '#B89572', d1: '#B58459', d2: '#946640', mat: '#D8E3D5' },
+    home:    { w1: '#F7F3EC', w2: '#ECE4D8', wain: '#DDD3C5', d1: '#E0C6A8', d2: '#C5A480', mat: '#E7DED2' }
   };
-  const P = palettes[themeId] || palettes.cafe;
+  const tid = themeId === 'office' ? 'home' : themeId;
+  let P = { ...(basePalettes[tid] || basePalettes.cafe) };
+  if (morn) {
+    P = { ...P, w1: rain ? '#E9EFF2' : '#FFFDF7', w2: rain ? '#D9E3E8' : '#EEF6F8', wain: '#E4DFD4', mat: '#DCEEE6' };
+  } else if (eve) {
+    P = { w1: '#352D3D', w2: '#25202E', wain: '#2C2330', d1: '#7B573E', d2: '#5B3D29', mat: '#4B5E5B' };
+  } else if (rain) {
+    P = { ...P, w1: '#E6DDD1', w2: '#D8C7B4' };
+  }
+  const sky = eve
+    ? ['#141C34', '#223154', '#33446B']
+    : rain ? ['#677B8B', '#899EAB', '#A5B7C1']
+    : morn ? ['#8AD0F4', '#CFEFFD', '#FAF8EE']
+    : ['#F2AE72', '#FCDDAB', '#F9EDD4'];
+  const seaSky = eve
+    ? ['#131C33', '#203152', '#2E4368']
+    : rain ? ['#677C8A', '#8CA2AF', '#B0C0C9']
+    : morn ? ['#78CBEF', '#C9EEFA', '#F4FBFE']
+    : ['#F3B479', '#FDE0B3', '#FCEFD7'];
+  const seaWater = eve ? '#1D3B54' : rain ? '#4E7382' : morn ? '#47A7BE' : '#4E9EB2';
+  const celestial = eve
+    ? `<g opacity="0.95"><circle cx="210" cy="84" r="14" fill="#FFF2B8"/><circle cx="216" cy="80" r="12" fill="${sky[0]}"/><circle cx="88" cy="70" r="1.8" fill="#FFF8D6" class="anim-twinkle"/><circle cx="132" cy="64" r="1.5" fill="#FFF8D6" class="anim-twinkle"/><circle cx="174" cy="74" r="1.7" fill="#FFF8D6" class="anim-twinkle"/><circle cx="108" cy="96" r="1.3" fill="#FFF8D6"/></g>`
+    : morn
+    ? `<g><circle cx="206" cy="82" r="16" fill="#FFF7C8" opacity="0.95"/><ellipse cx="106" cy="82" rx="22" ry="9" fill="#FFFFFF" opacity="0.82"/><ellipse cx="122" cy="78" rx="15" ry="8" fill="#FFFFFF" opacity="0.85"/></g>`
+    : (!rain ? '<circle cx="206" cy="92" r="20" fill="#FFE6A8" opacity="0.94"/>' : '');
 
   // Arka plan mekan manzarası (Pencere içi / Sahil / Kütüphane / Ofis)
   let backdrop = '';
   if (themeId === 'beach') {
     backdrop = `<g id="layer-window">
-      <!-- Geniş Antalya Sahil Terası Açıklığı -->
-      <rect x="34" y="34" width="320" height="176" rx="18" fill="#B78D64"/>
+      <rect x="34" y="34" width="320" height="176" rx="18" fill="${eve ? '#5C4434' : '#B78D64'}"/>
       <rect x="44" y="44" width="300" height="156" rx="12" fill="url(#skySea)"/>
-      ${!rain ? '<circle cx="288" cy="84" r="22" fill="#FFF3C8" opacity="0.92"/>' : ''}
-      <!-- Beydağları silüeti -->
-      <path d="M44 134 Q96 96 150 124 Q202 104 252 132 L344 132 L344 148 L44 148 Z" fill="${rain ? '#677C87' : '#8BAAB0'}" opacity="0.78"/>
-      <!-- Turkuaz Akdeniz & hareketli dalgalar -->
-      <rect x="44" y="138" width="300" height="62" fill="${rain ? '#4E7382' : '#4E9EB2'}"/>
-      <g class="anim-wave" stroke="#E9F8FB" stroke-width="2.2" stroke-linecap="round" opacity="0.72">
+      ${eve
+        ? `<g opacity="0.95"><circle cx="288" cy="82" r="16" fill="#FFF2B8"/><circle cx="295" cy="77" r="14" fill="${seaSky[0]}"/><circle cx="96" cy="68" r="1.8" fill="#FFF8D6" class="anim-twinkle"/><circle cx="154" cy="62" r="1.5" fill="#FFF8D6" class="anim-twinkle"/><circle cx="222" cy="72" r="1.7" fill="#FFF8D6" class="anim-twinkle"/></g>`
+        : morn
+        ? `<g><circle cx="288" cy="80" r="18" fill="#FFF7C8" opacity="0.95"/><ellipse cx="118" cy="76" rx="26" ry="10" fill="#FFFFFF" opacity="0.82"/><ellipse cx="138" cy="72" rx="16" ry="8" fill="#FFFFFF" opacity="0.86"/></g>`
+        : (!rain ? '<circle cx="288" cy="84" r="22" fill="#FFE6A8" opacity="0.94"/>' : '')}
+      <path d="M44 134 Q96 96 150 124 Q202 104 252 132 L344 132 L344 148 L44 148 Z" fill="${eve ? '#2B3A4D' : rain ? '#677C87' : '#8BAAB0'}" opacity="0.82"/>
+      <rect x="44" y="138" width="300" height="62" fill="${seaWater}"/>
+      <g class="anim-wave" stroke="${eve ? '#B7D4E8' : '#E9F8FB'}" stroke-width="2.2" stroke-linecap="round" opacity="${eve ? '0.45' : '0.74'}">
         <path d="M62 154 Q84 149 106 154"/><path d="M148 164 Q174 159 200 164"/>
         <path d="M244 152 Q270 147 296 152"/><path d="M96 180 Q124 175 152 180"/><path d="M214 182 Q242 177 270 182"/>
       </g>
-      <!-- Palmiye yaprakları -->
-      <g fill="#4F8263" opacity="0.9">
-        <path d="M44 64 Q82 48 112 70 Q80 68 44 76 Z"/>
-        <path d="M44 76 Q76 74 102 98 Q72 88 44 88 Z"/>
-        <path d="M344 58 Q304 46 278 68 Q308 66 344 72 Z"/>
+      <g fill="${eve ? '#284537' : '#4F8263'}" opacity="0.92">
+        <path d="M44 64 Q82 48 112 70 Q80 68 44 76 Z"/><path d="M44 76 Q76 74 102 98 Q72 88 44 88 Z"/><path d="M344 58 Q304 46 278 68 Q308 66 344 72 Z"/>
       </g>
-      <rect x="28" y="204" width="332" height="14" rx="7" fill="#C9A279"/>
+      <rect x="28" y="204" width="332" height="14" rx="7" fill="${eve ? '#6F523B' : '#C9A279'}"/>
     </g>`;
   } else if (themeId === 'library') {
     backdrop = `<g id="layer-window">
-      <!-- Kemerli Kütüphane Penceresi + Büyük Kitaplık -->
-      <rect x="44" y="38" width="166" height="168" rx="80" ry="42" fill="#8C6442"/>
+      <rect x="44" y="38" width="166" height="168" rx="80" ry="42" fill="${eve ? '#4E3829' : '#8C6442'}"/>
       <rect x="54" y="48" width="146" height="148" rx="70" ry="34" fill="url(#skyG)"/>
-      <path d="M54 174 Q100 148 148 168 L200 164 L200 196 L54 196 Z" fill="#6F8E78" opacity="0.82"/>
-      <line x1="127" y1="48" x2="127" y2="196" stroke="#8C6442" stroke-width="5"/>
-      <line x1="54" y1="126" x2="200" y2="126" stroke="#8C6442" stroke-width="5"/>
-      <rect x="36" y="198" width="182" height="14" rx="6" fill="#9E734E"/>
-      <!-- Orta Kemerli Kütüphane Bölmesi -->
-      <rect x="228" y="42" width="112" height="168" rx="10" fill="#9B724E"/>
-      <rect x="236" y="52" width="96" height="44" fill="#7D5A3C"/>
-      <rect x="236" y="104" width="96" height="44" fill="#7D5A3C"/>
-      <rect x="236" y="156" width="96" height="44" fill="#7D5A3C"/>
-      <rect x="242" y="60" width="12" height="36" rx="2" fill="#D16D4F"/>
-      <rect x="256" y="64" width="11" height="32" rx="2" fill="#548068"/>
-      <rect x="269" y="58" width="14" height="38" rx="2" fill="#E5AE3E"/>
-      <rect x="286" y="66" width="12" height="30" rx="2" fill="#7494BA"/>
-      <rect x="302" y="60" width="15" height="36" rx="2" fill="#C69164"/>
-      <rect x="244" y="112" width="14" height="36" rx="2" fill="#5E8C72"/>
-      <rect x="260" y="116" width="12" height="32" rx="2" fill="#CE7D5E"/>
-      <rect x="275" y="110" width="15" height="38" rx="2" fill="#DFB664"/>
-      <rect x="294" y="118" width="13" height="30" rx="2" fill="#8C735B"/>
+      ${eve ? '<circle cx="158" cy="84" r="12" fill="#FFF2B8"/><circle cx="163" cy="80" r="10" fill="#141C34"/>' : ''}
+      <path d="M54 174 Q100 148 148 168 L200 164 L200 196 L54 196 Z" fill="${eve ? '#2B3F3B' : '#6F8E78'}" opacity="0.84"/>
+      <line x1="127" y1="48" x2="127" y2="196" stroke="${eve ? '#4E3829' : '#8C6442'}" stroke-width="5"/>
+      <line x1="54" y1="126" x2="200" y2="126" stroke="${eve ? '#4E3829' : '#8C6442'}" stroke-width="5"/>
+      <rect x="36" y="198" width="182" height="14" rx="6" fill="${eve ? '#634733' : '#9E734E'}"/>
+      <rect x="228" y="42" width="112" height="168" rx="10" fill="${eve ? '#5C4330' : '#9B724E'}"/>
+      <rect x="236" y="52" width="96" height="44" fill="${eve ? '#3D2B1F' : '#7D5A3C'}"/>
+      <rect x="236" y="104" width="96" height="44" fill="${eve ? '#3D2B1F' : '#7D5A3C'}"/>
+      <rect x="236" y="156" width="96" height="44" fill="${eve ? '#3D2B1F' : '#7D5A3C'}"/>
+      <rect x="242" y="60" width="12" height="36" rx="2" fill="#D16D4F"/><rect x="256" y="64" width="11" height="32" rx="2" fill="#548068"/>
+      <rect x="269" y="58" width="14" height="38" rx="2" fill="#E5AE3E"/><rect x="286" y="66" width="12" height="30" rx="2" fill="#7494BA"/><rect x="302" y="60" width="15" height="36" rx="2" fill="#C69164"/>
+      <rect x="244" y="112" width="14" height="36" rx="2" fill="#5E8C72"/><rect x="260" y="116" width="12" height="32" rx="2" fill="#CE7D5E"/>
+      <rect x="275" y="110" width="15" height="38" rx="2" fill="#DFB664"/><rect x="294" y="118" width="13" height="30" rx="2" fill="#8C735B"/>
     </g>`;
-  } else if (themeId === 'office') {
+  } else if (tid === 'home') {
     backdrop = `<g id="layer-window">
-      <!-- Modern Antalya Stüdyo Penceresi + Pegboard -->
-      <rect x="44" y="40" width="224" height="162" rx="12" fill="#5B524B"/>
+      <rect x="44" y="40" width="224" height="162" rx="12" fill="${eve ? '#332E36' : '#5B524B'}"/>
       <rect x="52" y="48" width="208" height="146" rx="7" fill="url(#skyG)"/>
-      <!-- Modern terakota Antalya ev silüeti -->
-      <rect x="64" y="144" width="38" height="50" fill="#D49576"/><polygon points="62,144 83,128 104,144" fill="#B86648"/>
-      <rect x="114" y="132" width="46" height="62" fill="#E2B998"/>
-      <rect x="174" y="148" width="44" height="46" fill="#C9886B"/>
-      <circle cx="222" cy="86" r="16" fill="#FFF1C9" opacity="0.9"/>
-      <line x1="156" y1="48" x2="156" y2="194" stroke="#5B524B" stroke-width="5"/>
-      <rect x="36" y="198" width="240" height="12" rx="5" fill="#A68D76"/>
-      <!-- Minimalist Pegboard not panosu -->
-      <rect x="282" y="52" width="60" height="82" rx="10" fill="#E9DEC9" stroke="#CBB9A0" stroke-width="2"/>
-      <rect x="292" y="64" width="20" height="20" rx="3" fill="#FCE6B4"/>
-      <rect x="316" y="72" width="18" height="18" rx="3" fill="#DCECE2"/>
-      <rect x="296" y="94" width="34" height="24" rx="3" fill="#FADCD1"/>
+      ${celestial}
+      <rect x="64" y="144" width="38" height="50" fill="${eve ? '#4E3F4A' : '#D49576'}"/><polygon points="62,144 83,128 104,144" fill="${eve ? '#3B2F39' : '#B86648'}"/>
+      <rect x="114" y="132" width="46" height="62" fill="${eve ? '#5C4D58' : '#E2B998'}"/>
+      ${eve ? '<rect x="124" y="144" width="8" height="10" fill="#FFE08C"/><rect x="142" y="144" width="8" height="10" fill="#FFE08C"/><rect x="74" y="156" width="7" height="9" fill="#FFE08C"/>' : ''}
+      <rect x="174" y="148" width="44" height="46" fill="${eve ? '#4A3D47' : '#C9886B'}"/>
+      <line x1="156" y1="48" x2="156" y2="194" stroke="${eve ? '#332E36' : '#5B524B'}" stroke-width="5"/>
+      <rect x="36" y="198" width="240" height="12" rx="5" fill="${eve ? '#5A4A3E' : '#A68D76'}"/>
+      <rect x="282" y="52" width="60" height="82" rx="10" fill="${eve ? '#453C4B' : '#E9DEC9'}" stroke="${eve ? '#665A6E' : '#CBB9A0'}" stroke-width="2"/>
+      <rect x="292" y="64" width="20" height="20" rx="3" fill="#FCE6B4" opacity="${eve ? '0.78' : '1'}"/>
+      <rect x="316" y="72" width="18" height="18" rx="3" fill="#DCECE2" opacity="${eve ? '0.78' : '1'}"/>
+      <rect x="296" y="94" width="34" height="24" rx="3" fill="#FADCD1" opacity="${eve ? '0.78' : '1'}"/>
     </g>`;
   } else {
     backdrop = `<g id="layer-window">
-      <!-- Klasik Konyaaltı Cozy Study Kafe Penceresi -->
-      <rect x="46" y="42" width="212" height="162" rx="14" fill="#9E7654"/>
+      <rect x="46" y="42" width="212" height="162" rx="14" fill="${eve ? '#523B2B' : '#9E7654'}"/>
       <rect x="56" y="52" width="192" height="142" rx="8" fill="url(#skyG)"/>
-      <path d="M56 176 Q105 138 156 164 T248 158 L248 194 L56 194 Z" fill="${rain ? '#5A6F69' : '#7CA088'}" opacity="0.88"/>
-      ${!rain ? '<circle cx="206" cy="92" r="18" fill="#FFF3CF" opacity="0.92"/>' : ''}
-      <line x1="152" y1="52" x2="152" y2="194" stroke="#9E7654" stroke-width="6"/>
-      <line x1="56" y1="124" x2="248" y2="124" stroke="#9E7654" stroke-width="5"/>
-      <rect x="36" y="198" width="232" height="14" rx="6" fill="#B58963"/>
+      ${celestial}
+      <path d="M56 176 Q105 138 156 164 T248 158 L248 194 L56 194 Z" fill="${eve ? '#24353A' : rain ? '#5A6F69' : '#7CA088'}" opacity="0.9"/>
+      <line x1="152" y1="52" x2="152" y2="194" stroke="${eve ? '#523B2B' : '#9E7654'}" stroke-width="6"/>
+      <line x1="56" y1="124" x2="248" y2="124" stroke="${eve ? '#523B2B' : '#9E7654'}" stroke-width="5"/>
+      <rect x="36" y="198" width="232" height="14" rx="6" fill="${eve ? '#664A36' : '#B58963'}"/>
     </g>`;
   }
 
   return `<svg viewBox="0 0 640 360" role="img" aria-label="İnteraktif Antalya Cozy Çalışma Köşesi">
     <defs>
       <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${P.w1}"/><stop offset="100%" stop-color="${P.w2}"/></linearGradient>
-      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${rain ? '#677B8B' : '#F5C99E'}"/><stop offset="65%" stop-color="${rain ? '#899EAB' : '#FAE2BF'}"/><stop offset="100%" stop-color="${rain ? '#A5B7C1' : '#DCEAE0'}"/></linearGradient>
-      <linearGradient id="skySea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${rain ? '#677C8A' : '#8FD1DF'}"/><stop offset="55%" stop-color="${rain ? '#8CA2AF' : '#FBE4C1'}"/><stop offset="100%" stop-color="#FCEFD7"/></linearGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${sky[0]}"/><stop offset="65%" stop-color="${sky[1]}"/><stop offset="100%" stop-color="${sky[2]}"/></linearGradient>
+      <linearGradient id="skySea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${seaSky[0]}"/><stop offset="55%" stop-color="${seaSky[1]}"/><stop offset="100%" stop-color="${seaSky[2]}"/></linearGradient>
       <linearGradient id="deskG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${P.d1}"/><stop offset="100%" stop-color="${P.d2}"/></linearGradient>
-      <radialGradient id="lampGlow" cx="50%" cy="18%" r="80%"><stop offset="0%" stop-color="${lampWarm ? '#FFD982' : '#FFF4D2'}" stop-opacity="${lampWarm ? '0.62' : '0.45'}"/><stop offset="100%" stop-color="#FFD982" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lampGlow" cx="50%" cy="18%" r="80%"><stop offset="0%" stop-color="${lampWarm ? '#FFD46E' : '#FFF3C4'}" stop-opacity="${eve ? '0.88' : (lampWarm ? '0.62' : '0.45')}"/><stop offset="100%" stop-color="#FFD46E" stop-opacity="0"/></radialGradient>
+      <radialGradient id="screenGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#C9F2EA" stop-opacity="${eve ? '0.58' : '0'}"/><stop offset="100%" stop-color="#C9F2EA" stop-opacity="0"/></radialGradient>
     </defs>
 
     <!-- Oda Duvarı & Lambri -->
     <rect width="640" height="360" fill="url(#wallG)"/>
     <rect y="236" width="640" height="124" fill="${P.wain}"/>
-    <line x1="0" y1="236" x2="640" y2="236" stroke="#CBB398" stroke-width="3"/>
+    <line x1="0" y1="236" x2="640" y2="236" stroke="${eve ? '#4A3F52' : '#CBB398'}" stroke-width="3"/>
 
     ${backdrop}
+    ${dayMode === 'noon' && !rain ? '<polygon points="150,52 380,350 220,350 56,194" fill="#FFE0A6" opacity="0.16" pointer-events="none"/>' : ''}
 
     <!-- YAĞMUR ATMOSFERİ (Pencere camı üzerine) -->
     ${rain ? `<g id="layer-rain" class="scene-clickable" data-scene-item="rain" stroke="#E9F5FC" stroke-width="2.1" stroke-linecap="round" opacity="0.8">
@@ -1117,9 +1357,9 @@ function cozySceneSvg(eq, themeId) {
 
     <!-- Sağ Üst Ahşap Kitaplık Rafı -->
     <g id="layer-shelf">
-      <rect x="366" y="108" width="224" height="12" rx="5" fill="#A87D57"/>
-      <rect x="386" y="120" width="10" height="15" rx="3" fill="#8B6342"/>
-      <rect x="562" y="120" width="10" height="15" rx="3" fill="#8B6342"/>
+      <rect x="366" y="108" width="224" height="12" rx="5" fill="${eve ? '#664B38' : '#A87D57'}"/>
+      <rect x="386" y="120" width="10" height="15" rx="3" fill="${eve ? '#4E3828' : '#8B6342'}"/>
+      <rect x="562" y="120" width="10" height="15" rx="3" fill="${eve ? '#4E3828' : '#8B6342'}"/>
       <rect x="384" y="66" width="16" height="42" rx="3" fill="#6F9A82"/>
       <rect x="402" y="72" width="14" height="36" rx="3" fill="#D47E60"/>
       <rect x="418" y="62" width="17" height="46" rx="3" fill="#E4B558"/>
@@ -1127,16 +1367,16 @@ function cozySceneSvg(eq, themeId) {
       <rect x="452" y="70" width="15" height="38" rx="3" fill="#C48F65"/>
     </g>
 
-    <!-- PERİ IŞIKLARI -->
+    <!-- PERİ IŞIKLARI (Akşam modunda sıcak ışık halesi güçlenir!) -->
     ${has('lights') ? `<g id="layer-lights" class="scene-clickable" data-scene-item="lights">
-      <path d="M20 26 Q165 64 320 32 T620 34" fill="none" stroke="#8C6B4F" stroke-width="1.8"/>
+      <path d="M20 26 Q165 64 320 32 T620 34" fill="none" stroke="${eve ? '#6E5A4C' : '#8C6B4F'}" stroke-width="1.8"/>
       ${[[66,40],[122,47],[182,46],[246,41],[314,33],[384,26],[452,27],[522,34],[582,36]].map(([x,y],i) =>
-        `<circle class="anim-twinkle" style="animation-delay:${(i*0.24).toFixed(2)}s" cx="${x}" cy="${y+4}" r="11" fill="#FFE08C" opacity="0.34"/>
-         <circle class="anim-twinkle" style="animation-delay:${(i*0.24).toFixed(2)}s" cx="${x}" cy="${y+4}" r="4.2" fill="#FFF2B8"/>`
+        `<circle class="anim-twinkle" style="animation-delay:${(i*0.24).toFixed(2)}s" cx="${x}" cy="${y+4}" r="${eve ? 22 : 11}" fill="#FFD978" opacity="${eve ? 0.52 : 0.34}"/>
+         <circle class="anim-twinkle" style="animation-delay:${(i*0.24).toFixed(2)}s" cx="${x}" cy="${y+4}" r="${eve ? 5.2 : 4.2}" fill="#FFF6C9"/>`
       ).join('')}
     </g>` : ''}
 
-    <!-- KÜTÜPHANE BAYKUŞU (Zorlu - Sağ kitaplıkta) -->
+    <!-- KÜTÜPHANE BAYKUŞU -->
     ${has('owl') ? `<g id="layer-owl" class="scene-clickable" data-scene-item="owl">
       <ellipse cx="526" cy="84" rx="22" ry="25" fill="#8B6B52"/>
       <ellipse cx="526" cy="91" rx="14" ry="15" fill="#EBDAC6"/>
@@ -1149,7 +1389,7 @@ function cozySceneSvg(eq, themeId) {
       <ellipse cx="520" cy="107" rx="4" ry="2.5" fill="#E5A23A"/><ellipse cx="532" cy="107" rx="4" ry="2.5" fill="#E5A23A"/>
     </g>` : ''}
 
-    <!-- GÜLÜMSEYEN KAKTÜS (Rafta orta solda) -->
+    <!-- GÜLÜMSEYEN KAKTÜS -->
     ${has('cactus') ? `<g id="layer-cactus" class="scene-clickable" data-scene-item="cactus">
       <polygon points="476,92 496,92 493,108 479,108" fill="#D16D4F"/>
       <rect x="479" y="68" width="14" height="24" rx="7" fill="#5A946E"/>
@@ -1159,7 +1399,7 @@ function cozySceneSvg(eq, themeId) {
       <path d="M484 82 Q486 84 488 82" fill="none" stroke="#24382A" stroke-width="1.3" stroke-linecap="round"/>
     </g>` : ''}
 
-    <!-- SARMAN KAFE KEDİSİ (Zorlu - Pencere denizliğinde) -->
+    <!-- SARMAN KAFE KEDİSİ -->
     ${has('cat') ? `<g id="layer-cat" class="scene-clickable" data-scene-item="cat">
       <path class="anim-tail" d="M178 186 Q204 176 206 196 Q208 204 196 204" fill="none" stroke="#D98A4E" stroke-width="8" stroke-linecap="round"/>
       <ellipse cx="144" cy="186" rx="36" ry="19" fill="#E49B5F"/>
@@ -1174,13 +1414,13 @@ function cozySceneSvg(eq, themeId) {
     <!-- ÇALIŞMA MASASI -->
     <g id="layer-desk">
       <polygon points="24,266 616,266 638,348 2,348" fill="url(#deskG)"/>
-      <rect x="2" y="346" width="636" height="14" fill="#9A6D44"/>
+      <rect x="2" y="346" width="636" height="14" fill="${eve ? '#452D1E' : '#9A6D44'}"/>
       <polygon points="154,278 486,278 502,332 138,332" fill="${P.mat}" opacity="0.92"/>
     </g>
 
-    <!-- SICAK MASA LAMBASI -->
+    <!-- SICAK MASA LAMBASI (Akşam modunda masayı sıcak ışıkla aydınlatır!) -->
     ${lamp ? `<g id="layer-lamp" class="scene-clickable" data-scene-item="lamp">
-      <ellipse cx="486" cy="282" rx="142" ry="76" fill="url(#lampGlow)"/>
+      <ellipse cx="486" cy="284" rx="${eve ? 185 : 142}" ry="${eve ? 98 : 76}" fill="url(#lampGlow)"/>
       <ellipse cx="546" cy="288" rx="22" ry="7" fill="#8C6B4F"/>
       <path d="M546 286 L560 216 L508 188" fill="none" stroke="#9C7A58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M486 196 C488 174 524 172 528 194 Z" fill="#D16D4F"/>
@@ -1207,20 +1447,21 @@ function cozySceneSvg(eq, themeId) {
       <polygon points="385,264 377,278 393,278" fill="#E2B96F"/>
     </g>` : ''}
 
-    <!-- MERKEZ LAPTOP & DEFTER -->
+    <!-- MERKEZ LAPTOP & DEFTER (Akşam modunda ekran parlaması glow efekti!) -->
     <g id="layer-laptop">
-      <polygon points="372,288 450,288 458,324 378,324" fill="#FFFDF8" stroke="#D7C8B5" stroke-width="1.5"/>
+      ${eve ? '<ellipse id="laptop-evening-glow" cx="278" cy="252" rx="142" ry="84" fill="url(#screenGlow)" pointer-events="none"/>' : ''}
+      <polygon points="372,288 450,288 458,324 378,324" fill="${eve ? '#E8E0D5' : '#FFFDF8'}" stroke="#D7C8B5" stroke-width="1.5"/>
       <line x1="384" y1="300" x2="442" y2="300" stroke="#E6DAC9" stroke-width="2"/>
       <line x1="386" y1="310" x2="436" y2="310" stroke="#E6DAC9" stroke-width="2"/>
       <line x1="458" y1="294" x2="474" y2="322" stroke="#D16D4F" stroke-width="4" stroke-linecap="round"/>
-      <rect x="206" y="190" width="144" height="92" rx="10" fill="#4A413B"/>
-      <rect x="213" y="197" width="130" height="78" rx="6" fill="${focusRunning ? '#DCECE3' : '#F6EEE3'}"/>
-      <rect x="228" y="212" width="66" height="8" rx="4" fill="#548068" opacity="0.55"/>
-      <rect x="228" y="227" width="96" height="6" rx="3" fill="#B97F4E" opacity="0.4"/>
-      <rect x="228" y="239" width="80" height="6" rx="3" fill="#B97F4E" opacity="0.3"/>
-      <circle cx="322" cy="216" r="7" fill="${focusRunning ? '#548068' : '#D16D4F'}" opacity="0.78"/>
-      <polygon points="196,282 360,282 372,306 184,306" fill="#C9BEB4"/>
-      <polygon points="212,286 344,286 350,298 206,298" fill="#A69A8F" opacity="0.55"/>
+      <rect x="206" y="190" width="144" height="92" rx="10" fill="${eve ? '#2B2730' : '#4A413B'}"/>
+      <rect x="213" y="197" width="130" height="78" rx="6" fill="${eve ? '#E6FAF5' : (focusRunning ? '#DCECE3' : '#F6EEE3')}"/>
+      <rect x="228" y="212" width="66" height="8" rx="4" fill="#548068" opacity="${eve ? '0.85' : '0.55'}"/>
+      <rect x="228" y="227" width="96" height="6" rx="3" fill="#B97F4E" opacity="${eve ? '0.65' : '0.4'}"/>
+      <rect x="228" y="239" width="80" height="6" rx="3" fill="#B97F4E" opacity="${eve ? '0.55' : '0.3'}"/>
+      <circle cx="322" cy="216" r="7" fill="${focusRunning ? '#548068' : '#D16D4F'}" opacity="0.88"/>
+      <polygon points="196,282 360,282 372,306 184,306" fill="${eve ? '#8D8690' : '#C9BEB4'}"/>
+      <polygon points="212,286 344,286 350,298 206,298" fill="${eve ? '#6D6570' : '#A69A8F'}" opacity="0.65"/>
     </g>
 
     <!-- STUDY STICKER SETİ -->
@@ -1262,15 +1503,15 @@ function cozySceneSvg(eq, themeId) {
       <path d="M416 328 Q426 322 436 328" fill="none" stroke="#B57532" stroke-width="2"/>
     </g>` : ''}
 
-    <!-- VANİLYA KOKULU MUM -->
+    <!-- VANİLYA KOKULU MUM (Akşam modunda sıcak alev ışığı büyür) -->
     ${has('candle') ? `<g id="layer-candle" class="scene-clickable" data-scene-item="candle">
+      <circle cx="488" cy="276" r="${eve ? 48 : 16}" fill="#FFD275" opacity="${eve ? 0.36 : 0.24}"/>
       <rect x="478" y="284" width="20" height="22" rx="5" fill="#F3E6D3" stroke="#D1BDA4" stroke-width="1.4"/>
       <ellipse cx="488" cy="284" rx="9" ry="3" fill="#FFFDF8"/>
       <path class="anim-flame" d="M488 269 Q493 277 488 282 Q483 277 488 269 Z" fill="#FFBA42"/>
-      <circle cx="488" cy="276" r="14" fill="#FFD982" opacity="0.24"/>
     </g>` : ''}
 
-    <!-- ANTALYA CARETTA MASA FİGÜRÜ (Zorlu) -->
+    <!-- ANTALYA CARETTA MASA FİGÜRÜ -->
     ${has('turtle') ? `<g id="layer-turtle" class="scene-clickable" data-scene-item="turtle">
       <ellipse cx="566" cy="322" rx="20" ry="12" fill="#4E8A78"/>
       <ellipse cx="566" cy="319" rx="14" ry="8" fill="#3B6E5F"/>
@@ -1281,7 +1522,7 @@ function cozySceneSvg(eq, themeId) {
   </svg>`;
 }
 
-/* Odak Odası: Pomodoro, Ses Mikseri, Büyütülmüş Stüdyo Modu & Günlük Görevler */
+/* Odak Odası: Pomodoro, Ses Mikseri, Büyütülmüş Stüdyo Modu & Dinamik Zaman Akışı */
 function fmtTimer(sec) {
   const m = Math.floor(sec / 60), s = sec % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -1289,22 +1530,32 @@ function fmtTimer(sec) {
 function completeFocusBlock(preset) {
   stopTimer();
   const mins = preset.min;
+  const remMin = Math.max(0, mins - blockAdvancedMin);
+  blockTickSec = 0;
+  blockAdvancedMin = 0;
+
   if (preset.kind === 'focus') {
     A.me.combo = (A.me.combo || 0) + 1;
     const mult = A.me.combo >= 3 ? 1.5 : A.me.combo === 2 ? 1.2 : 1.0;
-    const baseBeans = mins >= 50 ? 60 : 25;
+    const baseBeans = mins >= 75 ? 95 : mins >= 50 ? 60 : 25;
     const earned = Math.round(baseBeans * mult);
-    A.me.focusMin += mins;
+    A.me.focusMin += remMin;
+    if (A.me.ses) A.me.ses.focusMin = (A.me.ses.focusMin || 0) + remMin;
     A.me.focusSessions += 1;
     A.me.beans += earned;
     const hitStreak = bumpStreak();
     const qMsg = checkQuests();
+    const { myClosed } = stepClock(remMin, { quiet: true });
     if (A.me.ses) log(A.me.ses.cid, `Odak bloğu tamamlandı: ${mins} dk (${A.me.ses.tid})`);
     save();
-    toast(`Harika odak! +${mins} dk · +${earned} ☕${mult > 1 ? ` (🔥 x${mult} Kombo!)` : ''}${hitStreak ? ' · Seri arttı!' : ''}${qMsg}`);
+    toast(`Harika odak! +${mins} dk (Saat ${time()}) · +${earned} ☕${mult > 1 ? ` · 🔥 x${mult} Kombo` : ''}${hitStreak ? ' · Seri arttı!' : ''}${qMsg}${myClosed ? ' · ⚠️ 4 saat dolduğu için oturumun kapandı!' : ''}`);
   } else {
+    A.me.breakMin = (A.me.breakMin || 0) + remMin;
+    if (A.me.ses) A.me.ses.breakMin = (A.me.ses.breakMin || 0) + remMin;
+    const { myClosed } = stepClock(remMin, { quiet: true });
+    if (A.me.ses) log(A.me.ses.cid, `Mola tamamlandı: ${mins} dk (${A.me.ses.tid})`);
     save();
-    toast(`${mins} dk mola tamamlandı! Yeni odak bloğuna hazırsın.`);
+    toast(`${mins} dk mola tamamlandı (Saat ${time()})! Yeni odak bloğuna hazırsın.${myClosed ? ' ⚠️ 4 saat dolduğu için oturumun kapandı!' : ''}`);
   }
   focusSec = focusPreset.min * 60;
   render();
@@ -1319,6 +1570,24 @@ function toggleTimer() {
   if (autoExpand && focusPreset.kind === 'focus') focusExpanded = true;
   focusInt = setInterval(() => {
     focusSec -= 1;
+    blockTickSec += 1;
+    if (blockTickSec >= 60 && focusSec > 0) {
+      blockTickSec = 0;
+      blockAdvancedMin += 1;
+      if (focusPreset.kind === 'focus') {
+        A.me.focusMin += 1;
+        if (A.me.ses) A.me.ses.focusMin = (A.me.ses.focusMin || 0) + 1;
+      } else {
+        A.me.breakMin = (A.me.breakMin || 0) + 1;
+        if (A.me.ses) A.me.ses.breakMin = (A.me.ses.breakMin || 0) + 1;
+      }
+      const { myClosed } = stepClock(1, { quiet: true });
+      save();
+      if (myClosed) { toast('⚠️ 4 saat (240 dk) dolduğu için oturumun otomatik kapatıldı!'); render(); return; }
+      const clk = $('clock'); if (clk) clk.textContent = time();
+      const fw = $('focusActiveWrap'); if (fw) fw.innerHTML = activeSessionBarHtml();
+      const fb = $('floorActiveBar'); if (fb) fb.innerHTML = activeSessionBarHtml();
+    }
     if (focusSec <= 0) {
       completeFocusBlock(focusPreset);
     } else if (view === 'focus') {
@@ -1365,30 +1634,37 @@ function soundMixerHtml(compact) {
 function renderFocusOverlay() {
   const ov = $('focusOverlay');
   if (!(role === 'customer' && view === 'focus' && focusExpanded)) {
-    ov.hidden = true; ov.innerHTML = ''; return;
+    ov.hidden = true; ov.className = 'focus-expanded-overlay'; ov.innerHTML = ''; return;
   }
-  const m = A.me, theme = ROOM_THEMES.find(t => t.id === m.roomTheme) || ROOM_THEMES[0];
+  const m = A.me, dm = m.dayTime || 'noon', rt = m.roomTheme === 'office' ? 'home' : m.roomTheme;
+  const theme = ROOM_THEMES.find(t => t.id === rt) || ROOM_THEMES[3];
   ov.hidden = false;
+  ov.className = `focus-expanded-overlay mode-${dm}`;
   ov.innerHTML = `<div class="focus-expanded-inner">
     <div class="focus-expanded-top">
       <div class="row" style="gap:8px">
-        <span class="tag sea">${theme.emo} ${esc(theme.name)}</span>
-        ${focusTask ? `<span class="tag latte">📌 ${esc(focusTask)}</span>` : '<span class="xs muted">Derin Odak Stüdyosu</span>'}
+        <div class="day-seg" role="tablist" aria-label="Sahne ayarları">
+          <button type="button" role="tab" data-act="scene-tab" data-v="ambiance" aria-selected="${sceneCtrlTab === 'ambiance'}">🎨 Ambiyans</button>
+          <button type="button" role="tab" data-act="scene-tab" data-v="daymode" aria-selected="${sceneCtrlTab === 'daymode'}">🌤️ Gün Modu</button>
+        </div>
+        <div class="row" style="gap:6px">
+          ${sceneCtrlTab === 'ambiance'
+            ? ROOM_THEMES.map(t => `<button type="button" class="chip ${rt === t.id ? 'active' : ''}" data-act="room-theme" data-v="${t.id}">${t.emo} ${esc(t.name)}</button>`).join('')
+            : DAY_MODES.map(d => `<button type="button" class="chip ${dm === d.id ? 'active' : ''}" data-act="day-mode" data-v="${d.id}">${d.emo} ${d.label}</button>`).join('')}
+        </div>
+        ${focusTask ? `<span class="tag latte">📌 ${esc(focusTask)}</span>` : ''}
         ${m.combo >= 2 ? `<span class="tag terra">🔥 x${m.combo >= 3 ? '1.5' : '1.2'} Kombo</span>` : ''}
       </div>
-      <div class="row" style="gap:6px">
-        ${ROOM_THEMES.map(t => `<button type="button" class="chip ${m.roomTheme === t.id ? 'active' : ''}" data-act="room-theme" data-v="${t.id}">${t.emo} ${esc(t.name.split(' ')[0])}</button>`).join('')}
-        <button type="button" class="terra" data-act="toggle-expand">↙ Küçült</button>
-      </div>
+      <button type="button" class="terra" data-act="toggle-expand">↙ Küçült</button>
     </div>
     <div class="focus-expanded-stage">
-      ${cozySceneSvg(m.equipped, m.roomTheme)}
+      ${cozySceneSvg(m.equipped, rt, dm)}
       ${sceneBubble ? `<div class="scene-bubble">${esc(sceneBubble)}</div>` : ''}
     </div>
     <div class="focus-hud">
       <div class="row" style="gap:14px">
         <div>
-          <div class="xs muted">${focusPreset.label}</div>
+          <div class="xs muted">${focusPreset.kind === 'focus' ? 'Odak' : 'Mola'} · ${focusPreset.label}</div>
           <div class="hud-clock" id="hudDigits">${fmtTimer(focusSec)}</div>
         </div>
         <div class="row" style="gap:6px">
@@ -1403,31 +1679,19 @@ function renderFocusOverlay() {
 }
 
 function renderFocus() {
-  const m = A.me, cname = id => esc(E.cafe(A.s, id).name);
+  const m = A.me, dm = m.dayTime || 'noon', rt = m.roomTheme === 'office' ? 'home' : m.roomTheme;
   const total = focusPreset.min * 60, C = 2 * Math.PI * 82;
   const dashOffset = C * (1 - (total - focusSec) / total);
   const isBreak = focusPreset.kind === 'break';
-  const theme = ROOM_THEMES.find(t => t.id === m.roomTheme) || ROOM_THEMES[0];
-
-  let qrStrip = '';
-  if (m.ses) {
-    const t = E.table(A.s, m.ses.cid, m.ses.tid);
-    qrStrip = `<div class="pass-strip">
-      <div><b>📍 ${cname(m.ses.cid)} · Masa ${m.ses.tid}</b> <span class="xs" style="opacity:.92">· ${t ? `${E.elapsed(A.s, t)} dk geçti · Tahmini kalan ~${E.remaining(A.s, t)} dk` : 'Aktif oturum'}</span></div>
-      <div class="row"><button type="button" class="pri" data-act="qrout" data-c="${m.ses.cid}" data-t="${m.ses.tid}">Çıkış QR Okut</button><button type="button" data-act="goto" data-c="${m.ses.cid}" data-v="${m.ses.tid}">Kroki</button></div>
-    </div>`;
-  } else if (m.res) {
-    qrStrip = `<div class="pass-strip">
-      <div><b>🗓️ Yaklaşan Randevu: ${cname(m.res.cid)} · Masa ${m.res.tid} (${m.res.time})</b></div>
-      <div class="row"><button type="button" class="pri" data-act="qrin" data-c="${m.res.cid}" data-t="${m.res.tid}">Giriş QR Okut</button><button type="button" data-act="cancel" data-c="${m.res.cid}" data-t="${m.res.tid}">İptal</button></div>
-    </div>`;
-  }
-
+  const theme = ROOM_THEMES.find(t => t.id === rt) || ROOM_THEMES[3];
+  const qrStrip = activeSessionBarHtml();
   const ownedItems = SHOP_ITEMS.filter(it => m.owned.includes(it.id));
-  $('v-focus').innerHTML = `${qrStrip}
+  const visiblePresets = FOCUS_PRESETS.map((p, idx) => ({ ...p, idx })).filter(p => p.kind === timerTab);
+
+  $('v-focus').innerHTML = `<div id="focusActiveWrap">${qrStrip}</div>
     <div class="focus-layout">
       <div class="stack">
-        <div class="panel scene-card stack" style="gap:12px">
+        <div class="panel scene-card mode-${dm} stack" style="gap:12px">
           <div class="between">
             <div>
               <h3>${theme.emo} ${esc(theme.name)} · Odak Odan</h3>
@@ -1438,11 +1702,19 @@ function renderFocus() {
               <button type="button" class="latte xs" style="padding:6px 11px" data-act="view" data-v="corner">Mağaza (${m.owned.length}/16)</button>
             </div>
           </div>
-          <div class="row" style="gap:6px">
-            ${ROOM_THEMES.map(t => `<button type="button" class="chip ${m.roomTheme === t.id ? 'active' : ''}" data-act="room-theme" data-v="${t.id}">${t.emo} ${esc(t.name)}</button>`).join('')}
+          <div class="between" style="gap:8px">
+            <div class="day-seg" role="tablist" aria-label="Odak odası sekmesi">
+              <button type="button" role="tab" data-act="scene-tab" data-v="ambiance" aria-selected="${sceneCtrlTab === 'ambiance'}">🎨 Ambiyans</button>
+              <button type="button" role="tab" data-act="scene-tab" data-v="daymode" aria-selected="${sceneCtrlTab === 'daymode'}">🌤️ Gün Modu</button>
+            </div>
+            <div class="row" style="gap:6px">
+              ${sceneCtrlTab === 'ambiance'
+                ? ROOM_THEMES.map(t => `<button type="button" class="chip ${rt === t.id ? 'active' : ''}" data-act="room-theme" data-v="${t.id}">${t.emo} ${esc(t.name)}</button>`).join('')
+                : DAY_MODES.map(d => `<button type="button" class="chip ${dm === d.id ? 'active' : ''}" data-act="day-mode" data-v="${d.id}">${d.emo} ${d.label}</button>`).join('')}
+            </div>
           </div>
           <div class="scene-frame">
-            ${cozySceneSvg(m.equipped, m.roomTheme)}
+            ${cozySceneSvg(m.equipped, rt, dm)}
             ${sceneBubble ? `<div class="scene-bubble">${esc(sceneBubble)}</div>` : ''}
           </div>
           <div class="row" style="gap:6px">
@@ -1451,7 +1723,7 @@ function renderFocus() {
                   const on = m.equipped.includes(it.id);
                   return `<button type="button" class="chip ${on ? 'active' : ''}" data-act="equip" data-v="${it.id}">${it.emo} ${esc(it.name)}</button>`;
                 }).join('')
-              : '<span class="xs muted">İpucu: 25 dk Pomodoro tamamla veya bir Vibe yorumu yap → Köşem mağazasından ilk eşyanı yerleştir!</span>'}
+              : '<span class="xs muted">İpucu: 25 dk Odak tamamla veya bir Vibe yorumu yap → Köşem mağazasından ilk eşyanı yerleştir!</span>'}
           </div>
         </div>
         ${soundMixerHtml(false)}
@@ -1460,12 +1732,15 @@ function renderFocus() {
       <div class="stack">
         <div class="panel timer-card">
           <div class="between" style="width:100%">
-            <span class="tag ${isBreak ? 'latte' : ''}">${isBreak ? '☕ Mola Zamanı' : '⏱️ Odak Bloğu'}</span>
-            <span class="xs muted">${m.combo >= 2 ? `🔥 x${m.combo >= 3 ? '1.5' : '1.2'} Kombo · ` : ''}Toplam <b>${m.focusMin} dk</b></span>
+            <div class="day-seg" role="tablist" aria-label="Sayaç modu">
+              <button type="button" role="tab" data-act="timer-tab" data-v="focus" aria-selected="${timerTab === 'focus'}">⏱️ Odak</button>
+              <button type="button" role="tab" data-act="timer-tab" data-v="break" aria-selected="${timerTab === 'break'}">☕ Mola</button>
+            </div>
+            <span class="xs muted">${m.combo >= 2 ? `🔥 x${m.combo >= 3 ? '1.5' : '1.2'} · ` : ''}Odak: <b>${m.focusMin} dk</b> · Mola: <b>${m.breakMin || 0} dk</b></span>
           </div>
           <div class="preset-group">
-            ${FOCUS_PRESETS.map((p, idx) =>
-              `<button type="button" class="chip ${focusPreset.min === p.min && focusPreset.kind === p.kind ? 'active' : ''}" data-act="preset" data-v="${idx}">${p.label}</button>`
+            ${visiblePresets.map(p =>
+              `<button type="button" class="chip ${focusPreset.min === p.min && focusPreset.kind === p.kind ? 'active' : ''}" data-act="preset" data-v="${p.idx}">${p.label}</button>`
             ).join('')}
           </div>
           <div class="ring-wrap">
@@ -1480,11 +1755,11 @@ function renderFocus() {
           </div>
           <input type="text" id="focusTaskInput" value="${esc(focusTask)}" placeholder="Şu an neye odaklanıyorsun? (Örn: Algoritmalar)" style="width:100%;max-width:340px;text-align:center">
           <div class="row" style="justify-content:center">
-            <button type="button" class="pri" style="min-width:142px" data-act="timer-toggle">${focusRunning ? '⏸ Duraklat' : '▶ Odaklanmaya Başla'}</button>
+            <button type="button" class="pri" style="min-width:142px" data-act="timer-toggle">${focusRunning ? '⏸ Duraklat' : (isBreak ? '☕ Molaya Başla' : '▶ Odaklanmaya Başla')}</button>
             <button type="button" data-act="timer-reset">↺ Sıfırla</button>
           </div>
           <label class="xs muted row" style="gap:6px;cursor:pointer"><input type="checkbox" id="autoExpandChk" ${autoExpand ? 'checked' : ''}> Başlatınca Odak Odası otomatik büyüsün</label>
-          <button type="button" class="latte xs" data-act="timer-demo">⚡ Demo: ${focusPreset.label} bloğunu tamamla</button>
+          <button type="button" class="latte xs" data-act="timer-demo">⚡ Demo: ${focusPreset.kind === 'focus' ? 'Odak' : 'Mola'} (${focusPreset.label}) tamamla</button>
         </div>
 
         <div class="panel stack" style="gap:10px">
@@ -1504,25 +1779,36 @@ function renderFocus() {
   renderFocusOverlay();
 }
 
-/* Vibe Akışı (Tepkiler + Alt Yorumlar) */
+/* Vibe Akışı (Ziyaret Şartlı Kafe Notu + Herkese Açık 6 İfade & Alt Yorumlar) */
 function renderVibe() {
   const all = A.s.vibe_notes || [];
   const notes = all.filter(n => (!vibeCafeFilter || n.cafe_id === vibeCafeFilter) && (!vibeTagFilter || n.tag === vibeTagFilter));
   const cname = id => esc(E.cafe(A.s, id)?.name || id);
+  const visited = visitedCafeIds();
+  const visitedCafes = A.s.cafes.filter(x => visited.includes(x.cafe_id));
+
+  const composerHtml = visitedCafes.length
+    ? `<form class="vibe-composer" id="vibeForm">
+        <select name="cid" aria-label="QR okuttuğun kafe" style="padding:9px 11px;font-size:13.5px">${visitedCafes.map(x => `<option value="${x.cafe_id}" ${x.cafe_id === (vibeCafeFilter || A.me.ses?.cid || cur) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+        <select name="tag" aria-label="Etiket" style="padding:9px 11px;font-size:13.5px">${VIBE_TAGS.map(t => `<option>${t}</option>`).join('')}</select>
+        <input type="text" name="text" placeholder="Ziyaret ettiğin kafe için not bırak..." maxlength="140" required>
+        <button class="pri">Notu Paylaş (+10 ☕)</button>
+      </form>
+      <p class="xs muted">✓ Yalnızca mevcut bulunduğun veya geçmişte Giriş QR okuttuğun kafeler (${visitedCafes.length} kafe) için yeni kafe notu paylaşabilirsin.</p>`
+    : `<div class="demo-note between" style="flex-direction:row;align-items:center">
+        <span><b>🔒 Yeni kafe yorumu için QR ziyareti gerekir:</b> Yalnızca şu an oturduğun veya daha önce Giriş QR okuttuğun kafeler hakkında yeni not paylaşabilirsin. Aşağıdaki notlara herkes tepki (❤️ 👍 👎 ☕ 🥐 🌅) ve alt yorum bırakabilir!</span>
+        <button type="button" class="pri xs" style="white-space:nowrap" data-act="view" data-v="floor">Krokiye Git &amp; QR Okut</button>
+      </div>`;
+
   $('v-vibe').innerHTML = `<div class="panel stack">
       <div class="between">
         <div>
           <h2>Antalya Study Vibe Akışı</h2>
-          <p class="small muted">Ortam notları paylaş, beğendiğin notlara tepki ver veya alt yorum yaz. Not paylaşmak <b>+10 ☕</b>, yorum yazmak <b>+5 ☕</b> kazandırır.</p>
+          <p class="small muted">QR okuttuğun kafelere yeni not bırak; mevcut tüm paylaşımlara şartsız ifade (❤️ 👍 👎 ☕ 🥐 🌅) ve alt yorum ekle.</p>
         </div>
         <span class="tag">${notes.length} not</span>
       </div>
-      <form class="vibe-composer" id="vibeForm">
-        <select name="cid" aria-label="Kafe" style="padding:9px 11px;font-size:13.5px">${A.s.cafes.map(x => `<option value="${x.cafe_id}" ${x.cafe_id === (vibeCafeFilter || cur) ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
-        <select name="tag" aria-label="Etiket" style="padding:9px 11px;font-size:13.5px">${VIBE_TAGS.map(t => `<option>${t}</option>`).join('')}</select>
-        <input type="text" name="text" placeholder="Kısa bir not bırak: Bugün çok sessizdi, prizli cam kenarı harika..." maxlength="140" required>
-        <button class="pri">Notu Paylaş (+10 ☕)</button>
-      </form>
+      ${composerHtml}
       <div class="between">
         <div class="row" style="gap:6px">
           <button type="button" class="chip ${!vibeTagFilter ? 'active' : ''}" data-act="vtag" data-v="">Tümü</button>
@@ -1548,9 +1834,9 @@ function renderVibe() {
           </div>
           <p class="small">${esc(n.text)}</p>
           <div class="react-bar">
-            ${REACTION_EMOJIS.map(em => {
+            ${REACTION_EMOJIS.map(([em, lbl]) => {
               const rk = `${n.id}|${em}`, mine = !!A.me.myReacts[rk], cnt = reacts[em] || 0;
-              return `<button type="button" class="react-btn ${mine ? 'on' : ''}" data-act="react" data-id="${n.id}" data-v="${em}">${em} ${cnt || ''}</button>`;
+              return `<button type="button" class="react-btn ${mine ? 'on' : ''}" title="${lbl}" aria-label="${lbl}" data-act="react" data-id="${n.id}" data-v="${em}">${em} ${cnt || ''}</button>`;
             }).join('')}
             <button type="button" class="react-btn" style="margin-left:auto" data-act="toggle-replies" data-v="${n.id}">💬 ${replies.length}</button>
           </div>
@@ -1562,7 +1848,7 @@ function renderVibe() {
             </form>
           </div>` : ''}
         </div>`;
-      }).join('') || '<div class="panel"><p class="muted">Bu filtrelere uyan vibe notu yok. İlk notu sen bırakabilirsin!</p></div>'}
+      }).join('') || '<div class="panel"><p class="muted">Bu filtrelere uyan vibe notu yok.</p></div>'}
     </div>`;
 }
 
@@ -1638,49 +1924,180 @@ function renderCorner() {
     </div>`;
 }
 
-/* İşletme Sahibi Paneli (4 Sekme + Gerçekçi Fiyatlı Kupon Oluşturucu) */
+/* İşletme Sahibi Paneli (Seçili Kafeye Kilitli · Tüm Haftalar & Aylar Tarihli Dinamik Analitik · Müşteri Güncellemeleri & Vibe Notları · Sistem İş Kuralları) */
 function renderBiz() {
+  if (ownerCafeId) cur = ownerCafeId;
   const c = E.cafe(A.s, cur), st = E.stats(A.s, cur), d = c.menu_deal;
-  const h = D.hourly[cur] || [], wk = D.weekly[cur] || [], pr = D.prefs[cur] || {};
+  const pr = D.prefs[cur] || {};
   const pct = Math.round(st.occupancy * 100);
   const logs = A.log.filter(l => l.cid === cur);
-  const aiClosed = logs.filter(l => l.text.startsWith('AI')).length;
+  const aiClosed = logs.filter(l => l.text.startsWith('Otomatik') || l.text.startsWith('AI')).length;
   const cafeVibes = (A.s.vibe_notes || []).filter(n => n.cafe_id === cur);
+  const ownerPosts = cafeVibes.filter(n => n.role === 'owner');
+  const studentVibes = cafeVibes.filter(n => n.role !== 'owner');
 
   let bodyHtml = '';
   if (bizTab === 'overview') {
-    const maxH = Math.max(...h.map(x => x.v), 1), W = 640, H = 205, bw = W / Math.max(h.length, 1), nowH = +time().slice(0, 2);
-    const bars = h.map((x, i) => {
-      const bh = x.v / maxH * 145, isNow = x.h === nowH;
-      return `<g><title>${x.h}:00 ortalama %${x.v}</title>
-        <rect x="${i * bw + 5}" y="${172 - bh}" width="${bw - 10}" height="${bh}" rx="6" fill="var(--sage)" opacity="${isNow ? 1 : .42}"/>
-        <text x="${i * bw + bw / 2}" y="192" text-anchor="middle" font-size="11" font-weight="${isNow ? 700 : 500}" fill="${isNow ? 'var(--ink)' : 'var(--muted)'}">${x.h}</text>
-        <text x="${i * bw + bw / 2}" y="${165 - bh}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${x.v}</text></g>`;
+    const isMonthly = bizPerfMode === 'monthly';
+    const curWeek = BIZ_CAL.weeks[bizWeekIdx] || BIZ_CAL.weeks[BIZ_CAL.weeks.length - 1];
+    const selMonthObj = bizMonthKey ? BIZ_CAL.months.find(m => m.key === bizMonthKey) : null;
+
+    let scopeDays = BIZ_CAL.days, scopeBadge = BIZ_CAL.fullRange, scopeDateText = BIZ_CAL.fullRange;
+    let scopeSub = `${esc(c.name)} · ${BIZ_CAL.fullRange}`, resetBtnHtml = '';
+    let perfItems = [], perfSub = '', perfControlsHtml = '', perfFooterHtml = '';
+
+    if (!isMonthly && curWeek) {
+      const dayObj = bizSelDay !== null ? curWeek.days.find(x => x.idx === bizSelDay) : null;
+      if (dayObj) {
+        scopeDays = [dayObj];
+        scopeBadge = `📅 ${dayObj.fullDate} (${dayObj.dayShort})`;
+        scopeDateText = `${dayObj.fullDate} (${dayObj.dayFull})`;
+        scopeSub = `${esc(c.name)} · ${dayObj.fullDate} ${dayObj.dayFull} saatlik doluluk verileri`;
+        resetBtnHtml = `<button type="button" class="chip" style="padding:3px 9px;font-size:11.5px" data-act="biz-day" data-v="reset">× Tüm Hafta (${curWeek.shortRange})</button>`;
+      } else {
+        scopeDays = curWeek.days;
+        scopeBadge = `📅 ${curWeek.fullRange}`;
+        scopeDateText = `${curWeek.label} · ${curWeek.fullRange}`;
+        scopeSub = `${esc(c.name)} · ${curWeek.label} (${curWeek.fullRange}) ortalama saatlik doluluk`;
+      }
+      perfSub = `${curWeek.label} (${curWeek.fullRange}) · Günlük ortalama oturma süresi (dk)`;
+      perfItems = curWeek.days.map(day => {
+        const ag = aggCafePeriod(cur, [day]);
+        return {
+          key: String(day.idx), lbl: day.dayShort, sub: day.shortDate,
+          full: `${day.fullDate} (${day.dayFull})`, avg: ag.avg, sessions: ag.sessions,
+          act: 'biz-day', selected: bizSelDay === day.idx
+        };
+      });
+      perfControlsHtml = `<div class="row" style="gap:6px;flex-wrap:nowrap">
+        <button type="button" class="chip" style="padding:6px 10px" data-act="biz-week-step" data-v="-1" ${bizWeekIdx <= 0 ? 'disabled' : ''} title="Önceki hafta">◀</button>
+        <select id="bizWeekSelect" aria-label="Hafta seç" style="flex:1;padding:6px 10px;font-size:13px;font-weight:600">
+          ${[...BIZ_CAL.weeks].reverse().map(w => `<option value="${w.idx}" ${w.idx === bizWeekIdx ? 'selected' : ''}>${w.label} · ${w.fullRange}</option>`).join('')}
+        </select>
+        <button type="button" class="chip" style="padding:6px 10px" data-act="biz-week-step" data-v="1" ${bizWeekIdx >= BIZ_CAL.weeks.length - 1 ? 'disabled' : ''} title="Sonraki hafta">▶</button>
+      </div>`;
+      perfFooterHtml = `<div class="row" style="gap:5px">
+        <button type="button" class="chip ${bizSelDay === null ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" data-act="biz-day" data-v="reset">Tüm Hafta (${curWeek.shortRange})</button>
+        ${perfItems.map(x => `<button type="button" class="chip ${x.selected ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" data-act="biz-day" data-v="${x.key}">${x.lbl} · ${x.sub}</button>`).join('')}
+      </div>`;
+    } else {
+      perfControlsHtml = `<div class="row" style="gap:5px">
+        <button type="button" class="chip ${!selMonthObj ? 'active' : ''}" style="padding:5px 10px;font-size:12px" data-act="biz-month" data-v="all">Tüm Aylar (5)</button>
+        ${BIZ_CAL.months.map(m => `<button type="button" class="chip ${bizMonthKey === m.key ? 'active' : ''}" style="padding:5px 10px;font-size:12px" data-act="biz-month" data-v="${m.key}">${m.name}</button>`).join('')}
+      </div>`;
+      if (!selMonthObj) {
+        scopeDays = BIZ_CAL.days;
+        scopeBadge = `📆 ${BIZ_CAL.fullRange}`;
+        scopeDateText = `Tüm Aylar (${BIZ_CAL.fullRange})`;
+        scopeSub = `${esc(c.name)} · Ağustos–Aralık 2026 (${BIZ_CAL.fullRange}) ortalama saatlik doluluk`;
+        perfSub = `Tüm Aylar (${BIZ_CAL.fullRange}) · Aylık ortalama oturma süresi (dk) — aya tıklayarak haftalarını aç`;
+        perfItems = BIZ_CAL.months.map(m => {
+          const ag = aggCafePeriod(cur, m.days);
+          return {
+            key: m.key, lbl: m.name, sub: m.shortRange,
+            full: `${m.fullName} (${m.fullRange})`, avg: ag.avg, sessions: ag.sessions,
+            act: 'biz-month', selected: false
+          };
+        });
+        perfFooterHtml = `<p class="xs muted">Bir aya (Ağustos, Eylül, Ekim, Kasım, Aralık) tıkladığında hem o ayın haftalık kırılımı hem sol doluluk grafiği güncellenir.</p>`;
+      } else {
+        const selMW = bizSelMonthWeek !== null ? selMonthObj.weeks[bizSelMonthWeek] : null;
+        if (selMW) {
+          scopeDays = selMW.days;
+          scopeBadge = `📅 ${selMW.fullRange}`;
+          scopeDateText = `${selMonthObj.fullName} · ${selMW.label} (${selMW.fullRange})`;
+          scopeSub = `${esc(c.name)} · ${selMonthObj.name} ${selMW.label} (${selMW.fullRange}) saatlik doluluk`;
+          resetBtnHtml = `<button type="button" class="chip" style="padding:3px 9px;font-size:11.5px" data-act="biz-mweek" data-v="reset">× ${selMonthObj.name} Ort.</button>`;
+        } else {
+          scopeDays = selMonthObj.days;
+          scopeBadge = `📆 ${selMonthObj.fullName} (${selMonthObj.shortRange})`;
+          scopeDateText = `${selMonthObj.fullName} (${selMonthObj.fullRange})`;
+          scopeSub = `${esc(c.name)} · ${selMonthObj.fullName} (${selMonthObj.fullRange}) ortalama saatlik doluluk`;
+          resetBtnHtml = `<button type="button" class="chip" style="padding:3px 9px;font-size:11.5px" data-act="biz-month" data-v="all">× Tüm Aylar</button>`;
+        }
+        perfSub = `${selMonthObj.fullName} (${selMonthObj.fullRange}) · Haftalık ortalama oturma süresi (dk)`;
+        perfItems = selMonthObj.weeks.map(mw => {
+          const ag = aggCafePeriod(cur, mw.days);
+          return {
+            key: String(mw.idx), lbl: mw.label, sub: mw.shortRange,
+            full: `${selMonthObj.fullName} · ${mw.label} (${mw.fullRange})`, avg: ag.avg, sessions: ag.sessions,
+            act: 'biz-mweek', selected: bizSelMonthWeek === mw.idx, globalWeekIdx: mw.globalWeekIdx
+          };
+        });
+        perfFooterHtml = `<div class="between" style="gap:6px">
+          <div class="row" style="gap:5px">
+            <button type="button" class="chip ${bizSelMonthWeek === null ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" data-act="biz-mweek" data-v="reset">${selMonthObj.name} Tamamı (${selMonthObj.shortRange})</button>
+            ${perfItems.map(x => `<button type="button" class="chip ${x.selected ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" data-act="biz-mweek" data-v="${x.key}">${x.sub}</button>`).join('')}
+          </div>
+          ${selMW && selMW.globalWeekIdx >= 0 ? `<button type="button" class="soft xs" style="padding:5px 10px" data-act="biz-jump-week" data-v="${selMW.globalWeekIdx}">Gün Gün İncele →</button>` : ''}
+        </div>`;
+      }
+    }
+
+    const scopeAgg = aggCafePeriod(cur, scopeDays);
+    const hoursData = scopeAgg.hourly.map((v, i) => ({ h: 8 + i, v }));
+    const maxH = Math.max(...hoursData.map(x => x.v), 1), W = 640, H = 205, bw = W / Math.max(hoursData.length, 1);
+    const nowH = +time().slice(0, 2);
+    const activeHr = bizSelHour !== null ? bizSelHour : nowH;
+    const activeHrObj = hoursData.find(x => x.h === activeHr) || hoursData[0] || { h: nowH, v: 0 };
+
+    const bars = hoursData.map((x, i) => {
+      const bh = x.v / maxH * 142, isSelHr = bizSelHour === x.h, isNow = bizSelHour === null && x.h === nowH;
+      const fill = isSelHr ? 'var(--terra)' : 'var(--sage)';
+      const op = (isSelHr || isNow) ? 1 : .42;
+      return `<g class="chart-bar-hit" data-act="biz-hour" data-v="${x.h}" role="button" tabindex="0"><title>${scopeDateText} · ${x.h}:00 · %${x.v} doluluk — detay için tıkla</title>
+        <rect x="${i * bw + 4}" y="18" width="${bw - 8}" height="176" fill="transparent"/>
+        <rect x="${i * bw + 5}" y="${172 - bh}" width="${bw - 10}" height="${bh}" rx="6" fill="${fill}" opacity="${op}"/>
+        <text x="${i * bw + bw / 2}" y="192" text-anchor="middle" font-size="11" font-weight="${(isSelHr || isNow) ? 700 : 500}" fill="${(isSelHr || isNow) ? 'var(--ink)' : 'var(--muted)'}">${x.h}</text>
+        <text x="${i * bw + bw / 2}" y="${165 - bh}" text-anchor="middle" font-size="11" font-weight="600" fill="${isSelHr ? 'var(--terra-deep)' : 'var(--ink)'}">${x.v}</text></g>`;
     }).join('');
-    const maxW = Math.max(...wk.map(x => x.occ), 1), Ww = 420, Hw = 185, ww = Ww / Math.max(wk.length, 1);
-    const wbars = wk.map((x, i) => {
-      const bh = x.occ / maxW * 118;
-      return `<g><title>${x.d}: %${x.occ} doluluk, ort. ${x.avg} dk</title>
-        <rect x="${i * ww + 10}" y="${142 - bh}" width="${ww - 20}" height="${bh}" rx="7" fill="var(--latte)" opacity="${i >= 5 ? .95 : .55}"/>
-        <text x="${i * ww + ww / 2}" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">${x.d}</text>
-        <text x="${i * ww + ww / 2}" y="176" text-anchor="middle" font-size="10.5" fill="var(--muted)">${x.avg}dk</text>
-        <text x="${i * ww + ww / 2}" y="${136 - bh}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">%${x.occ}</text></g>`;
+
+    const maxAvg = Math.max(...perfItems.map(x => x.avg), 1), Ww = 450, Hw = 196, ww = Ww / Math.max(perfItems.length, 1);
+    const wbars = perfItems.map((x, i) => {
+      const bh = x.avg / maxAvg * 116;
+      const barW = Math.min(54, Math.max(24, ww - 16)), bx = i * ww + (ww - barW) / 2;
+      const fill = x.selected ? 'var(--terra)' : 'var(--latte)';
+      const op = x.selected ? 1 : (isMonthly ? .7 : .58);
+      return `<g class="chart-bar-hit" data-act="${x.act}" data-v="${x.key}" role="button" tabindex="0"><title>${x.full}: ort. ${x.avg} dk (${x.sessions} oturum) — seçmek için tıkla</title>
+        <rect x="${i * ww + 2}" y="14" width="${ww - 4}" height="176" fill="transparent"/>
+        <rect x="${bx}" y="${142 - bh}" width="${barW}" height="${bh}" rx="7" fill="${fill}" opacity="${op}"/>
+        <text x="${i * ww + ww / 2}" y="161" text-anchor="middle" font-size="11.5" font-weight="${x.selected ? 800 : 600}" fill="${x.selected ? 'var(--terra-deep)' : 'var(--ink)'}">${x.lbl}</text>
+        <text x="${i * ww + ww / 2}" y="178" text-anchor="middle" font-size="9.5" fill="var(--muted)">${x.sub}</text>
+        <text x="${i * ww + ww / 2}" y="${135 - bh}" text-anchor="middle" font-size="11" font-weight="700" fill="${x.selected ? 'var(--terra-deep)' : 'var(--ink)'}">${x.avg} dk</text></g>`;
     }).join('');
 
     bodyHtml = `<div class="biz-split">
         <div class="panel stack" style="gap:10px">
           <div class="between">
-            <div><h3>Saatlik Ortalama Doluluk (%)</h3><p class="xs muted">${esc(c.name)} · son 120 günlük çalışma oturumları</p></div>
-            <span class="tag">Şu an ${nowH}:00</span>
+            <div>
+              <h3>Saatlik Ortalama Doluluk (%)</h3>
+              <p class="xs muted">${scopeSub}</p>
+            </div>
+            <div class="row" style="gap:6px">
+              <span class="tag ${resetBtnHtml ? 'terra' : ''}">${esc(scopeBadge)}</span>
+              ${resetBtnHtml}
+            </div>
           </div>
           <div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="min-width:480px;width:100%;display:block" role="img" aria-label="Saatlik ortalama doluluk">${bars}</svg></div>
+          <div class="between xs" style="background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 12px">
+            <span>📅 <b>${esc(scopeDateText)}</b> · ⏱️ <b>${activeHrObj.h}:00</b> doluluk: <b>%${activeHrObj.v}</b> · Ort. oturma: <b>${scopeAgg.avg} dk</b> (${scopeAgg.sessions.toLocaleString('tr')} oturum)</span>
+            ${bizSelHour !== null ? '<button type="button" class="ghost xs" style="padding:2px 7px" data-act="biz-hour" data-v="reset">Şimdiki saate dön</button>' : '<span class="muted">Saate tıkla</span>'}
+          </div>
         </div>
         <div class="panel stack" style="gap:10px">
           <div class="between">
-            <div><h3>Haftalık Verimlilik Özeti</h3><p class="xs muted">Öğle yoğunluğu (%) &amp; ortalama oturma süresi (dk)</p></div>
-            <span class="tag latte">Sınav haftası +${pr.exam_boost_pct || 0}% süre</span>
+            <div>
+              <h3>${isMonthly ? 'Aylık' : 'Haftalık'} Verimlilik Özeti</h3>
+              <p class="xs muted">${perfSub}</p>
+            </div>
+            <div class="ui-theme-seg" role="tablist" aria-label="Verimlilik dönemi">
+              <button type="button" role="tab" data-act="biz-perf" data-v="weekly" aria-selected="${!isMonthly}">Haftalık</button>
+              <button type="button" role="tab" data-act="biz-perf" data-v="monthly" aria-selected="${isMonthly}">Aylık</button>
+            </div>
           </div>
-          <div class="scroll"><svg viewBox="0 0 ${Ww} ${Hw}" style="min-width:340px;width:100%;display:block" role="img" aria-label="Haftalık verimlilik">${wbars}</svg></div>
+          ${perfControlsHtml}
+          <div class="scroll"><svg viewBox="0 0 ${Ww} ${Hw}" style="min-width:340px;width:100%;display:block" role="img" aria-label="Verimlilik özeti ortalama oturma süresi">${wbars}</svg></div>
+          ${perfFooterHtml}
         </div>
       </div>
       <div class="biz-split">
@@ -1691,19 +2108,19 @@ function renderBiz() {
             <div><div class="between xs"><span>🏠 Kapalı Sessiz Alan</span><b>%${pr.indoor_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i style="width:${pr.indoor_pct || 0}%"></i></span></div>
             <div><div class="between xs"><span>💻 Bireysel Odak (vs Grup %${100 - (pr.solo_pct || 0)})</span><b>%${pr.solo_pct || 0}</b></div><span class="bar" style="margin-top:4px"><i class="latte" style="width:${pr.solo_pct || 0}%"></i></span></div>
           </div>
-          <p class="xs muted">Ortalama oturma süresi: <b>${pr.avg_min || 0} dk</b> · Sınav haftalarında süre ortalaması <b>+%${pr.exam_boost_pct || 0}</b> artıyor.</p>
+          <p class="xs muted">Genel ortalama oturma süresi: <b>${pr.avg_min || 0} dk</b> · Sınav / yoğun haftalarda oturma süresi ortalaması <b>+%${pr.exam_boost_pct || 0}</b> artıyor.</p>
         </div>
         <div class="panel stack" style="gap:10px">
           <div class="between">
-            <div><h3>Canlı Olay Kaydı</h3><p class="xs muted">QR giriş/çıkış, randevu ve P95 AI kapatmaları</p></div>
+            <div><h3>Canlı Olay Kaydı</h3><p class="xs muted">QR giriş/çıkış, süre uzatma, randevu ve 4 saatlik otomatik kapatmalar</p></div>
             <span class="tag">${logs.length} kayıt</span>
           </div>
           ${logs.length
             ? `<div class="scroll"><table><thead><tr><th>Saat</th><th>Olay</th></tr></thead><tbody>${logs.map(l => {
-                const isAI = l.text.startsWith('AI');
-                return `<tr><td><b>${l.t}</b></td><td>${isAI ? '<span class="tag warn" style="margin-right:6px">AI</span>' : ''}${esc(l.text)}</td></tr>`;
+                const isAuto = l.text.startsWith('Otomatik') || l.text.startsWith('AI');
+                return `<tr><td><b>${l.t}</b></td><td>${isAuto ? '<span class="tag warn" style="margin-right:6px">4 Saat</span>' : ''}${esc(l.text)}</td></tr>`;
               }).join('')}</tbody></table></div>`
-            : '<p class="small muted">Henüz olay yok. Üstten demo saatini +15 dk ilerlet veya öğrenci hesabıyla QR okut.</p>'}
+            : '<p class="small muted">Henüz olay yok. Üstten demo saatini +15 dk / +1 sa / +2 sa / +3 sa ilerlet veya kullanıcı hesabıyla QR okut.</p>'}
         </div>
       </div>`;
   } else if (bizTab === 'menu') {
@@ -1735,78 +2152,78 @@ function renderBiz() {
       </div>
     </div>`;
   } else if (bizTab === 'reviews') {
+    const isCoupon = ownerUpdateType === 'coupon';
+    const disc = calcDiscount(d);
+    const defaultCouponMsg = `${d.title}: ${d.normalPrice} ₺ yerine ${d.salePrice} ₺${disc > 0 ? ` (%${disc} indirim)` : ''} — ${d.condition}`;
     bodyHtml = `<div class="panel stack" style="gap:14px">
-      <div class="between">
-        <div><h3>Müşteri Yorumları &amp; Vibe Notları</h3><p class="xs muted">${esc(c.name)} için paylaşılan öğrenci ve uzaktan çalışan notları</p></div>
-        <span class="tag">${cafeVibes.length} not</span>
-      </div>
-      <form class="vibe-composer" id="ownerNoteForm">
-        <select name="tag" aria-label="Duyuru etiketi" style="padding:8px 10px;font-size:13px"><option>📢 İşletme Duyurusu</option><option>🎟️ Yeni Kupon</option><option>📚 Sınav Haftası</option></select>
-        <input type="text" name="text" placeholder="Öğrencilere kısa bir duyuru bırak (Örn: Bugün sessiz salonda ekstra prizler açıldı!)" maxlength="140" required>
-        <button class="pri">Duyuru Yayınla</button>
-      </form>
-      <div class="vibe-grid">
-        ${cafeVibes.map(n => `<div class="vibe-note ${n.role === 'owner' ? 'owner-post' : ''}">
-          <div class="between xs"><b>${esc(n.user)} ${n.role === 'owner' ? '<span class="tag terra">İşletme</span>' : ''}</b><span class="muted">${esc(n.time)}</span></div>
-          <div><span class="tag">${esc(n.tag)}</span></div>
-          <p class="small">${esc(n.text)}</p>
-        </div>`).join('') || '<p class="small muted">Bu kafe için henüz yorum yok.</p>'}
-      </div>
-    </div>`;
-  } else {
-    const m = D.metrics;
-    bodyHtml = `<div class="panel stack" style="gap:12px">
         <div class="between">
           <div>
-            <h2>ML Süre Tahmini &amp; Model Kıyaslaması</h2>
-            <p class="small muted">Zaman bazlı doğrulama: ${m.train_sessions.toLocaleString('tr')} eğitim (${m.split_days.train} gün) · ${m.test_sessions.toLocaleString('tr')} test (${m.split_days.test} gün) oturumu</p>
+            <h3>Müşteri Güncellemeleri</h3>
+            <p class="xs muted">${esc(c.name)} müşterilerine Vibe Akışı üzerinden duyuru veya yeni kupon paylaş</p>
           </div>
-          <span class="tag ok">★ Kazanan: ${esc(m.winner_model)}</span>
+          <div class="ui-theme-seg" role="tablist" aria-label="Güncelleme türü">
+            <button type="button" role="tab" data-act="owner-update-type" data-v="announcement" aria-selected="${!isCoupon}">📢 İşletme Duyurusu</button>
+            <button type="button" role="tab" data-act="owner-update-type" data-v="coupon" aria-selected="${isCoupon}">🎟️ Yeni Kupon</button>
+          </div>
         </div>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>Model</th><th>Tür</th><th>MAE (dk)</th><th>RMSE (dk)</th><th>P95 Erken Kapatma</th><th>Unutulan Çıkış Fazla Süre</th></tr></thead>
-            <tbody>
-              ${(m.models || []).map(r => `<tr class="${r.is_winner ? 'win-row' : ''}">
-                <td><b>${esc(r.name)}</b> ${r.is_winner ? '<span class="tag ok">Kazanan</span>' : ''}</td>
-                <td>${esc(r.type)}</td>
-                <td><b>${String(r.mae).replace('.', ',')}</b></td>
-                <td>${String(r.rmse).replace('.', ',')}</td>
-                <td>%${String(r.p95_early_close_pct).replace('.', ',')}</td>
-                <td>${r.p95_extra_min_median} dk</td>
-              </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-        <p class="xs muted">Seçili otomatik kapatma eşiği: <b>${esc(m.selected_timeout)}</b> · P85 erken kapatma %${String(m.timeout_comparison.P85['erken_kapatma_orani_%']).replace('.', ',')} (${m.timeout_comparison.P85.unutulan_cikista_fazladan_dolu_dk_medyan} dk), P90 %${String(m.timeout_comparison.P90['erken_kapatma_orani_%']).replace('.', ',')} (${m.timeout_comparison.P90.unutulan_cikista_fazladan_dolu_dk_medyan} dk), P95 %${String(m.timeout_comparison.P95['erken_kapatma_orani_%']).replace('.', ',')} (${m.timeout_comparison.P95.unutulan_cikista_fazladan_dolu_dk_medyan} dk).</p>
-      </div>
-      <div class="biz-split">
-        <div class="panel stack" style="gap:10px">
-          <h3>Özellik Önemi (Feature Importance)</h3>
-          <p class="xs muted">Oturma süresini en çok etkileyen sinyaller</p>
-          <div class="stack" style="gap:9px">
-            ${(m.feature_importance || []).map(f => `<div>
-              <div class="between xs"><span>${esc(f.feature)}</span><b>%${String(f.pct).replace('.', ',')}</b></div>
-              <span class="bar" style="margin-top:4px"><i style="width:${Math.min(100, f.pct * 2.5)}%"></i></span>
+        ${isCoupon ? `<div class="deal-mini">
+          <div class="xs"><b>Aktif Kupon:</b> ${esc(d.title)} · <span class="price-old">${d.normalPrice} ₺</span> <b style="color:var(--terra-deep)">${d.salePrice} ₺</b> (${esc(d.condition)})</div>
+          <button type="button" class="chip" style="padding:3px 9px;font-size:11.5px" data-act="biztab" data-v="menu">Fiyatı Düzenle →</button>
+        </div>` : ''}
+        <form class="vibe-composer" id="ownerNoteForm">
+          <input type="hidden" name="tag" value="${isCoupon ? '🎟️ Yeni Kupon' : '📢 İşletme Duyurusu'}">
+          <input type="text" name="text" value="${isCoupon ? esc(defaultCouponMsg) : ''}" placeholder="${isCoupon ? 'Kupon duyuru metnini yaz...' : 'Müşterilere kısa bir işletme duyurusu yaz (Örn: Sessiz salonda ekstra prizler açıldı!)'}" maxlength="140" required>
+          <button class="pri">${isCoupon ? 'Yeni Kupon Yayınla' : 'İşletme Duyurusu Yayınla'}</button>
+        </form>
+        ${ownerPosts.length ? `<div class="stack" style="gap:8px">
+          <span class="xs muted">Yayınlanan İşletme Güncellemeleri (${ownerPosts.length})</span>
+          <div class="vibe-grid">
+            ${ownerPosts.map(n => `<div class="vibe-note owner-post">
+              <div class="between xs"><b>${esc(n.user)} <span class="tag terra">İşletme</span></b><span class="muted">${esc(n.time)}</span></div>
+              <div><span class="tag">${esc(n.tag)}</span></div>
+              <p class="small">${esc(n.text)}</p>
             </div>`).join('')}
           </div>
-        </div>
-        <div class="panel stack" style="gap:10px">
-          <h3>Teknik Mimari (MCP · RAG · ML)</h3>
-          <div class="scroll"><table><tbody>
-            <tr><td><b>MCP Sunucusu</b></td><td>Python FastMCP canlı tabloyu okur ve kuralları uygular; portal aynı motoru tarayıcıda çalıştırır.</td></tr>
-            <tr><td><b>RAG Bilgi Kartları</b></td><td>18 study kafe + kurallar (${D.chunks.length} chunk) karakter n-gram TF-IDF ile aranır.</td></tr>
-            <tr><td><b>ML Motoru</b></td><td>${esc(m.winner_model)} 5 kantil profili [P25..P95] ile kalan süre ve P95 otomatik kapatmayı yönetir.</td></tr>
-          </tbody></table></div>
-        </div>
+        </div>` : '<p class="xs muted">Henüz yayınlanmış bir işletme duyurusu veya kupon paylaşımı yok.</p>'}
       </div>
-      <div class="panel stack" style="gap:12px">
-        <h3>Sistem İş Kuralları</h3>
+      <div class="panel stack" style="gap:14px">
+        <div class="between">
+          <div>
+            <h3>Vibe Notları</h3>
+            <p class="xs muted">Vibe Akışı\'nda ${esc(c.name)} için paylaşılan müşteri yorumları</p>
+          </div>
+          <span class="tag">${studentVibes.length} müşteri yorumu</span>
+        </div>
+        <div class="vibe-grid">
+          ${studentVibes.map(n => {
+            const reacts = Object.entries(n.reactions || {}).filter(([, cnt]) => cnt > 0);
+            const replies = n.replies || [];
+            return `<div class="vibe-note">
+              <div class="between xs"><b>${esc(n.user)}</b><span class="muted">${esc(n.time)}</span></div>
+              <div><span class="tag">${esc(n.tag)}</span></div>
+              <p class="small">${esc(n.text)}</p>
+              ${(reacts.length || replies.length) ? `<div class="row xs muted" style="gap:6px;margin-top:2px">
+                ${reacts.map(([em, cnt]) => `<span class="tag latte" style="padding:2px 8px;font-size:11.5px">${em} ${cnt}</span>`).join('')}
+                ${replies.length ? `<span class="tag" style="padding:2px 8px;font-size:11.5px">💬 ${replies.length} yanıt</span>` : ''}
+              </div>` : ''}
+            </div>`;
+          }).join('') || '<p class="small muted">Vibe Akışı\'nda bu kafe için henüz müşteri yorumu paylaşılmamış.</p>'}
+        </div>
+      </div>`;
+  } else {
+    bodyHtml = `<div class="panel stack" style="gap:14px">
+        <div class="between">
+          <div>
+            <h2>Sistem İş Kuralları</h2>
+            <p class="small muted">cozydesk çalışma kafesi ekosisteminde uygulanan aktif rezervasyon, QR, doluluk ve topluluk kuralları</p>
+          </div>
+          <span class="tag ok">${SYSTEM_RULES.length} aktif kural</span>
+        </div>
         <div class="cafe-grid">
-          ${D.chunks.filter(x => x.id.startsWith('KURALLAR')).map(x => `<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px">
-            <span class="tag" style="margin-bottom:6px">${esc(x.id)}</span>
-            <h4 style="margin-bottom:4px;font-size:14.5px">${esc(x.section)}</h4>
-            <p class="xs muted">${esc(x.text)}</p>
+          ${SYSTEM_RULES.map(r => `<div style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px">
+            <span class="tag" style="margin-bottom:7px">${esc(r.code)}</span>
+            <h4 style="margin-bottom:5px;font-size:14.5px">${esc(r.title)}</h4>
+            <p class="xs muted">${esc(r.text)}</p>
           </div>`).join('')}
         </div>
       </div>`;
@@ -1815,12 +2232,12 @@ function renderBiz() {
   $('v-biz').innerHTML = `<div class="panel between">
       <div class="stack" style="gap:4px">
         <div class="row">
-          <h2>İşletme Paneli</h2>
+          <h2>${esc(c.name)}</h2>
           <span class="tag ${st.stopped ? 'err-tag' : 'ok'}">${st.stopped ? 'Doluluk %85 Üstü · Randevu Durdu' : 'Randevu Alımı Açık'}</span>
         </div>
         <p class="small muted">${esc(c.district)} · ${esc(c.neighborhood)} · ${NOISE[c.noise] || c.noise} · ${esc(c.internet)} (~${c.internet_mbps_synthetic} Mbps) · ${c.socket_tables}/${c.total_tables} priz</p>
       </div>
-      <select id="bizCafe" aria-label="Kafe seç" style="min-width:230px;font-weight:600">${A.s.cafes.map(x => `<option value="${x.cafe_id}" ${x.cafe_id === cur ? 'selected' : ''}>${esc(x.name)} (${esc(x.district)})</option>`).join('')}</select>
+      <span class="tag latte" style="padding:7px 14px;font-size:13px">🏪 İşletme Paneli · ${esc(c.district)}</span>
     </div>
     <div class="kpi-grid">
       <div class="panel kpi">
@@ -1840,19 +2257,19 @@ function renderBiz() {
         <span class="xs muted">Kapıdan gelenlere ayrılı (%60)</span>
       </div>
       <div class="panel kpi">
-        <span class="xs muted">AI Otomatik Kapatma</span>
+        <span class="xs muted">Otomatik Kapatma</span>
         <b>${aiClosed}</b>
-        <span class="xs muted">P95 ML sınırı (bu oturum)</span>
+        <span class="xs muted">Sabit 4 saat (240 dk) kuralı</span>
       </div>
     </div>
     <div class="between">
       <div class="biz-tabs" role="tablist" aria-label="İşletme sekmeleri">
         <button type="button" role="tab" data-act="biztab" data-v="overview" aria-selected="${bizTab === 'overview'}">Genel Bakış &amp; Grafik</button>
         <button type="button" role="tab" data-act="biztab" data-v="menu" aria-selected="${bizTab === 'menu'}">Haftanın Menüsü</button>
-        <button type="button" role="tab" data-act="biztab" data-v="reviews" aria-selected="${bizTab === 'reviews'}">Yorumlar (${cafeVibes.length})</button>
-        <button type="button" role="tab" data-act="biztab" data-v="system" aria-selected="${bizTab === 'system'}">Sistem Bilgisi &amp; ML</button>
+        <button type="button" role="tab" data-act="biztab" data-v="reviews" aria-selected="${bizTab === 'reviews'}">Yorumlar (${studentVibes.length})</button>
+        <button type="button" role="tab" data-act="biztab" data-v="system" aria-selected="${bizTab === 'system'}">Sistem Bilgisi</button>
       </div>
-      <span class="xs muted">Aktif ML: <b>${esc(D.metrics.winner_model)}</b></span>
+      <span class="xs muted">Yalnızca <b>${esc(c.name)}</b> verileri görüntülenir</span>
     </div>
     ${bodyHtml}`;
 }
@@ -1891,7 +2308,7 @@ function render() {
     $('headerSub').textContent = `Antalya · 🔥 ${A.me.streak} gün seri`;
     $('beanBadge').hidden = false;
     $('beanBadge').textContent = `☕ ${A.me.beans} Çekirdek`;
-    $('roleTag').textContent = 'Öğrenci / Uzaktan';
+    $('roleTag').textContent = 'Kullanıcı';
   } else {
     bnav.className = 'bottom-nav'; bnav.innerHTML = '';
     document.body.classList.remove('has-bottom-nav');
@@ -1911,13 +2328,16 @@ function render() {
 
 /* QR penceresi */
 function showQR(kind, cid, tid, done) {
-  const d = $('qr'), code = `masabul:${kind}:${cid}:${tid}`;
+  const d = $('qr'), code = `cozydesk:${kind}:${cid}:${tid}`;
   let img = `<code>${code}</code>`;
   try { const q = qrcode(0, 'M'); q.addData(code); q.make(); img = q.createSvgTag({ cellSize: 5, margin: 0 }); } catch (e) {}
-  d.innerHTML = `<h3>${kind === 'in' ? 'Giriş' : 'Çıkış'} QR · Masa ${tid}</h3>
+  const title = kind === 'in' ? 'Giriş QR' : kind === 'extend' ? 'Süreyi Uzat QR' : 'Çıkış QR';
+  d.innerHTML = `<h3>${title} · Masa ${tid}</h3>
     <p class="small muted" style="margin-top:4px">${esc(E.cafe(A.s, cid).name)}</p>
     <div class="qr">${img}</div>
     <p class="xs muted">Gerçek kullanımda bu kod masanın üzerindedir ve telefonla okutulur.</p>
+    ${kind === 'in' ? `<div class="auto-warn" style="margin-top:10px">⏳ ${AUTO_WARN}<br><br>📍 <b>Bilgi:</b> ${QR_LOC_TIP}</div>` : ''}
+    ${kind === 'extend' ? '<div class="auto-warn" style="margin-top:10px">✨ QR okuttuğunda oturum süren anlık saatten itibaren tam 4 saat (240 dk) daha uzatılır.</div>' : ''}
     <div class="row" style="justify-content:center;margin-top:16px"><button type="button" data-close>Vazgeç</button><button type="button" class="pri" data-ok>Okuttum</button></div>`;
   d.querySelector('[data-close]').onclick = () => d.close();
   d.querySelector('[data-ok]').onclick = () => { d.close(); try { done(); } catch (e) { toast(e.message); } save(); render(); };
@@ -1929,11 +2349,19 @@ function doIn(cArg, tArg) {
   showQR('in', cid, tid, () => {
     const rid = A.me.res && A.me.res.cid === cid && A.me.res.tid === tid ? A.me.res.id : null;
     const id = E.checkIn(A.s, cid, tid, 1, rid);
-    A.me.ses = { id, cid, tid }; if (rid) A.me.res = null;
+    A.me.ses = { id, cid, tid, startedAt: A.s.demo_now, focusMin: 0, breakMin: 0 }; if (rid) A.me.res = null;
     A.me.beans += 10; A.me.visits[cid] = (A.me.visits[cid] || 0) + 1;
     bumpStreak();
     log(cid, `Giriş QR: masa ${tid}`);
-    toast('Giriş yapıldı! Wi-Fi erişimi ve +10 Çekirdek tanımlandı.');
+    toast('Giriş yapıldı (+10 ☕)! Çıkış QR ve Süreyi Uzat (QR) butonlarına Odak Odası sekmesinden veya Kroki üst bandından ulaşabilirsin.');
+  });
+}
+function doExtend(cArg, tArg) {
+  const cid = cArg || cur, tid = tArg || sel;
+  showQR('extend', cid, tid, () => {
+    E.extendSession(A.s, cid, tid);
+    log(cid, `Süre uzatma QR: masa ${tid} (+4 saat)`);
+    toast('Oturum süren 4 saat daha uzatıldı! Rahatça odaklanmaya devam edebilirsin.');
   });
 }
 function doOut(cArg, tArg) {
@@ -1947,16 +2375,22 @@ function doOut(cArg, tArg) {
     } else toast('Masa boşaldı.');
   });
 }
-function advance(min) {
+function stepClock(min, opts) {
+  if (!(min > 0)) return { closed: [], myClosed: false };
   const closed = E.advance(A.s, min);
+  let myClosed = false;
   for (const c of closed) {
-    log(c.cid || c.cafe_id, c.reason === 'timeout' ? `AI otomatik kapatma: masa ${c.table_id} (${c.elapsed} dk, sınır ${c.limit} dk)` : `Randevuya gelinmedi: masa ${c.table_id} serbest`);
-    if (A.me.ses && c.session_id === A.me.ses.id) A.me.ses = null;
+    log(c.cid || c.cafe_id, c.reason === 'timeout' ? `Otomatik kapatma (4 sa): masa ${c.table_id} (${c.elapsed} dk, sınır ${c.limit} dk)` : `Randevuya gelinmedi: masa ${c.table_id} serbest`);
+    if (A.me.ses && c.session_id === A.me.ses.id) { A.me.ses = null; myClosed = true; }
     if (A.me.res && c.reservation_id === A.me.res.id) A.me.res = null;
   }
-  const a = closed.filter(c => c.reason === 'timeout').length, n = closed.length - a;
-  toast(closed.length ? `${a} unutulmuş oturum kapatıldı${n ? `, ${n} gelinmeyen randevu serbest kaldı` : ''}.` : 'Saat ilerledi.');
+  if (!opts || !opts.quiet) {
+    const a = closed.filter(c => c.reason === 'timeout').length, n = closed.length - a;
+    toast(closed.length ? `${a} oturum 4 saat sınırıyla kapatıldı${n ? `, ${n} gelinmeyen randevu serbest kaldı` : ''}.` : `Saat ${time()} oldu.`);
+  }
+  return { closed, myClosed };
 }
+function advance(min) { return stepClock(min, { quiet: false }); }
 
 /* Akıllı Masa Önerici (Müşteri ekranında teknik jargon yok) */
 const crit = q => [q.district, q.neighborhood, q.noise && (NOISE[q.noise] || q.noise), q.socket && 'prizli', q.area === 'kapali' && 'kapalı alan', q.area === 'acik' && 'açık alan', q.fiber && 'fiber', q.party > 1 && q.party + ' kişi', q.mode === 'simdi' ? 'hemen oturmak için' : 'randevu için'].filter(Boolean);
@@ -2014,18 +2448,51 @@ document.addEventListener('click', e => {
   }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const { act, v } = b.dataset;
+  if (act === 'ui-theme') { applyUiTheme(v); toast(v === 'dark' ? 'Antalya (Dark) teması aktif.' : 'Antalya (Cozy) teması aktif.'); return; }
   if (act === 'login-tab') { loginTab = v; syncLoginForm(true); return; }
   if (act === 'quick-login') { syncLoginForm(true); doLogin(loginTab); return; }
-  if (act === 'logout') { role = null; focusExpanded = false; toast('Çıkış yapıldı.'); render(); return; }
+  if (act === 'logout') { role = null; ownerCafeId = null; focusExpanded = false; toast('Çıkış yapıldı.'); render(); return; }
   if (act === 'view') {
     if ((role === 'customer' && v === 'biz') || (role === 'owner' && v !== 'biz')) return;
     view = v;
   } else if (act === 'biztab') { bizTab = v; }
-  else if (act === 'cafe') { cur = v; sel = null; if (role === 'customer') view = 'floor'; }
+  else if (act === 'biz-perf') { bizPerfMode = v === 'monthly' ? 'monthly' : 'weekly'; bizSelDay = null; bizSelMonthWeek = null; bizSelHour = null; renderBiz(); return; }
+  else if (act === 'biz-week-step') {
+    bizWeekIdx = Math.max(0, Math.min(BIZ_CAL.weeks.length - 1, bizWeekIdx + (+v)));
+    bizSelDay = null; renderBiz(); return;
+  } else if (act === 'biz-day') {
+    const idx = v === 'reset' ? null : +v;
+    bizSelDay = (idx === null || bizSelDay === idx) ? null : idx;
+    renderBiz(); return;
+  } else if (act === 'biz-month') {
+    bizMonthKey = (v === 'all' || bizMonthKey === v) ? null : v;
+    bizSelMonthWeek = null; renderBiz(); return;
+  } else if (act === 'biz-mweek') {
+    const idx = v === 'reset' ? null : +v;
+    bizSelMonthWeek = (idx === null || bizSelMonthWeek === idx) ? null : idx;
+    renderBiz(); return;
+  } else if (act === 'biz-jump-week') {
+    const wi = +v;
+    if (wi >= 0 && wi < BIZ_CAL.weeks.length) { bizPerfMode = 'weekly'; bizWeekIdx = wi; bizSelDay = null; }
+    renderBiz(); return;
+  } else if (act === 'biz-hour') {
+    const hr = v === 'reset' ? null : +v;
+    bizSelHour = (hr === null || bizSelHour === hr) ? null : hr;
+    renderBiz(); return;
+  } else if (act === 'owner-update-type') { ownerUpdateType = v === 'coupon' ? 'coupon' : 'announcement'; renderBiz(); return; }
+  else if (act === 'cafe') { if (role === 'owner') return; cur = v; sel = null; if (role === 'customer') view = 'floor'; }
   else if (act === 'goto-vibe') { vibeCafeFilter = v; vibeTagFilter = ''; view = 'vibe'; }
   else if (act === 'vtag') { vibeTagFilter = v; renderVibe(); return; }
   else if (act === 'shop-cat') { shopCat = v; renderCorner(); return; }
+  else if (act === 'scene-tab') { sceneCtrlTab = v; renderFocus(); return; }
+  else if (act === 'timer-tab') {
+    timerTab = v; stopTimer(); blockTickSec = 0; blockAdvancedMin = 0;
+    const first = FOCUS_PRESETS.find(p => p.kind === timerTab);
+    if (first) { focusPreset = first; focusSec = first.min * 60; }
+    renderFocus(); return;
+  }
   else if (act === 'room-theme') { A.me.roomTheme = v; sceneBubble = ''; save(); renderFocus(); return; }
+  else if (act === 'day-mode') { A.me.dayTime = v; save(); renderFocus(); return; }
   else if (act === 'toggle-expand') { focusExpanded = !focusExpanded; renderFocus(); return; }
   else if (act === 'sound') {
     SoundEngine.toggle(v);
@@ -2044,8 +2511,9 @@ document.addEventListener('click', e => {
     $('tablePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   } else if (act === 'adv') { advance(+v); save(); }
-  else if (act === 'reset') { stopTimer(); SoundEngine.stopAll(); focusExpanded = false; focusPreset = FOCUS_PRESETS[0]; focusSec = 1500; A = fresh(); sel = null; if (role !== 'owner') cur = 'KSL'; $('answer').innerHTML = ''; save(); toast('Demo başlangıç durumuna döndü.'); }
+  else if (act === 'reset') { stopTimer(); blockTickSec = 0; blockAdvancedMin = 0; SoundEngine.stopAll(); focusExpanded = false; timerTab = 'focus'; focusPreset = FOCUS_PRESETS[0]; focusSec = 1500; A = fresh(); sel = null; bizWeekIdx = Math.max(0, BIZ_CAL.weeks.length - 1); bizSelDay = null; bizMonthKey = null; bizSelMonthWeek = null; bizSelHour = null; cur = role === 'owner' && ownerCafeId ? ownerCafeId : 'KSL'; $('answer').innerHTML = ''; save(); toast('Demo başlangıç durumuna döndü.'); }
   else if (act === 'qrin') return doIn(b.dataset.c, b.dataset.t);
+  else if (act === 'qrextend') return doExtend(b.dataset.c, b.dataset.t);
   else if (act === 'qrout') return doOut(b.dataset.c, b.dataset.t);
   else if (act === 'cancel') {
     const c = b.dataset.c || cur, tid = b.dataset.t || sel;
@@ -2053,9 +2521,9 @@ document.addEventListener('click', e => {
     if (t) Object.assign(t, { status: 'free', reservation: null });
     A.me.res = null; log(c, `Randevu iptali: masa ${tid}`); save(); toast('Randevun iptal edildi.');
   } else if (act === 'ex') { $('askInput').value = v; ask(v); return; }
-  else if (act === 'preset') { stopTimer(); focusPreset = FOCUS_PRESETS[+v]; focusSec = focusPreset.min * 60; renderFocus(); return; }
+  else if (act === 'preset') { stopTimer(); blockTickSec = 0; blockAdvancedMin = 0; focusPreset = FOCUS_PRESETS[+v]; focusSec = focusPreset.min * 60; renderFocus(); return; }
   else if (act === 'timer-toggle') { toggleTimer(); return; }
-  else if (act === 'timer-reset') { stopTimer(); focusSec = focusPreset.min * 60; renderFocus(); return; }
+  else if (act === 'timer-reset') { stopTimer(); blockTickSec = 0; blockAdvancedMin = 0; focusSec = focusPreset.min * 60; renderFocus(); return; }
   else if (act === 'timer-demo') { completeFocusBlock(focusPreset); return; }
   else if (act === 'react') {
     const nid = b.dataset.id, n = (A.s.vibe_notes || []).find(x => x.id === nid);
@@ -2127,8 +2595,9 @@ document.addEventListener('submit', e => {
   } catch (x) { $('err').textContent = x.message; }
   if (e.target.id === 'vibeForm') {
     const fd = new FormData(e.target);
-    const cid = String(fd.get('cid') || cur), text = String(fd.get('text') || '').trim();
+    const cid = String(fd.get('cid') || ''), text = String(fd.get('text') || '').trim();
     if (!text) return;
+    if (!visitedCafeIds().includes(cid)) { toast('Yalnızca mevcut bulunduğun veya geçmişte QR okuttuğun kafelere not bırakabilirsin.'); return; }
     A.s.vibe_notes = A.s.vibe_notes || [];
     A.s.vibe_notes.unshift({ id: 'V' + Date.now(), cafe_id: cid, user: '@sen.study', tag: String(fd.get('tag')), text, time: time(), role: 'student', reactions: {}, replies: [] });
     A.me.notesPosted += 1; A.me.beans += 10;
@@ -2151,7 +2620,8 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'menuForm') {
     const np = +$('mNormal').value, sp = +$('mSale').value;
     if (!(np > 0 && sp > 0 && sp < np)) { $('menuErr').textContent = 'İndirimli fiyat, normal fiyattan küçük ve pozitif olmalıdır.'; return; }
-    const c = E.cafe(A.s, cur);
+    const cid = ownerCafeId || cur;
+    const c = E.cafe(A.s, cid);
     c.menu_deal = {
       title: $('mTitle').value.trim(), normalPrice: np, salePrice: sp,
       condition: $('mCond').value.trim(), desc: $('mDesc').value.trim()
@@ -2159,24 +2629,33 @@ document.addEventListener('submit', e => {
     c.weekly_menu = `${c.menu_deal.title} (${sp} ₺)`;
     c.vibe_tags = $('mTags').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
     const disc = calcDiscount(c.menu_deal);
-    log(cur, `Kupon güncellendi: ${c.menu_deal.title} (%${disc} indirim · ${sp} ₺)`);
+    log(cid, `Kupon güncellendi: ${c.menu_deal.title} (%${disc} indirim · ${sp} ₺)`);
     save(); render();
     toast(`Kupon kartı yayınlandı! (%${disc} indirim öğrenci ekranında aktif)`);
   }
   if (e.target.id === 'ownerNoteForm') {
     const fd = new FormData(e.target), text = String(fd.get('text') || '').trim();
+    const tag = String(fd.get('tag') || '📢 İşletme Duyurusu');
     if (!text) return;
+    const cid = ownerCafeId || cur;
     A.s.vibe_notes = A.s.vibe_notes || [];
-    A.s.vibe_notes.unshift({ id: 'VO' + Date.now(), cafe_id: cur, user: E.cafe(A.s, cur).name, tag: String(fd.get('tag')), text, time: time(), role: 'owner', reactions: {}, replies: [] });
-    log(cur, `İşletme duyurusu paylaşıldı`);
+    A.s.vibe_notes.unshift({ id: 'VO' + Date.now(), cafe_id: cid, user: E.cafe(A.s, cid).name, tag, text, time: time(), role: 'owner', reactions: {}, replies: [] });
+    log(cid, `${tag} paylaşıldı`);
     save(); render();
-    toast('Duyuru Vibe Akışı sekmesinde yayınlandı.');
+    toast(`${tag} Vibe Akışı'nda yayınlandı.`);
   }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const g = e.target.closest && e.target.closest('.chart-bar-hit[data-act]');
+  if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
 
 document.addEventListener('change', e => {
   if (e.target.id === 'autoExpandChk') { autoExpand = e.target.checked; }
-  else if (e.target.id === 'bizCafe' || e.target.id === 'floorCafe') { cur = e.target.value; sel = null; render(); }
+  else if (e.target.id === 'bizWeekSelect') { bizWeekIdx = +e.target.value; bizSelDay = null; renderBiz(); }
+  else if (e.target.id === 'floorCafe') { cur = e.target.value; sel = null; render(); }
   else if (e.target.id === 'vibeCafeFilter') { vibeCafeFilter = e.target.value; renderVibe(); }
   else if (/^f[A-Z]/.test(e.target.id)) { if (e.target.id === 'fDistrict') $('fHood').value = ''; fillSelects(); renderList(); }
 });
@@ -2187,6 +2666,17 @@ $('examples').innerHTML = [
   "Kaleiçi'nde randevu almak istiyorum"
 ].map(x => `<button type="button" class="chip" data-act="ex" data-v="${esc(x)}">${esc(x)}</button>`).join('');
 
-fillSelects(); syncLoginForm(true); render();
+applyUiTheme(uiTheme); fillSelects(); syncLoginForm(true); render();
+// Canlı ortam saati: odak sayacı çalışmıyorken de her 60 gerçek saniyede uygulama saatini +1 dk ilerletir
+setInterval(() => {
+  if (!role || focusRunning) return;
+  const { myClosed } = stepClock(1, { quiet: true });
+  save();
+  if (myClosed) { toast('⚠️ 4 saat (240 dk) dolduğu için oturumun otomatik kapatıldı!'); render(); return; }
+  const clk = $('clock'); if (clk) clk.textContent = time();
+  if (view === 'floor') { const fb = $('floorActiveBar'); if (fb) fb.innerHTML = activeSessionBarHtml(); renderFloor(); renderTable(); }
+  else if (view === 'focus') { const fw = $('focusActiveWrap'); if (fw) fw.innerHTML = activeSessionBarHtml(); }
+  else if (view === 'biz') renderBiz();
+}, 60000);
 window.claude?.use?.('sample').then(f => { sample = f; }).catch(() => {});
 </script>

@@ -318,8 +318,8 @@
   "id": "KURALLAR#2",
   "source": "rag/cards/KURALLAR.md",
   "title": "Sistem kuralları",
-  "section": "Kural 2: ML tabanlı P95 otomatik oturum kapatma",
-  "text": "Çıkış QR okutulmazsa, zaman bazlı doğrulamayla seçilen en iyi ML modelinin (kafe, saat dilimi, priz, hafta sonu, sınav haftası ve grup/bireysel kırılımında) öngördüğü %95'lik süre sınırı aşıldığında oturum otomatik kapatılır ve masa Boş olur."
+  "section": "Kural 2: Sabit 4 saat (240 dk) otomatik oturum kapatma ve ML kalan süre tahmini",
+  "text": "Çıkış QR okutulmazsa oturum tam 4 saat (240 dakika) sonunda otomatik kapatılır ve masa Boş olur; kullanıcı oturmaya devam etmek için süre dolmadan Süreyi Uzat (QR) butonunu kullanabilir. Makine öğrenmesi (HistGradientBoosting) modeli ise dolu (kırmızı) masalardaki tahmini kalan süreyi (~XX dk kaldı) hesaplar."
  },
  {
   "id": "KURALLAR#3",

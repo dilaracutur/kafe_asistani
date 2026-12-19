@@ -1,40 +1,56 @@
 """Portalı tek dosya olarak üretir: portal/index.html (çevrimdışı uygulama) ve portal/artifact.html."""
-import json, hashlib
+import base64, io, json, hashlib
 from pathlib import Path
 import pandas as pd
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def load_logo_data_uri():
+    p = ROOT / "portal/logo.png"
+    if not p.exists():
+        return ""
+    im = Image.open(p).convert("RGB")
+    im.thumbnail((320, 320), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=92, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 state = json.loads((ROOT / "data/antalya_kafeler_durum.json").read_text(encoding="utf-8"))
 h = pd.read_csv(ROOT / "data/qr_oturum_gecmisi.csv", parse_dates=["check_in"])
-end = h.check_in + pd.to_timedelta(h.actual_duration_min, unit="min")
-day = h.check_in.dt.normalize()
-ndays = day.nunique()
+h["end"] = h.check_in + pd.to_timedelta(h.actual_duration_min, unit="min")
+h["day"] = h.check_in.dt.normalize()
+ndays = h["day"].nunique()
 tot = {c["cafe_id"]: c["total_tables"] for c in state["cafes"]}
 
-# 1. Saatlik ortalama doluluk (%)
+# 1. Genel saatlik ortalama doluluk (%) (geriye dönük uyumluluk)
 hourly = {cid: [] for cid in tot}
 for hr in range(8, 23):
-    at = day + pd.Timedelta(hours=hr, minutes=30)
-    n = h[(h.check_in <= at) & (end > at)].groupby("cafe_id").size()
+    at = h["day"] + pd.Timedelta(hours=hr, minutes=30)
+    n = h[(h.check_in <= at) & (h["end"] > at)].groupby("cafe_id").size()
     for cid in tot:
-        hourly[cid].append(dict(h=hr, v=int(round(100 * n.get(cid, 0) / ndays / tot[cid]))))
+        hourly[cid].append(dict(h=hr, v=min(100, int(round(100 * n.get(cid, 0) / ndays / tot[cid])))))
 
-# 2. Haftalık verimlilik özeti (Pzt-Paz ortalama doluluk % ve ortalama odak süresi dk)
-DAYS_TR = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
-weekly = {cid: [] for cid in tot}
-day_counts = h.groupby("weekday")["check_in"].apply(lambda s: s.dt.normalize().nunique()).to_dict()
-at_14 = day + pd.Timedelta(hours=14, minutes=30)
-active_14 = h[(h.check_in <= at_14) & (end > at_14)]
-wd_occ = active_14.groupby(["cafe_id", "weekday"]).size()
-wd_avg = h.groupby(["cafe_id", "weekday"])["actual_duration_min"].mean()
-for cid in tot:
-    for wd, lbl in enumerate(DAYS_TR):
-        d_n = max(1, day_counts.get(wd, 1))
-        occ_pct = int(round(100 * wd_occ.get((cid, wd), 0) / d_n / tot[cid]))
-        avg_m = int(round(wd_avg.get((cid, wd), 90)))
-        weekly[cid].append(dict(d=lbl, occ=min(100, occ_pct), avg=avg_m))
+# 2. Tüm 120 gün (Ağustos–Aralık 2026 · 18 hafta · 5 ay) için kafe bazlı kompakt günlük matris
+# Her gün kaydı: [sum_duration_min, session_count, aktif_masa_08, ..., aktif_masa_22]
+all_days = sorted(h["day"].unique())
+day_to_idx = {d: i for i, d in enumerate(all_days)}
+days_iso = [d.strftime("%Y-%m-%d") for d in all_days]
 
-# 3. Kafe bazlı en çok tercih edilen masa tipleri ve sınav haftası etkisi
+# Saatlik aktif masa sayıları (cafe_id, day_idx, hr_offset) -> int
+daily = {cid: [[0] * 17 for _ in range(len(all_days))] for cid in tot}
+h["d_idx"] = h["day"].map(day_to_idx)
+agg_dur = h.groupby(["cafe_id", "d_idx"])["actual_duration_min"].agg(["sum", "count"])
+for (cid, di), row in agg_dur.iterrows():
+    daily[cid][int(di)][0] = int(round(row["sum"]))
+    daily[cid][int(di)][1] = int(row["count"])
+
+for hi, hr in enumerate(range(8, 23)):
+    at = h["day"] + pd.Timedelta(hours=hr, minutes=30)
+    act = h[(h["check_in"] <= at) & (h["end"] > at)].groupby(["cafe_id", "d_idx"]).size()
+    for (cid, di), cnt in act.items():
+        daily[cid][int(di)][2 + hi] = int(cnt)
+
+# 3. Kafe bazlı en çok tercih edilen masa tipleri ve sınav/yoğun hafta etkisi
 prefs = {}
 for cid, g in h.groupby("cafe_id"):
     ex1 = g[g.is_exam_week == 1]["actual_duration_min"].mean()
@@ -53,7 +69,8 @@ model_json = json.loads((ROOT / "model/sure_tablosu.json").read_text(encoding="u
 data = dict(
     state=state,
     hourly=hourly,
-    weekly=weekly,
+    days=days_iso,
+    daily=daily,
     prefs=prefs,
     model=model_json["table"],
     winner_model=model_json.get("winner_model", ""),
@@ -62,11 +79,13 @@ data = dict(
 )
 data["version"] = hashlib.md5(json.dumps(data, sort_keys=True).encode()).hexdigest()[:8]
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+logo_uri = load_logo_data_uri()
 page = (ROOT / "portal/template.html").read_text(encoding="utf-8")
 page = (
     page.replace("/*ENGINE*/", (ROOT / "portal/engine.js").read_text(encoding="utf-8"))
         .replace("/*QR*/", (ROOT / "portal/vendor/qrcode.js").read_text(encoding="utf-8"))
         .replace("/*DATA*/", blob)
+        .replace("/*LOGO*/", logo_uri)
 )
 (ROOT / "portal/artifact.html").write_text(page, encoding="utf-8")
 (ROOT / "portal/index.html").write_text(

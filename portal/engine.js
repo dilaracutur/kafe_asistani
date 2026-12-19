@@ -1,6 +1,6 @@
 // Kural motoru + ML P95 tahminleme (mcp_server/engine.py ile aynı kurallar). Tarayıcı ve Node testinde kullanılır.
 const Engine = (() => {
-  const HOLD = 15, WINDOW = 120;
+  const HOLD = 15, WINDOW = 120, AUTO_CLOSE = 240;
   const ms = s => Date.parse(s + ':00Z');
   const iso = n => new Date(n).toISOString().slice(0, 16);
   const hhmm = s => s.slice(11, 16);
@@ -22,12 +22,7 @@ const Engine = (() => {
     return MODEL[bk] || [60, 100, 140, 180, 210];
   };
   const elapsed = (s, t) => Math.floor((ms(s.demo_now) - ms(t.session.check_in)) / 60000);
-  const limit = (sOrT, maybeT) => {
-    const s = maybeT ? sOrT : { is_exam_week: true };
-    const t = maybeT || sOrT;
-    const q = quant(s, t);
-    return q.length >= 39 ? q[38] : q[q.length - 1];
-  };
+  const limit = () => AUTO_CLOSE;
   const remaining = (s, t) => {
     const e = elapsed(s, t), q = quant(s, t);
     if (q.length >= 39) {
@@ -94,6 +89,13 @@ const Engine = (() => {
     if (t.status !== 'occupied') throw Error('Masada aktif oturum yok.');
     Object.assign(t, { status: 'free', session: null });
   }
+  function extendSession(s, cid, tid) {
+    const t = table(s, cid, tid);
+    if (t.status !== 'occupied' || !t.session) throw Error('Masada uzatılacak aktif oturum yok.');
+    t.session.check_in = s.demo_now;
+    t.session.extended = (t.session.extended || 0) + 1;
+    return { session_id: t.session.session_id, limit: AUTO_CLOSE, check_in: s.demo_now };
+  }
   const ORDER = { 'Fiber': 2, 'Standart': 1, 'Kısıtlı': 0 };
   function match(s, q) {
     const out = [];
@@ -150,6 +152,6 @@ const Engine = (() => {
     const h = n.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/); if (h) q.time = h[1].padStart(2, '0') + ':' + h[2];
     return q;
   }
-  return { setModel: m => (MODEL = m), cafe, table, tablesOf, color, stats, sweep, advance, reserve, checkIn, checkOut, match, parse, remaining, elapsed, limit, ms, iso, hhmm };
+  return { setModel: m => (MODEL = m), cafe, table, tablesOf, color, stats, sweep, advance, reserve, checkIn, checkOut, extendSession, match, parse, remaining, elapsed, limit, ms, iso, hhmm };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;

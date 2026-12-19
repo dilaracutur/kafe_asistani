@@ -296,19 +296,10 @@ metrics = {
 }
 (ROOT / "model/metrikler.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
 
-# Demo başlangıç durumunu kazanan ML modelinin P95 eşikleriyle kalibre et:
-# 14:00'te hiçbir oturum eşiği aşmaz; her kafede 1 unutulmuş oturum eşiğe 12 dk kala başlar (+15 dk'da kapanır).
+# Demo başlangıç durumunu sabit 4 saat (240 dk) otomatik kapanma kuralıyla kalibre et:
+# 14:00'te hiçbir oturum 240 dk sınırını aşmaz; her kafede 1 unutulmuş oturum 228 dk ile başlar (+15 dk'da kapanır).
+AUTO_CLOSE_MIN = 240
 now = datetime.fromisoformat(state["demo_now"])
-ex_int = int(bool(state.get("is_exam_week", True)))
-slot_fn = lambda h: "sabah" if 8 <= h < 12 else "ogle" if 12 <= h < 17 else "aksam"
-
-def ml_limit(t, el):
-    st_dt = now - timedelta(minutes=el)
-    we = int(st_dt.weekday() >= 5)
-    grp = int(t["session"].get("party", 1) >= 2)
-    k = f"{t['cafe_id']}|{slot_fn(st_dt.hour)}|{int(t['has_socket'])}|{we}|{ex_int}|{grp}"
-    return ml_table[k][4]
-
 for c in state["cafes"]:
     occ = [t for t in state["tables"] if t["cafe_id"] == c["cafe_id"] and t["status"] == "occupied"]
     old = lambda t: int((now - datetime.fromisoformat(t["session"]["check_in"])).total_seconds() // 60)
@@ -316,11 +307,10 @@ for c in state["cafes"]:
     for t in occ:
         el = old(t)
         if t is longest:
-            el = ml_limit(t, el) - 12
-            el = ml_limit(t, el) - 12
+            el = AUTO_CLOSE_MIN - 12
         else:
-            while el > 10 and el > ml_limit(t, el) - 30:
-                el -= 10
+            while el > 10 and el > AUTO_CLOSE_MIN - 30:
+                el -= 15
         t["session"]["check_in"] = (now - timedelta(minutes=max(8, el))).isoformat(timespec="minutes")
 
 sp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
