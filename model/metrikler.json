@@ -5,7 +5,7 @@
     "train": 96,
     "test": 24
   },
-  "winner_model": "HistGradientBoosting (Sklearn)",
+  "winner_model": "Random Forest (Topluluk Ağaç)",
   "selected_timeout": "P95",
   "models": [
     {
@@ -36,7 +36,7 @@
       "p95_pinball": 4.93,
       "p95_early_close_pct": 4.9,
       "p95_extra_min_median": 67,
-      "is_winner": false
+      "is_winner": true
     },
     {
       "name": "HistGradientBoosting (Sklearn)",
@@ -46,7 +46,7 @@
       "p95_pinball": 4.77,
       "p95_early_close_pct": 7.1,
       "p95_extra_min_median": 71,
-      "is_winner": true
+      "is_winner": false
     },
     {
       "name": "LightGBM (Kantil Gradient Boosting)",
@@ -110,16 +110,16 @@
   ],
   "timeout_comparison": {
     "P85": {
-      "erken_kapatma_orani_%": 15.6,
-      "unutulan_cikista_fazladan_dolu_dk_medyan": 41
+      "erken_kapatma_orani_%": 14.8,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 40
     },
     "P90": {
-      "erken_kapatma_orani_%": 11.3,
-      "unutulan_cikista_fazladan_dolu_dk_medyan": 52
+      "erken_kapatma_orani_%": 9.9,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 49
     },
     "P95": {
-      "erken_kapatma_orani_%": 7.1,
-      "unutulan_cikista_fazladan_dolu_dk_medyan": 71
+      "erken_kapatma_orani_%": 4.9,
+      "unutulan_cikista_fazladan_dolu_dk_medyan": 67
     }
   }
 }

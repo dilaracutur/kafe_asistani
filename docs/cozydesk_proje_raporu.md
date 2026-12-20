@@ -3,7 +3,7 @@
 
 > **Proje Adı:** `cozydesk`  
 > **Hedef Bölge:** Antalya (4 İlçe · 18 Study Kafe · 317 Tekil Çalışma Masası)  
-> **Mimari Yaklaşım:** Tek Dosya Çevrimdışı Web Uygulaması (`SPA`) + Python `FastMCP` Sunucusu + `RAG` Bilgi Kartları + `HistGradientBoosting` Süre Tahmin Modeli  
+> **Mimari Yaklaşım:** Tek Dosya Çevrimdışı Web Uygulaması (`SPA`) + Python `FastMCP` Sunucusu + `RAG` Bilgi Kartları + `Random Forest` Süre Tahmin Modeli  
 > **Durum:** Tüm kural motoru, entegrasyon ve tekil tutarlılık testleri doğrulandı (`10/10` birim testi + canlı `MCP` istemci akışı).
 
 ---
@@ -75,7 +75,7 @@ flowchart TB
 
     subgraph L2["2. Yapay Zeka, ML ve RAG Katmanı"]
         D_CSV --> TR["model/train.py (5 Model Kıyaslaması)"]
-        TR --> M_TBL["model/sure_tablosu.json (HistGradientBoosting)"]
+        TR --> M_TBL["model/sure_tablosu.json (Random Forest)"]
         TR --> M_MET["model/metrikler.json"]
         D_JSON --> RBC["rag/build_cards.py"]
         RBC --> CARDS["rag/cards/ (18 Kafe + KURALLAR.md)"]
@@ -125,7 +125,7 @@ flowchart TB
 | `data/qr_oturum_gecmisi.csv` | Tarihsel Veri | ML eğitimi ve işletme panelinin 18 haftalık / 5 aylık saatlik doluluk & ortalama oturma süresi grafikleri için 151.296 satırlık oturum geçmişi. |
 | `data/kafeler.csv`, `masalar.csv`, `rezervasyon_gecmisi.csv`, `kullanicilar.csv`, `vibe_notlari.csv`, `odul_kampanyalari.csv` | Tablosal Veri | Raporlama, veri analizi ve şeffaf denetim için dışa aktarılan ilişkisel CSV tabloları. |
 | `model/train.py` | ML Eğitimi | Zaman bazlı doğrulamayla 5 modeli (Baseline, Ridge, Random Forest, HistGradientBoosting, LightGBM) eğitir, kazananı seçer, 432 kombinasyonluk kantil tablosunu üretir ve demo başlangıç durumunu 4 saat kuralına kalibre eder. |
-| `model/sure_tablosu.json` | ML Çıktısı | Kazanan `HistGradientBoosting` modelinin `cafe_id\|slot\|has_socket\|is_weekend\|is_exam_week` anahtarına göre `[P25, P50, P75, P90, P95]` dakika tahmin tablosu. |
+| `model/sure_tablosu.json` | ML Çıktısı | Kazanan `Random Forest (Topluluk Ağaç)` modelinin `cafe_id\|slot\|has_socket\|is_weekend\|is_exam_week` anahtarına göre `[P25, P50, P75, P90, P95]` dakika tahmin tablosu. |
 | `model/metrikler.json` | ML Metrikleri | Tüm modellerin MAE, RMSE, Pinball kaybı, P95 erken kapatma oranı ve özellik önemi skorları. |
 | `mcp_server/engine.py` | Backend Kural Motoru | Tekil giriş (`1 kişi = 1 QR`), `%40` kontenjan, `%85` durdurma, `30 dk / 1 saat` randevu penceresi, kalan dakikalı Sarı masa koruması, `15 dk` no-show, sabit `240 dk` kapatma, `extend_session` ve ML kalan süre tahminini uygular. |
 | `mcp_server/server.py` | MCP Sunucusu | `FastMCP` üzerinden `stdio` protokolüyle 10 aracı (`kafeleri_listele`, `masa_krokisi`, `masa_oner`, `randevu_olustur`, `qr_giris`, `qr_cikis`, `sure_uzat`, `zamani_ilerlet`, `bilgi_ara`, `demoyu_sifirla`) yapay zeka ajanlarına açar. |
@@ -176,23 +176,23 @@ flowchart LR
     SPLIT -->|"Son 24 Gün"| TEST["Test Seti"]
     TRAIN --> M1["Baseline (Kantil Tablosu)"]
     TRAIN --> M2["Ridge Regresyon"]
-    TRAIN --> M3["Random Forest"]
-    TRAIN --> M4["HistGradientBoosting ★"]
+    TRAIN --> M3["Random Forest ★"]
+    TRAIN --> M4["HistGradientBoosting"]
     TRAIN --> M5["LightGBM"]
-    M1 & M2 & M3 & M4 & M5 --> EVAL["Değerlendirme (MAE · RMSE · Pinball)"]
+    M1 & M2 & M3 & M4 & M5 --> EVAL["Değerlendirme (RMSE · P95 · MAE)"]
     TEST --> EVAL
-    EVAL -->|"En Düşük MAE: 34,90 dk"| OUT["model/sure_tablosu.json (432 Bağlam × 5 Kantil)"]
+    EVAL -->|"En Düşük RMSE: 46,86 dk · P95: %4,9"| OUT["model/sure_tablosu.json (432 Bağlam × 5 Kantil)"]
 ```
 
-| Model | Tür | MAE (dk) | RMSE (dk) | P95 Erken Kapatma | Unutulan Çıkışta Fazla Süre (Medyan) |
+| Model | Tür | RMSE (dk) | MAE (dk) | P95 Erken Kapatma | Unutulan Çıkışta Fazla Süre (Medyan) |
 |---|---|---:|---:|---:|---:|
-| **HistGradientBoosting (Sklearn) ★** | ML | **34,90** | **47,01** | %7,1 | 71 dk |
-| LightGBM (Kantil Gradient Boosting) | ML | 34,95 | 47,10 | %5,1 | 70 dk |
-| Random Forest (Topluluk Ağaç) | ML | 35,34 | 46,86 | %4,9 | 67 dk |
-| Ridge Regresyon (Lineer ML) | ML | 40,50 | 51,70 | %4,1 | 110 dk |
-| İstatistiksel Kantil | Baseline | 42,08 | 56,83 | %5,2 | 83 dk |
+| **Random Forest (Topluluk Ağaç) ★** | ML | **46,86** | **35,34** | **%4,9** | **67 dk** |
+| HistGradientBoosting (Sklearn) | ML | 47,01 | 34,90 | %7,1 | 71 dk |
+| LightGBM (Kantil Gradient Boosting) | ML | 47,10 | 34,95 | %5,1 | 70 dk |
+| Ridge Regresyon (Lineer ML) | ML | 51,70 | 40,50 | %4,1 | 110 dk |
+| İstatistiksel Kantil | Baseline | 56,83 | 42,08 | %5,2 | 83 dk |
 
-- **Kazanım:** Kazanan `HistGradientBoosting` modeli, istatistiksel Baseline yöntemine göre **MAE hatasını %17,1 oranında** (`42,08 dk → 34,90 dk`) ve **RMSE hatasını %17,3 oranında** (`56,83 dk → 47,01 dk`) azaltmıştır.
+- **Kazanım:** Kazanan `Random Forest (Topluluk Ağaç)` modeli, istatistiksel Baseline yöntemine göre **RMSE hatasını %17,5 oranında** (`56,83 dk → 46,86 dk`) ve **MAE hatasını %16,0 oranında** (`42,08 dk → 35,34 dk`) azaltmıştır. Ayrıca tüm modeller arasında en düşük RMSE (`46,86 dk`), en dengeli P95 kalibrasyonu (`%4,9`) ve unutulan çıkışta en düşük medyan fazla süre (`67 dk`) ile genel performansta liderdir.
 - **Özellik Önemi Dağılımı:**
   1. **Prizli Masa (`has_socket`):** `%33,1` — Laptop şarj imkânı oturma süresini belirleyen en güçlü sinyaldir.
   2. **Saat Dilimi (`slot`):** `%17,3` — Öğle blokları akşam bloklarına göre daha uzun sürer.
@@ -204,7 +204,7 @@ flowchart LR
 ### 3.3 Yetki Ayrımı: ML Tahmini vs Sabit 4 Saat Kuralı
 
 Projedeki en önemli mühendislik kararlarından biri **tahminleme ile yaptırım yetkisini ayırmak** olmuştur:
-- **ML Modeli (`HistGradientBoosting`) Görevi:** Dolu (kırmızı) masalardaki tahmini kalan süreyi (`~XX dk kaldı`) hesaplayarak kullanıcıya gerçekçi bir bekleme öngörüsü sunar.
+- **ML Modeli (`Random Forest`) Görevi:** Dolu (kırmızı) masalardaki tahmini kalan süreyi (`~XX dk kaldı`) hesaplayarak kullanıcıya gerçekçi bir bekleme öngörüsü sunar.
 - **Sabit İş Kuralı (`240 dk`) Görevi:** Çıkış QR okutmayı unutan oturumları otomatik kapatma yetkisi olasılıksal bir tahmine değil, şeffaf ve öngörülebilir **sabit 4 saat (240 dakika)** kuralına bağlanmıştır; böylece aktif çalışan bir öğrenci erken kapatma sürprizi yaşamaz ve isterse **Süreyi Uzat (QR)** ile tek tıkla +4 saat daha ekleyebilir.
 
 ---
@@ -377,9 +377,9 @@ Bu bölüm, sunum sırasında hem teknik olmayan dinleyicilere hem de teknik jü
 | **TF-IDF & Karakter n-gram** | Bir kelimenin belgedeki önemini ölçen klasik metin arama yöntemi; karakter n-gram (3–5 harflik parçalar) Türkçe ekleri ve yazım hatalarını yakalamayı sağlar. | `rag/search.py` içinde sıfır harici kütüphaneyle çalışır. |
 | **Baseline (Referans Model)** | Yeni geliştirilen yapay zeka modelinin "gerçekten daha iyi mi?" diye kıyaslandığı basit başlangıç yöntemi. | İstatistiksel Kantil Tablosu (MAE `42,08 dk`). |
 | **ML (Machine Learning / Makine Öğrenmesi)** | Geçmiş binlerce veriden örüntü öğrenerek yeni durumlar için tahmin üreten algoritmalar. | Kırmızı masalarda tahmini kalan süreyi (`~XX dk`) hesaplar. |
-| **HistGradientBoosting & LightGBM** | Hatalarını adım adım düzelten yüzlerce küçük karar ağacını birleştiren modern, hızlı tablosal veri ML algoritmaları. | `HistGradientBoosting` (`34,90 dk` MAE) kazanan modelimizdir. |
-| **MAE (Mean Absolute Error)** | Tahminlerin gerçek değerden ortalama kaç dakika saptığı (ne kadar küçükse o kadar isabetli). | Kazanan modelde ortalama sapma `34,90 dk`. |
-| **RMSE (Root Mean Squared Error)** | Büyük tahmin hatalarını daha ağır cezalandıran hata ölçütü. | Kazanan modelde `47,01 dk`. |
+| **Random Forest (Topluluk Ağaç)** | Birçok bağımsız karar ağacının tahminlerini birleştirerek büyük sapmaları dengeleyen dayanıklı topluluk makine öğrenmesi algoritması. | En düşük RMSE (`46,86 dk`) ve en iyi P95 dengesiyle (`%4,9` · `67 dk`) kazanan modelimizdir. |
+| **MAE (Mean Absolute Error)** | Tahminlerin gerçek değerden ortalama kaç dakika saptığı (ne kadar küçükse o kadar isabetli). | Kazanan Random Forest modelinde ortalama sapma `35,34 dk`. |
+| **RMSE (Root Mean Squared Error)** | Büyük tahmin hatalarını daha ağır cezalandıran hata ölçütü. | Kazanan Random Forest modelinde `46,86 dk` (tüm modellerin en iyisi). |
 | **Kantil (Quantile: P25, P50, P95)** | Veriyi yüzdelik dilimlere bölen eşik değer. `P50` ortanca (medyan) süreyi, `P95` ise oturumların %95'inin altında kaldığı üst sınırı gösterir. | `model/sure_tablosu.json` her bağlam için 5 kantil saklar. |
 | **Zaman Bazlı Doğrulama (Time-Based Split)** | Modeli geçmiş günlerle eğitip daha sonraki günlerle test ederek gerçek hayatı simüle etme yöntemi. | İlk 96 gün eğitim, son 24 gün test. |
 | **Feature Importance (Özellik Önemi)** | Bir tahmin modelinin karar verirken hangi bilgiye yüzde kaç ağırlık verdiği. | Prizli masa `%33,1` ile en etkili özelliktir. |

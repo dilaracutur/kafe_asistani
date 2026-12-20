@@ -48,13 +48,13 @@
 
 Dolu (kırmızı) masalardaki tahmini kalan süreyi (`~XX dk`) hesaplamak için **120 günlük (`23 Ağustos 2026 – 20 Aralık 2026`, 151.296 tekil oturum)** veri seti üzerinde zaman bazlı doğrulama (96 gün eğitim / 24 gün test) yapılmıştır:
 
-| Model | Tür | MAE (dk) | RMSE (dk) |
-|---|---|---:|---:|
-| **HistGradientBoosting (Sklearn) ★ Kazanan** | ML | **34,90** | **47,01** |
-| LightGBM (Kantil Gradient Boosting) | ML | 34,95 | 47,10 |
-| Random Forest (Topluluk Ağaç) | ML | 35,34 | 46,86 |
-| Ridge Regresyon | ML | 40,50 | 51,70 |
-| İstatistiksel Kantil | Baseline | 42,08 | 56,83 |
+| Model | Tür | RMSE (dk) | MAE (dk) | P95 Erken | Fazla Süre (Medyan) |
+|---|---|---:|---:|---:|---:|
+| **Random Forest (Topluluk Ağaç) ★ Kazanan** | ML | **46,86** | **35,34** | **%4,9** | **67 dk** |
+| HistGradientBoosting (Sklearn) | ML | 47,01 | 34,90 | %7,1 | 71 dk |
+| LightGBM (Kantil Gradient Boosting) | ML | 47,10 | 34,95 | %5,1 | 70 dk |
+| Ridge Regresyon | ML | 51,70 | 40,50 | %4,1 | 110 dk |
+| İstatistiksel Kantil | Baseline | 56,83 | 42,08 | %5,2 | 83 dk |
 
 **En Etkili Özellikler:** Prizli masa (`%33,1`), Saat dilimi (`%17,3`), Giriş saati (`%17,2`), Gürültü seviyesi (`%16,6`), Sınav / yoğun hafta (`%10,0`).
 

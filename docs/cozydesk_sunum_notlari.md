@@ -28,7 +28,7 @@ Bu belge, `docs/cozydesk_sunum.html` (16 slaytlık interaktif sunum) ve `portal/
 > 4. ***30 dk / 1 Saat Randevu + Sarı Koruma:** Onaylanan masa çalışma oturumuyla çakışmaması için anında Sarı olur; 15 dk gelinmezse otomatik serbest kalır."*
 
 ### Slayt 7 — ML Model Kıyaslaması (`3:40 – 4:30`)
-> *"Dolu masalarda 'tahminen kaç dakika sonra boşalır?' sorusu için rastgele değil, gerçek hayatı simüle eden **zaman bazlı doğrulama** (96 gün eğitim, 24 gün test) kullandık. 5 model yarıştırdık; **HistGradientBoosting** `34,90 dk` MAE ile kazanan oldu ve istatistiksel Baseline'a göre hatayı **%17,1** düşürdü. Modelin en çok ağırlık verdiği özellik ise **%33,1 ile prizli masa** — yani elektrik erişimi oturma süresini doğrudan belirliyor."*
+> *"Dolu masalarda 'tahminen kaç dakika sonra boşalır?' sorusu için rastgele değil, gerçek hayatı simüle eden **zaman bazlı doğrulama** (96 gün eğitim, 24 gün test) kullandık. 5 model yarıştırdık; **Random Forest** en düşük **RMSE (`46,86 dk`)**, en dengeli **P95 erken kapatma (`%4,9`)** ve unutulan çıkışta en düşük fazla süre (**`67 dk`**) ile kazanan oldu ve Baseline'a göre RMSE hatasını **%17,5** düşürdü. Modelin en çok ağırlık verdiği özellik ise **%33,1 ile prizli masa** — yani elektrik erişimi oturma süresini doğrudan belirliyor."*
 
 ### Slayt 8 — UI / UX Tasarım Dili (`4:30 – 5:05`)
 > *"Mühendislik ne kadar derin olursa olsun, kullanıcıya tek bir teknik terim göstermiyoruz. Müşteri tarafında MCP, RAG veya RMSE kelimesi hiç geçmez. Z kuşağına hitap eden **Antalya (Cozy)** ve gece çalışanlar için **Antalya (Dark)** olmak üzere iki tam tema, mobil uyumlu 5 sekmeli yapı ve yüksek kontrastlı erişilebilir bileşenler tasarladık."*
@@ -68,7 +68,7 @@ Sunumda iki tarayıcı sekmesini yan yana açarsanız (Sol sekme: **Kullanıcı*
 
 | Olası Soru | Kısa, Net ve İkna Edici Cevap |
 |---|---|
-| **"Otomatik kapatmayı neden ML (P95) yerine sabit 4 saate bağladınız?"** | *"Çünkü tahmine dayalı kapatma aktif ders çalışan bir öğrencinin oturumunu beklenmedik anda kapatabilir. Biz yetkiyi ayırdık: ML (`HistGradientBoosting`) dolu masanın tahmini kalan süresini öngörür, kapatma yetkisi ise şeffaf 4 saat kuralında ve kullanıcının `Süreyi Uzat (QR)` kontrolündedir."* |
+| **"Otomatik kapatmayı neden ML (P95) yerine sabit 4 saate bağladınız?"** | *"Çünkü tahmine dayalı kapatma aktif ders çalışan bir öğrencinin oturumunu beklenmedik anda kapatabilir. Biz yetkiyi ayırdık: ML (`Random Forest`) dolu masanın tahmini kalan süresini öngörür, kapatma yetkisi ise şeffaf 4 saat kuralında ve kullanıcının `Süreyi Uzat (QR)` kontrolündedir."* |
 | **"Kafe işletmecisi neden bu uygulamaya para ödesin?"** | *"Üç somut getirisi var: (1) %60 walk-in koruması ve 4 saat otomatik temizleme ile masa devir hızı artar, (2) 18 haftalık/5 aylık saatlik verimlilik grafiğiyle personel ve priz yatırımı veriye dayanır, (3) Fiyatlı kupon kartlarıyla QR check-in yapan öğrencilere doğrudan ürün satar."* |
 | **"Öğrenciler kafeye gitmediği gün uygulamayı silmez mi?"** | *"Bunu özellikle **Ev Modu (Kafesiz)**, 8 gerçek ortam sesi ve 16 eşyalı **Köşem** koleksiyonuyla çözdük. Öğrenci evde çalışırken de cozydesk'i Pomodoro ve ses mikseri olarak kullanmaya devam ediyor; kafeye gideceği gün zaten elinin altında hazır."* |
 | **"Sahte veya rakip kafe yorumlarını nasıl önlüyorsunuz?"** | *"Yeni bir kafe Vibe notu bırakmak için kullanıcının o kafede aktif oturumu veya geçmiş QR check-in kaydı zorunludur. Mevcut notlara tepki ve alt yorum ise topluluk canlılığı için herkese açıktır."* |

@@ -155,40 +155,48 @@ if HAS_LGBM:
     )
     lgb_models = {"med": lgb_med, "p95": lgb_p95}
 
-# Kazanan modeli seç (en düşük test MAE, eşitlikte RMSE + P95 Pinball)
-winner = min(models_report, key=lambda r: (r["mae"], r["rmse"], r["p95_pinball"]))
+# Kazanan modeli seç (en düşük test RMSE, ardından P95 fazla süre ve MAE)
+winner = min(models_report, key=lambda r: (r["rmse"], r["p95_extra_min_median"], r["mae"]))
 for r in models_report:
     r["is_winner"] = (r["name"] == winner["name"])
+use_rf = winner["name"].startswith("Random Forest")
 use_lgb = HAS_LGBM and winner["name"].startswith("LightGBM")
 
-# Kazanan model ile [P25, P50, P75, P90, P95] kantil başlıklarını eğit
+# Kazanan model ile [P25, P50, P75, P90, P95] kantil başlıklarını hazırla
 Q_LIST = [0.25, 0.50, 0.75, 0.90, 0.95]
 q_models = {}
-for q in Q_LIST:
-    if use_lgb:
-        if q == 0.50:
-            q_models[q] = lgb_models["med"]
-        elif q == 0.95:
-            q_models[q] = lgb_models["p95"]
+rf_ratios = {}
+if use_rf:
+    # Random Forest log-oranlı rezidüel kalibrasyonu ile tüm kantiller (P25..P95)
+    rf_tr_ratios = y_tr / np.clip(rf_tr_pred, 15, None)
+    for q in (0.25, 0.50, 0.75, 0.85, 0.90, 0.95):
+        rf_ratios[q] = float(np.quantile(rf_tr_ratios, q))
+else:
+    for q in Q_LIST:
+        if use_lgb:
+            if q == 0.50:
+                q_models[q] = lgb_models["med"]
+            elif q == 0.95:
+                q_models[q] = lgb_models["p95"]
+            else:
+                m = lgb.LGBMRegressor(
+                    objective="quantile", alpha=q, n_estimators=260, learning_rate=0.05,
+                    num_leaves=31, min_child_samples=40, random_state=42, verbosity=-1, n_jobs=-1
+                )
+                m.fit(X_tr_cat, y_tr)
+                q_models[q] = m
         else:
-            m = lgb.LGBMRegressor(
-                objective="quantile", alpha=q, n_estimators=260, learning_rate=0.05,
-                num_leaves=31, min_child_samples=40, random_state=42, verbosity=-1, n_jobs=-1
-            )
-            m.fit(X_tr_cat, y_tr)
-            q_models[q] = m
-    else:
-        if q == 0.50:
-            q_models[q] = hgb_med
-        elif q == 0.95:
-            q_models[q] = hgb_p95
-        else:
-            m = HistGradientBoostingRegressor(
-                loss="quantile", quantile=q, categorical_features="from_dtype",
-                max_iter=240, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40, random_state=42
-            )
-            m.fit(X_tr_cat, y_tr)
-            q_models[q] = m
+            if q == 0.50:
+                q_models[q] = hgb_med
+            elif q == 0.95:
+                q_models[q] = hgb_p95
+            else:
+                m = HistGradientBoostingRegressor(
+                    loss="quantile", quantile=q, categorical_features="from_dtype",
+                    max_iter=240, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40, random_state=42
+                )
+                m.fit(X_tr_cat, y_tr)
+                q_models[q] = m
 
 # Kazanan modelin tüm çalışma bağlamları için hızlı tahmin tablosunu üret
 # Anahtar: cafe_id|slot|has_socket|is_weekend|is_exam_week (1 kişi = 1 QR tekil model)
@@ -211,8 +219,14 @@ for cid, noise in sorted(cafe_noise.items()):
                         has_socket=sock, is_indoor=1
                     ))
 
-grid_df = to_cat_df(pd.DataFrame(grid_rows))
-q_preds = np.column_stack([q_models[q].predict(grid_df) for q in Q_LIST])
+grid_raw = pd.DataFrame(grid_rows)
+if use_rf:
+    X_grid_rf = np.hstack([ohe.transform(grid_raw[CAT_FEATS]), grid_raw[NUM_FEATS].to_numpy(dtype=float)])
+    rf_grid_base = np.clip(rf.predict(X_grid_rf), 15, 360)
+    q_preds = np.column_stack([rf_grid_base * rf_ratios[q] for q in Q_LIST])
+else:
+    grid_df = to_cat_df(grid_raw)
+    q_preds = np.column_stack([q_models[q].predict(grid_df) for q in Q_LIST])
 ml_table = {}
 for k, vals in zip(grid_keys, q_preds):
     # Monotonik artan [P25, P50, P75, P90, P95] tamsayı dakikalar
@@ -228,7 +242,7 @@ base_table = {
     for k, g in train.groupby(BASE_KEYS)
 }
 
-# Özellik önemi (kazanan ağaç modelinden veya LightGBM gain üzerinden)
+# Özellik önemi (kazanan Random Forest / ağaç modeli üzerinden)
 if use_lgb:
     imp_raw = lgb_models["med"].booster_.feature_importance(importance_type="gain")
     tot = float(np.sum(imp_raw)) or 1.0
@@ -255,7 +269,9 @@ else:
 # P85 / P90 / P95 eşik kıyaslaması (kazanan model üzerinden)
 timeout_cmp = {}
 for q in (0.85, 0.90, 0.95):
-    if q in q_models:
+    if use_rf:
+        th = np.clip(rf_te_pred * rf_ratios[q], 20, 360)
+    elif q in q_models:
         th = q_models[q].predict(X_te_cat)
     else:
         if use_lgb:
